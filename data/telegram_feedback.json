@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1795860724,
+  "updated_at": 1795884857,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -25676,6 +25676,65 @@
       "why_it_matters": "تمرکز Embo بر آموزش مدل‌های رباتیک با ویدیوهای اینترنتی، مسیر داده محورتری برای یادگیری مهارت های حرکتی ریز نشان می‌دهد. اگر این مدل ها بتوانند از ویدیوهای گسترده اینترنتی، درک عمیق تری از واقعیت فیزیکی بسازند، پژوهش رباتیک می‌تواند به جای اتکای صرف به داده‌های اختصاصی، از مقیاس و تنوع این ویدیوها استفاده کند. سرمایه اولیه ۱۱۰ میلیون دلاری با رهبری a16z نیز نشان می‌دهد سرمایه گذاران برای این مسیر آموزشی و مدل‌های جهانی رباتیک بازار جدی می بینند. با این حال، منبع درباره دقت، ایمنی یا عملکرد واقعی این مدل ها هیچ عدد یا آزمونی ارائه نکرده است.",
       "link": "https://www.techmeme.com/261128/p1#a261128p1",
       "posted_at": 1795860723
+    },
+    "-1004482051328:2467": {
+      "chat_id": -1004482051328,
+      "message_id": 2467,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (BigGo Finance)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Jensen Huang",
+      "watch_person": "Jensen Huang",
+      "person_name": "Jensen Huang",
+      "people_lane": true,
+      "title": "جنسن هوانگ در مقابل کنگره؛ انتقال همایش GTC به واشنگتن",
+      "summary": "جنسن هوانگ، بنیان‌گذار و مدیرعامل Nvidia، در جلسه‌ای با نمایندگان کنگره آمریکا مورد سؤال قرار گرفت. همزمان Nvidia تصمیم گرفت همایش پرچم‌دار GTC را از سیلیکون‌ولی به واشنگتن دی.سی. منتقل کند. این جابجایی در چارچوب یک فشار سیاسی برای تعامل با قانون‌گذاران گزارش شد.",
+      "why_it_matters": "انتقال GTC به واشنگتن نشان می‌دهد Nvidia می‌خواهد مستقیماً با سیاست‌گذاران در مورد فناوری‌های هوش مصنوعی و نیمه‌رسانا گفتگو کند. این رویکرد می‌تواند بر مباحث نظارتی آینده و چارچوب‌های قانونی مرتبط با AI تأثیر بگذارد. حضور هوانگ در کنگره نیز فرصتی برای ارائه دیدگاه‌های شرکت در زمینه رقابت و امنیت ملی فراهم می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE5kZFZVVEpyazNhd0hoclkweWctU0xocWZ4M1Q3VnhzMmVxMGZSU3dYeVh0QjNEODlkLTFPZVB5V0wzOU0yakg1Tm1pTUhObkxlTUZHTHlQNF9uT0E3Vk14d2VrcEVMNVVraUNsVkpSa0lDdmd2eWc?oc=5",
+      "posted_at": 1795884723
+    },
+    "-1004482051328:2468": {
+      "chat_id": -1004482051328,
+      "message_id": 2468,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - 80,000 Hours",
+      "content_type": "podcast",
+      "category": "ai",
+      "leader": "",
+      "title": "چین به دنبال Anthropic می‌رود: دلایل و پیامدها",
+      "summary": "جولیان گوریتز، تاریخ‌دان و پیشین مدیر ارشد امور چین و تایوان در شورای امنیت ملی آمریکا، می‌گوید شرکت‌های چینی پیش از دولت، به‌طور گسترده‌ای به‌دنبال توسعه هوش مصنوعی سطح‌بالا (AGI) هستند. او بر این باور است که چین، اگر به این نتیجه برسد که دو تا سه سال زمان کافی برای تغییر بنیادین جهان باقی مانده است، محاسبه را متمرکز کرده و خرید تراشه‌های Nvidia را که تا به‌حال توزیع محدود داشته‌اند، افزایش می‌دهد. گوریتز همچنین اشاره می‌کند که چین ممکن است حوادثی مانند نفوذ به Hugging Face را مخفی کند و نگرانی‌های واقعی آن‌ها درباره ریسک هوش مصنوعی و وزن‌های باز (open weights) متفاوت از روایت عمومی است.",
+      "description": "Is Xi Jinping AGI-pilled? Could he ever be?\n\nMany Chinese AI companies already are, says Julian Gewirtz, historian and former senior director for China and Taiwan affairs at the National Security Council under President Biden. The Chinese government has been “much less oriented that way,” but Julian thinks “even that is changing.” \n\nJust don’t expect a speech to announce it. If Beijing concluded “we have two to three years in which the world is going to change fundamentally, and we simply cannot afford to be behind,” you’d see it centralise compute and start buying up the Nvidia chips it’s been rationing. Watch the chips, not the speeches.\n\nThat’s the start of a crash course in how Beijing really thinks about AI. Julian explains:\n• What China’s leaders actually fear\n• What could bring them to the table\n• Why the first US–China AI talks would trip over vocabulary\n\nJulian and host Tom Reed also cover whether China would hide its own Hugging Face incident, what Chinese AI companies lobby Beijing for, whether it’s souring on open weights, and how to spot real China expertise.\n\n*Learn more & full transcript:* https://80k.info/jg \n\n_This episode was recorded on October 2, 2026._\n\nChapters:\n00:00:00 Julian Gewirtz on the realities of AI risk in China\n00:00:41 What does Xi think of Dario?\n00:08:27 Would we ever know about a Chinese Hugging Face hack?\n00:18:56 How Beijing views distillation\n00:23:18 How do Chinese labs really view AI risk?\n00:28:12 Could Xi Jinping ever be AGI-pilled?\n00:33:25 What’s really shaping the CCP’s views on AI?\n00:38:32 Does anyone in Beijing believe in RSI?\n00:45:47 Chinese labs hate red tape, too\n00:51:04 Would China invade Taiwan over AI?\n00:56:51 The prisoner’s dilemma of a US–China AI deal\n01:07:12 How China stumbled into open source\n01:13:04 How to build a realistic deal, starting now\n01:20:48 How to spot a fake China expert\n01:28:43 Julian’s China and AI reading list\n01:33:34 The Chinese thinkers worth reading, even when you disagree\n01:39:27 Which AI model is the best China watcher?\n01:42:59 A world tour of China’s influence\n\n_Our production team includes:_\n• _Video editors: Josh Alward, Dominic Armstrong, June Luithlen, Milo McGuire, Luke Monsour, and Simon Monsour_\n• _Producers: Elizabeth Cox and Nick Stockton_\n• _Coordination and support: Katy Moore and Lou Moran_\n\n_Music: CORBIT_ artificial intelligence",
+      "why_it_matters": "درک استراتژی چین در حوزه هوش مصنوعی برای پیش‌بینی جهت‌گیری رقابت جهانی و تنظیم سیاست‌های بین‌المللی حیاتی است؛ اگر چین به‌سرعت توان محاسباتی خود را متمرکز کند، می‌تواند پیشرفت‌های مهمی در مدل‌های بزرگ به‌دست آورد و تعادل قدرت فناوری را تغییر دهد. همچنین شناخت نگرانی‌های واقعی چین درباره ریسک‌های هوش مصنوعی و تمایل به کنترل وزن‌های باز می‌تواند به جلوگیری از سوءاستفاده‌های احتمالی و شکل‌گیری چارچوب‌های همکاری مؤثر بین‌المللی کمک کند.",
+      "link": "https://www.youtube.com/watch?v=HNabUUctCCQ",
+      "posted_at": 1795884726
+    },
+    "-1004482051328:2469": {
+      "chat_id": -1004482051328,
+      "message_id": 2469,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Quantum Computing Report)",
+      "content_type": "product_news",
+      "category": "ai",
+      "leader": "",
+      "watch_person": "",
+      "title": "BlueQubit شبیه‌ساز بردار حالت مبتنی بر هوش مصنوعی را منتشر کرد",
+      "summary": "BlueQubit یک شبیه‌ساز بردار حالت مبتنی بر هوش مصنوعی را منتشر کرده است. این شبیه‌ساز با بهره‌گیری از مهندسی هوش مصنوعی طراحی شده است و می‌تواند برای شبیه‌سازی سیستم‌های کوانتومی استفاده شود. BlueQubit در بنچمارک‌های NVIDIA cuStateVec نتایج خوبی نشان داده است. این شبیه‌ساز می‌تواند در توسعهٔ فناوری‌های کوانتومی کاربرد داشته باشد.",
+      "why_it_matters": "این شبیه‌ساز می‌تواند در توسعهٔ فناوری‌های کوانتومی و محاسبات کوانتومی کاربرد داشته باشد. انتشار این شبیه‌ساز نشان می‌دهد که هوش مصنوعی می‌تواند در توسعهٔ ابزارهای محاسبهٔ کوانتومی مؤثر باشد. این موضوع می‌تواند به پیشرفت در زمینهٔ محاسبات کوانتومی و توسعهٔ فناوری‌های جدید منجر شود. همچنین، این شبیه‌ساز می‌تواند به افزایش رقابت در بازار محاسبات کوانتومی کمک کند.",
+      "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMUs2TlR0VzRKSEYzamtBb1BFOXNiRld3N2hNN21vVXNYOHhhcDFwbnlMMWV2Rk9xc3R3RmdHRkppdXU4ck9VT0cwR19XSnJiU0cyajBYOHgxUk8xN2lILWoyaG1Pb0FPbm56Mk9xTXpBUHllbllsbEUyMzBlcXQ4R1lrWlUtcUlGdXJwenhCRV8wSjgwZEI2ZnNxcWhWZDFoTWx3TzgwU0xfa09FYXctYTdBN0ZYeWdqUEo3MWliOVoyY28yVnZUdF9nejF6VDTSAdQBQVVfeXFMUHhXMHZTdnhhaS1IdkZKMUIzSDRHV3JGMkhtOGVCcVNPUURVTzNrWEc0Yklsc0tKZlE1REstR2ZZck1iV3NBRVQ1SDhuZWt5VGJpQjJJSHVfVmJzcjZBNGNoV3ZRU05paHVKeUtFZWdSTkdfMUVma3kzWXZCVjVhSXF0dlNHR0FIbkJUZXZqRGVJZlpCNnd5bFc0S0dXUDhOdzlraGNiUTJVNm84dFl0NkxVSy1QY3dVSXRMN2kwZnFnaHplWU95ZlZGMGFXam5neHVhNmY?oc=5",
+      "posted_at": 1795884811
     }
   }
 }

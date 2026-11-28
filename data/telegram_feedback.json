@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1795884857,
+  "updated_at": 1795908115,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -25735,6 +25735,63 @@
       "why_it_matters": "این شبیه‌ساز می‌تواند در توسعهٔ فناوری‌های کوانتومی و محاسبات کوانتومی کاربرد داشته باشد. انتشار این شبیه‌ساز نشان می‌دهد که هوش مصنوعی می‌تواند در توسعهٔ ابزارهای محاسبهٔ کوانتومی مؤثر باشد. این موضوع می‌تواند به پیشرفت در زمینهٔ محاسبات کوانتومی و توسعهٔ فناوری‌های جدید منجر شود. همچنین، این شبیه‌ساز می‌تواند به افزایش رقابت در بازار محاسبات کوانتومی کمک کند.",
       "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxPMUs2TlR0VzRKSEYzamtBb1BFOXNiRld3N2hNN21vVXNYOHhhcDFwbnlMMWV2Rk9xc3R3RmdHRkppdXU4ck9VT0cwR19XSnJiU0cyajBYOHgxUk8xN2lILWoyaG1Pb0FPbm56Mk9xTXpBUHllbllsbEUyMzBlcXQ4R1lrWlUtcUlGdXJwenhCRV8wSjgwZEI2ZnNxcWhWZDFoTWx3TzgwU0xfa09FYXctYTdBN0ZYeWdqUEo3MWliOVoyY28yVnZUdF9nejF6VDTSAdQBQVVfeXFMUHhXMHZTdnhhaS1IdkZKMUIzSDRHV3JGMkhtOGVCcVNPUURVTzNrWEc0Yklsc0tKZlE1REstR2ZZck1iV3NBRVQ1SDhuZWt5VGJpQjJJSHVfVmJzcjZBNGNoV3ZRU05paHVKeUtFZWdSTkdfMUVma3kzWXZCVjVhSXF0dlNHR0FIbkJUZXZqRGVJZlpCNnd5bFc0S0dXUDhOdzlraGNiUTJVNm84dFl0NkxVSy1QY3dVSXRMN2kwZnFnaHplWU95ZlZGMGFXam5neHVhNmY?oc=5",
       "posted_at": 1795884811
+    },
+    "-1004482051328:2470": {
+      "chat_id": -1004482051328,
+      "message_id": 2470,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "ویدئوی YouTube درباره تسلط هوش مصنوعی توسط ۵۰۰ فاتح",
+      "summary": "این ویدئوی YouTube با عنوان «What 500 Conquistadors Teach Us About AI Takeover» توسط Dwarkesh Patel ساخته شده و در پلتفرم YouTube منتشر شده است. در این ویدئو، موضوع تسلط هوش مصنوعی به‌صورت کلی بررسی می‌شود. لینک کامل ویدئو در متن منبع ذکر شده است.",
+      "description": "Full episode: https://www.youtube.com/watch?v=Em6tbhj9o6A\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این ویدئو برای افرادی که به موضوعات هوش مصنوعی و تأثیرات آن علاقه‌مند هستند، منبعی قابل دسترسی است. وجود چنین محتوایی در YouTube امکان دسترسی آسان به بحث‌های مرتبط با AI را فراهم می‌کند. برای پژوهشگران و علاقه‌مندان، این ویدئو می‌تواند نقطه شروعی برای بررسی عمیق‌تر باشد.",
+      "link": "https://www.youtube.com/watch?v=QiRfsFjJBDY",
+      "posted_at": 1795907981
+    },
+    "-1004482051328:2471": {
+      "chat_id": -1004482051328,
+      "message_id": 2471,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Computational Biology and Bioinformatics",
+      "content_type": "research",
+      "category": "ai_biology_bioinformatics",
+      "leader": "",
+      "title": "تحلیل تومور مغزی با چارچوب TCAF‑Net جدید",
+      "summary": "دانشمندان یک چارچوب جدید برای تحلیل تومورهای مغزی با استفاده از تصاویر MRI چند‌مودالی معرفی کردند. این چارچوب، TCAF‑Net، از یک رمزگذار Swin Transformer، معماری 3D U‑Net و مکانیزم TCAF برای ترکیب توجه کانال و فضایی استفاده می‌کند. همچنین، عدم قطعیت برآورد شده و توضیح بصری ارائه می‌شود. این روش بر روی مجموعه‌های عمومی MRI تومور مغزی ارزیابی شد و در تمام معیارهای تقسیم‌بندی بهبود یافت.",
+      "description": "artificial intelligence",
+      "why_it_matters": "دقت بالاتر در جداسازی مرزهای تومور و ارائه توضیح‌های بصری می‌تواند تصمیم‌گیری بالینی را شفاف‌تر کند و خطر اشتباهات تشخیصی را کاهش دهد. همچنین، توانایی برآورد عدم قطعیت به پزشکان امکان می‌دهد تا به نتایج مدل اعتماد یا احتیاط بیشتری داشته باشند.",
+      "link": "https://www.nature.com/articles/s41598-026-82739-5",
+      "posted_at": 1795908034
+    },
+    "-1004482051328:2472": {
+      "chat_id": -1004482051328,
+      "message_id": 2472,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Neuroscience",
+      "content_type": "research",
+      "category": "neuroscience_neuroai_bci",
+      "leader": "",
+      "title": "تحلیل شبکه گرافی برای پیش‌بینی مرگ و میر در بیماران پارکینسون",
+      "summary": "در مقالهٔ BrainRoiGNN، پژوهشگران یک شبکه گرافی مبتنی بر EEG استراحت را معرفی کردند که با استفاده از قدرت باندهای لاگ‌نسبه و شاخص Phase Lag Index، هر نمونه EEG را به گرافی با ویژگی‌های گره و لبه تبدیل می‌کند. این مدل بر روی 85 بیمار پارکینسون (21 نفر درگذشته و 64 نفر زنده) آزمایش شد و در طبقه‌بندی وضعیت مرگ و میر سه ساله، AUC 0.669 و دقت متعادل 0.677 به‌دست آورد. نتایج نشان داد که نقشهٔ انتساب هر بیمار بیشتر با اتصال‌های فردی او مطابقت دارد و تغییر لبه‌های با بالاترین انتساب تأثیر قابل توجهی بر احتمال پیش‌بینی دارد.",
+      "description": "artificial intelligence",
+      "why_it_matters": "این پژوهش نشان می‌دهد که با تحلیل گرافی EEG می‌توان ویژگی‌های فردی مغزی را به‌صورت قابل تشخیص و قابل مداخله استخراج کرد. این رویکرد امکان بررسی دقیق‌تر تعاملات بین مناطق مغزی در بیماران پارکینسون را فراهم می‌کند و می‌تواند به عنوان چارچوبی برای تحلیل مشابه در سایر اختلالات عصبی مورد استفاده قرار گیرد.",
+      "link": "https://www.nature.com/articles/s41598-026-81717-1",
+      "posted_at": 1795908115
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1795947254,
+  "updated_at": 1795971856,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -25850,6 +25850,43 @@
       "why_it_matters": "ایجاد هوش مصنوعی می‌تواند زندگی بشر را تغییر دهد و ما را به سمت ایجاد خدایان برساند. ما باید به این موضوع توجه کنیم و به ایجاد هوش مصنوعی با توجه به تأثیرات آن بر زندگی بشر بپردازیم.",
       "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQaEVuTGV5aXJBbHpWWjJ2R2NTNlZlbkdBMkRaeFhucG1jd01EallTV2hmSXNvbEFub3dTSnNvLTlINk1EOWxucEJudHloUGRNQ0hwX1Foa3VsZXJRLUdlWjRLU2JLbmNmMzZ0aVBzSmRxSXhPREV2cHluVmdYZmItSGdIZC1aUVhPNmotN3ZkR1NmME0ybC1wOGY5OS12UmpLWHVqSC1PV2l4TkJGc1NYeEJybWZNb1FFcWFLWDd2Z3N2Y3JJZ0puWlo2SFlneGVremNhVmM1My1EMnV3UVVKUl9WTi1jVUZRdG9F?oc=5",
       "posted_at": 1795947254
+    },
+    "-1004482051328:2476": {
+      "chat_id": -1004482051328,
+      "message_id": 2476,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "The Cognitive Revolution",
+      "content_type": "interviews_podcasts",
+      "category": "ai_innovators_experts",
+      "leader": "",
+      "title": "CTO شرکت Lovable: کاهش صد برابر هزینه توسعه، ۶۰۰ میلیون دلار ARR و پشتیبانی از یک‌میلیون پروژه هفتگی",
+      "summary": "فابین هیدن، مدیر فناوری شرکت Lovable، اعلام کرد که با به‌کارگیری زیرساختی شامل کنترل‌های مجوز سازمانی، تعمیر خودکار آسیب‌پذیری‌ها و تأیید رسمی قوانین امنیتی پایگاه داده، هزینه توسعه را صد برابر کاهش داده‌اند. این کاهش هزینه به شرکت اجازه داد تا به درآمد سالیانه تکراری ۶۰۰ میلیون دلار برسد و بیش از یک‌میلیون پروژه در هر هفته را پشتیبانی کند. او همچنین به مسیردهی مدل‌های پس‌زمینه، ابزارهای تجاری کامل و گسترش عوامل خودکار در وب اشاره کرد.",
+      "description": "artificial intelligence",
+      "why_it_matters": "هزینهٔ پایین‌تر توسعه، امکان ساخت برنامه‌های تخصصی برای سازندگان غیر فنی و تیم‌های بزرگ مانند Fortune 500 را فراهم می‌کند و نوآوری را در مقیاس وسیع تسریع می‌نماید. زیرساخت‌های امنیتی و مقیاس‌پذیر ارائه‌شده، الگوی جدیدی برای ارائهٔ سرویس‌های SaaS با مسئولیت‌پذیری بالا معرفی می‌کند.",
+      "link": "https://www.cognitiverevolution.ai/1m-projects-a-week-600m-arr-lovable-cto-fabian-hedin-on-empowering-everyone-to-shape-the-world/",
+      "posted_at": 1795971593
+    },
+    "-1004482051328:2477": {
+      "chat_id": -1004482051328,
+      "message_id": 2477,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Neuroscience",
+      "content_type": "research",
+      "category": "neuroscience_neuroai_bci",
+      "leader": "",
+      "title": "ارزیابی پایداری و قابلیت تعمیم روش‌های تقسیم‌بندی مغزی",
+      "summary": "مطالعه‌ای سه روش تقسیم‌بندی مغزی – AssemblyNet، FastSurfer و FreeSurfer – را با استفاده از داده‌های افراد مختلف ارزیابی کرد. نتایج نشان داد که AssemblyNet حجم قشر خاکستری بزرگ‌تری نسبت به FreeSurfer تولید می‌کند و پایداری بالاتری دارد. همچنین، FastSurfer حجم کمی بزرگ‌تر در تمام بافت‌ها ارائه می‌دهد، اما نرمال‌سازی حجم داخل‌جمجمی بر پایداری آن اثر منفی می‌گذارد.",
+      "why_it_matters": "دقت و قابلیت تعمیم الگوریتم‌های تقسیم‌بندی مغزی برای تشخیص و پیگیری بیماری‌های نورودژنراتیو بسیار مهم است. نتایج نشان می‌دهد که AssemblyNet با پایداری بالاتر و حساسیت کمتر به نرمال‌سازی، می‌تواند تخمین‌های حجمی قابل اطمینان‌تری ارائه دهد. این یافته‌ها به پژوهشگران و بالینی‌ها کمک می‌کند تا ابزار مناسب برای مطالعات چندمرکزی و طولی را انتخاب کنند.",
+      "link": "https://www.nature.com/articles/s41598-026-81024-9",
+      "posted_at": 1795971596
     }
   }
 }

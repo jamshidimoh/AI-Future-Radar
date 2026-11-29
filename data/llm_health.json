@@ -2,37 +2,43 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1795947490.794,
+      "disabled_until": 1795972186.323,
       "last_error": "quota",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1795950855.67,
+      "disabled_until": 1795975463.794,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "kiraai:kira-auto": {
+    "groq:openai/gpt-oss-20b": {
       "failures": 1,
-      "disabled_until": 1795950855.67,
-      "last_error": "quota",
+      "disabled_until": 1795975463.794,
+      "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "openrouter:recursive/flint-v1.0:free": {
       "failures": 1,
-      "disabled_until": 1795950855.67,
+      "disabled_until": 1795975463.794,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:liquid/lfm-3-1.7b:free": {
       "failures": 1,
-      "disabled_until": 1795950855.67,
+      "disabled_until": 1795975463.794,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:baidu/ernie-5.5-flash-preview:free": {
+      "failures": 1,
+      "disabled_until": 1795975463.794,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "failures": 1,
-      "disabled_until": 1795950855.67,
+      "disabled_until": 1795975463.794,
       "last_error": "rate_limit",
       "last_success": 0
     }
@@ -44,12 +50,12 @@
       "last_error": "wallet"
     }
   },
-  "updated_at": 1795947255.669742,
+  "updated_at": 1795971863.7938125,
   "version": 1,
   "telemetry": {
-    "observed_failures": 92,
-    "observed_events": 217,
-    "updated_at": 1795947255.669742
+    "observed_failures": 138,
+    "observed_events": 276,
+    "updated_at": 1795971863.7938125
   },
   "observed_failures": 0,
   "observed_events": 0

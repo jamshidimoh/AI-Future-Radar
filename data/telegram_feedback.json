@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1795908115,
+  "updated_at": 1795947254,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -25792,6 +25792,64 @@
       "why_it_matters": "این پژوهش نشان می‌دهد که با تحلیل گرافی EEG می‌توان ویژگی‌های فردی مغزی را به‌صورت قابل تشخیص و قابل مداخله استخراج کرد. این رویکرد امکان بررسی دقیق‌تر تعاملات بین مناطق مغزی در بیماران پارکینسون را فراهم می‌کند و می‌تواند به عنوان چارچوبی برای تحلیل مشابه در سایر اختلالات عصبی مورد استفاده قرار گیرد.",
       "link": "https://www.nature.com/articles/s41598-026-81717-1",
       "posted_at": 1795908115
+    },
+    "-1004482051328:2473": {
+      "chat_id": -1004482051328,
+      "message_id": 2473,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "بررسی زمان برتری ایالات‌متحده در هوش مصنوعی نسبت به چین – ۱۲ ساعت",
+      "summary": "ویدئویی با عنوان «America’s AI Lead Over China Is 12 Hours Not 12 Months – Paul Christiano» در کانال یوتیوب Dwarkesh Patel منتشر شده است. در این برنامه، Paul Christiano دربارهٔ زمان برتری ایالات‌متحده در هوش مصنوعی نسبت به چین صحبت می‌کند، اما جزئیات محتوای گفت‌وگو در متن منبع موجود نیست.",
+      "description": "Full episode: https://www.youtube.com/watch?v=SyHM5hNPAEo\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "اگر زمان برتری ایالات‌متحده در هوش مصنوعی تنها چند ساعت باشد، می‌تواند نگرش عمومی و تصمیم‌گیری‌های سیاست‌گذاران دربارهٔ سرمایه‌گذاری و رقابت فناوری را تحت تأثیر قرار دهد. درک دقیق این زمان‌سنجی می‌تواند به ارزیابی سرعت پیشرفت‌های هوش مصنوعی در دو کشور کمک کند.",
+      "link": "https://www.youtube.com/watch?v=6BxzNgQGj6E",
+      "posted_at": 1795947249
+    },
+    "-1004482051328:2474": {
+      "chat_id": -1004482051328,
+      "message_id": 2474,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Techmeme",
+      "content_type": "news",
+      "category": "ai",
+      "leader": "",
+      "title": "سامسونگ ربات انسان‌نمای جدید را به هیئت‌مدیره نشان داد؛ نمایش در CES ژانویه",
+      "summary": "سامسونگ الکترونیکس اولین ربات انسان‌نمای خود را به اعضای هیئت‌مدیره معرفی کرد. این ربات بر کنترل کامل بدن و هماهنگی حرکات تمرکز دارد و قرار است در ژانویه ماه در نمایشگاه CES به نمایش گذاشته شود. این ربات توسط هیئت‌مدیره سامسونگ بررسی شده است. سامسونگ از این ربات در نمایشگاه CES در ژانویه رونمایی خواهد کرد.",
+      "why_it_matters": "این ربات نشان‌دهنده تلاش سامسونگ برای ورود به بازار رباتیک انسان‌نما است. سامسونگ با معرفی این ربات، توانمندی‌های خود در هوش مصنوعی و مهندسی مکانیک را به نمایش می‌گذارد. این ربات می‌تواند در حوزه‌های خدماتی و مراقبتی به کار گرفته شود و رقابت در این حوزه‌ها را افزایش دهد. سامسونگ با این ربات، قصد دارد به‌سرعت در بازار رباتیک انسان‌نما حضور پیدا کند.",
+      "link": "https://www.techmeme.com/261129/p1#a261129p1",
+      "posted_at": 1795947251
+    },
+    "-1004482051328:2475": {
+      "chat_id": -1004482051328,
+      "message_id": 2475,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Dealroom)",
+      "content_type": "interview",
+      "category": "future",
+      "leader": "Yuval Noah Harari",
+      "watch_person": "Yuval Noah Harari",
+      "person_name": "Yuval Noah Harari",
+      "people_lane": true,
+      "title": "هاراری: ما خدایان را خلق می‌کنیم و آنها بر ما برده خواهند بود",
+      "summary": "یووال نوح هاراری، تاریخ‌نگار و فیلسوف اسرائیلی، در گفت‌وگو با مصطفی سلیمان، مدیرعامل شرکت AI مایکروسافت، اظهار داشته که بازار می‌گوید ما خدایان را خلق می‌کنیم و آنها بر ما برده خواهند بود. هاراری معتقد است که هوش مصنوعی می‌تواند زندگی بشر را تغییر دهد و ممکن است ما را به سمت ایجاد خدایان برساند. او همچنین اشاره کرده است که این خدایان ممکن است بر ما برده باشند و ما را تحت کنترل خود درآورند.",
+      "why_it_matters": "ایجاد هوش مصنوعی می‌تواند زندگی بشر را تغییر دهد و ما را به سمت ایجاد خدایان برساند. ما باید به این موضوع توجه کنیم و به ایجاد هوش مصنوعی با توجه به تأثیرات آن بر زندگی بشر بپردازیم.",
+      "link": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQaEVuTGV5aXJBbHpWWjJ2R2NTNlZlbkdBMkRaeFhucG1jd01EallTV2hmSXNvbEFub3dTSnNvLTlINk1EOWxucEJudHloUGRNQ0hwX1Foa3VsZXJRLUdlWjRLU2JLbmNmMzZ0aVBzSmRxSXhPREV2cHluVmdYZmItSGdIZC1aUVhPNmotN3ZkR1NmME0ybC1wOGY5OS12UmpLWHVqSC1PV2l4TkJGc1NYeEJybWZNb1FFcWFLWDd2Z3N2Y3JJZ0puWlo2SFlneGVremNhVmM1My1EMnV3UVVKUl9WTi1jVUZRdG9F?oc=5",
+      "posted_at": 1795947254
     }
   }
 }

@@ -2,47 +2,54 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1795997823.155,
+      "disabled_until": 1796038256.171,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
-      "failures": 1,
-      "disabled_until": 1796000581.757,
-      "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1796000581.757,
+      "disabled_until": 1796041283.789,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:particle-ai/particle-1:free": {
+    "kiraai:kira-auto": {
       "failures": 1,
-      "disabled_until": 1796000581.757,
+      "disabled_until": 1796041283.789,
       "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+      "failures": 1,
+      "disabled_until": 1796041283.789,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1796041283.789,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1796041283.789,
+      "last_error": "rate_limit",
       "last_success": 0
     }
   },
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1796033655.67,
+      "disabled_until": 1796124083.789,
       "last_error": "wallet"
-    },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1796018581.757,
-      "last_error": "quota"
     }
   },
-  "updated_at": 1795996981.7574542,
+  "updated_at": 1796037683.7885542,
   "version": 1,
   "telemetry": {
-    "observed_failures": 108,
-    "observed_events": 271,
-    "updated_at": 1795996981.7574542
+    "observed_failures": 86,
+    "observed_events": 183,
+    "updated_at": 1796037683.7885542
   },
   "observed_failures": 0,
   "observed_events": 0

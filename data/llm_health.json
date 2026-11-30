@@ -2,44 +2,26 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1795972186.323,
+      "disabled_until": 1795997823.155,
       "last_error": "quota",
+      "last_success": 0
+    },
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "failures": 1,
+      "disabled_until": 1796000581.757,
+      "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1795975463.794,
+      "disabled_until": 1796000581.757,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "groq:openai/gpt-oss-20b": {
+    "openrouter:particle-ai/particle-1:free": {
       "failures": 1,
-      "disabled_until": 1795975463.794,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:recursive/flint-v1.0:free": {
-      "failures": 1,
-      "disabled_until": 1795975463.794,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1795975463.794,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:baidu/ernie-5.5-flash-preview:free": {
-      "failures": 1,
-      "disabled_until": 1795975463.794,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1795975463.794,
-      "last_error": "rate_limit",
+      "disabled_until": 1796000581.757,
+      "last_error": "quota",
       "last_success": 0
     }
   },
@@ -48,14 +30,19 @@
       "failures": 1,
       "disabled_until": 1796033655.67,
       "last_error": "wallet"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1796018581.757,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1795971863.7938125,
+  "updated_at": 1795996981.7574542,
   "version": 1,
   "telemetry": {
-    "observed_failures": 138,
-    "observed_events": 276,
-    "updated_at": 1795971863.7938125
+    "observed_failures": 108,
+    "observed_events": 271,
+    "updated_at": 1795996981.7574542
   },
   "observed_failures": 0,
   "observed_events": 0

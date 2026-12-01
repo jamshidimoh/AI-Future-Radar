@@ -19,8 +19,8 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 91.162
-      verified_at: '2026-11-30T13:39:36.805505+00:00'
+      catalog_score: 91.11
+      verified_at: '2026-12-01T21:02:47.210578+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -79,8 +79,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 84.207
-      verified_at: '2026-11-30T13:39:36.805403+00:00'
+      catalog_score: 84.155
+      verified_at: '2026-12-01T21:02:47.210532+00:00'
     - id: particle-ai/particle-1:free
       free: true
       chat_capable: true
@@ -179,8 +179,8 @@ registry:
     - id: recursive/flint-v1.0:free
       health: healthy
       health_score: 100
-      catalog_score: 66.415
-      verified_at: '2026-11-30T13:39:36.805484+00:00'
+      catalog_score: 66.363
+      verified_at: '2026-12-01T21:02:47.210566+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -199,8 +199,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 62.962
-      verified_at: '2026-11-30T13:39:36.805567+00:00'
+      catalog_score: 62.91
+      verified_at: '2026-12-01T21:02:47.210613+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - priority: 6
       id: google/gemma-4-31b-it:free
@@ -212,14 +212,14 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 62.925
-      verified_at: '2026-11-30T13:39:36.805585+00:00'
+      catalog_score: 62.873
+      verified_at: '2026-12-01T21:02:47.210622+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 62.457
-      verified_at: '2026-11-30T13:39:36.805440+00:00'
+      catalog_score: 62.405
+      verified_at: '2026-12-01T21:02:47.210553+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -421,4 +421,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-11-30T13:39:36.805650+00:00'
+  last_refresh: '2026-12-01T21:02:47.210663+00:00'

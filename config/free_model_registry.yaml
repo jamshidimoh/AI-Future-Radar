@@ -19,8 +19,8 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 91.11
-      verified_at: '2026-12-01T21:02:47.210578+00:00'
+      catalog_score: 91.061
+      verified_at: '2026-12-03T02:16:08.806437+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -79,8 +79,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 84.155
-      verified_at: '2026-12-01T21:02:47.210532+00:00'
+      catalog_score: 84.106
+      verified_at: '2026-12-03T02:16:08.806400+00:00'
     - id: particle-ai/particle-1:free
       free: true
       chat_capable: true
@@ -112,6 +112,32 @@ registry:
       task_fit: 60.0
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
+    - id: ~recursive/flint-latest:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 55.0
+      task_fit: 60.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 67.995
+      verified_at: '2026-12-03T02:16:08.806349+00:00'
+    - id: recursive/flint-v1.1:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 55.0
+      task_fit: 60.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 67.993
+      verified_at: '2026-12-03T02:16:08.806371+00:00'
     - id: apodex/apodex-1.1-mini:free
       free: true
       chat_capable: true
@@ -199,8 +225,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 62.91
-      verified_at: '2026-12-01T21:02:47.210613+00:00'
+      catalog_score: 62.861
+      verified_at: '2026-12-03T02:16:08.806486+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - priority: 6
       id: google/gemma-4-31b-it:free
@@ -212,14 +238,14 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 62.873
-      verified_at: '2026-12-01T21:02:47.210622+00:00'
+      catalog_score: 62.824
+      verified_at: '2026-12-03T02:16:08.806496+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 62.405
-      verified_at: '2026-12-01T21:02:47.210553+00:00'
+      catalog_score: 62.356
+      verified_at: '2026-12-03T02:16:08.806421+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -421,4 +447,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-01T21:02:47.210663+00:00'
+  last_refresh: '2026-12-03T02:16:08.806539+00:00'

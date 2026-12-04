@@ -10,9 +10,9 @@ Status date: 2026-12-04
 
 ## پنجره شواهد نهایی
 
+- Run #1719 — SHA ca55fa67db22d06373db1349d3c64795f5dc1dd5 — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
 - Run #1718 — SHA 574a9c11a338113cf0c735e401ab5e450fe8077a — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
 - Run #1717 — SHA f7dc97e048d1a2a6189b68f1e632c5acaecfe10c — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
-- Run #1716 — SHA fbd30e3395e436746d8f8b33d37f960670da163c — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
 
 ## معیارهای پذیرش
 
@@ -35,7 +35,7 @@ Status date: 2026-12-04
 
 ## شواهد انتشار
 
-PUBLISH_PER_RUN: {1718: True, 1717: True, 1716: True}
+PUBLISH_PER_RUN: {1719: True, 1718: True, 1717: True}
 
 PROVIDER_EVIDENCE: deterministic regression True
 

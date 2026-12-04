@@ -2,55 +2,7 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796355423.453,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-31b-it:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "kiraai:kira-auto": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:baidu/ernie-5.5-flash-preview:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "failures": 1,
-      "disabled_until": 1796358409.366,
+      "disabled_until": 1796370717.292,
       "last_error": "quota",
       "last_success": 0
     }
@@ -67,12 +19,12 @@
       "last_error": "quota"
     }
   },
-  "updated_at": 1796354809.365714,
+  "updated_at": 1796370372.9223588,
   "version": 1,
   "telemetry": {
-    "observed_failures": 150,
-    "observed_events": 335,
-    "updated_at": 1796354809.365714
+    "observed_failures": 67,
+    "observed_events": 178,
+    "updated_at": 1796370372.9223588
   },
   "observed_failures": 0,
   "observed_events": 0

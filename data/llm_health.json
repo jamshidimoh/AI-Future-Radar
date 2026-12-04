@@ -2,49 +2,55 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796292357.103,
+      "disabled_until": 1796355423.453,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:baidu/ernie-5.5-flash-preview:free": {
-      "failures": 1,
-      "disabled_until": 1796295405.15,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-      "failures": 1,
-      "disabled_until": 1796295405.15,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1796295405.15,
-      "last_error": "rate_limit",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796295405.15,
+      "disabled_until": 1796358409.366,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1796295405.15,
+      "disabled_until": 1796358409.366,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "kiraai:kira-auto": {
+      "failures": 1,
+      "disabled_until": 1796358409.366,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1796358409.366,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:baidu/ernie-5.5-flash-preview:free": {
+      "failures": 1,
+      "disabled_until": 1796358409.366,
+      "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:liquid/lfm-3-1.7b:free": {
       "failures": 1,
-      "disabled_until": 1796295405.15,
+      "disabled_until": 1796358409.366,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "failures": 1,
+      "disabled_until": 1796358409.366,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "failures": 1,
-      "disabled_until": 1796295405.15,
+      "disabled_until": 1796358409.366,
       "last_error": "quota",
       "last_success": 0
     }
@@ -52,21 +58,21 @@
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1796344007.149,
+      "disabled_until": 1796441209.366,
       "last_error": "wallet"
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1796313405.15,
+      "disabled_until": 1796376409.366,
       "last_error": "quota"
     }
   },
-  "updated_at": 1796291805.1504593,
+  "updated_at": 1796354809.365714,
   "version": 1,
   "telemetry": {
-    "observed_failures": 97,
-    "observed_events": 237,
-    "updated_at": 1796291805.1504593
+    "observed_failures": 150,
+    "observed_events": 335,
+    "updated_at": 1796354809.365714
   },
   "observed_failures": 0,
   "observed_events": 0

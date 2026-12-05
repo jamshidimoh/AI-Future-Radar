@@ -2,19 +2,19 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796467549.84,
+      "disabled_until": 1796491240.81,
       "last_error": "quota",
       "last_success": 0
     },
-    "kiraai:kira-auto": {
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796470517.844,
-      "last_error": "quota",
+      "disabled_until": 1796494335.359,
+      "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:~recursive/flint-latest:free": {
       "failures": 1,
-      "disabled_until": 1796470517.844,
+      "disabled_until": 1796494335.359,
       "last_error": "quota",
       "last_success": 0
     }
@@ -27,16 +27,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1796488517.844,
+      "disabled_until": 1796512335.359,
       "last_error": "quota"
     }
   },
-  "updated_at": 1796466917.8441637,
+  "updated_at": 1796490735.3592222,
   "version": 1,
   "telemetry": {
-    "observed_failures": 94,
-    "observed_events": 227,
-    "updated_at": 1796466917.8441637
+    "observed_failures": 97,
+    "observed_events": 238,
+    "updated_at": 1796490735.3592222
   },
   "observed_failures": 0,
   "observed_events": 0

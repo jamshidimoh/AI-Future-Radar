@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1796490729,
+  "updated_at": 1796514945,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -27114,6 +27114,46 @@
       "why_it_matters": "این تحقیقات می‌تواند به پیشرفت‌های مهم در زمینه یادگیری ماشین و هوش مصنوعی کمک کند. این یافته‌ها می‌توانند به توسعه فناوری‌های جدید در این زمینه کمک کنند و عملکرد سیستم‌های هوش مصنوعی را بهبود بخشند.",
       "link": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE50N3c3WnA3Y0JxWm9rMUoxYW5xWmt6UGJHMmVxcE8zQ2F0THJPVlRaalB6SmppYjNOd2djaF9KcjFXOWtyWFRCSU5fNkVvblo5Rzd6LWpwQms2RHhLdTI1VHJ5cC0?oc=5",
       "posted_at": 1796490728
+    },
+    "-1004482051328:2541": {
+      "chat_id": -1004482051328,
+      "message_id": 2541,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "TLDR AI",
+      "content_type": "news",
+      "category": "ai",
+      "leader": "",
+      "title": "معرفی مدل چندوجهی Qwen 4؛ ارزش‌گذاری Cognition به ۷۸ میلیارد دلار رسید؛ Anthropic از honeytokens برای ایمن‌سازی عامل‌ها استفاده کرد",
+      "summary": "مدل Qwen4‑35B‑A3B یک مدل چندوجهی ترکیبی از متخصصان (Mixture‑of‑Experts) با ۲۵۶ متخصص مسیریابی است که برای اجرای هوش مصنوعی روی دستگاه‌های لبه طراحی شده است. شرکت Cognition پس از جذب بیش از ۳ میلیارد دلار سرمایه جدید، ارزش‌گذاری خود را به ۷۸ میلیارد دلار ارتقا داد؛ این افزایش تنها سه ماه پس از رسیدن به ۴۸ میلیارد دلار رخ داد. Anthropic در گزارشی دربارهٔ امنیت هوش مصنوعی، به استفاده از honeytokens برای شناسایی و مهار عامل‌های مخرب اشاره کرد.",
+      "description": "artificial intelligence",
+      "why_it_matters": "قابلیت ترکیب متخصصان در Qwen 4 نشان می‌دهد که می‌توان توان پردازشی بالا را با مصرف منابع محدود ترکیب کرد و کاربردهای هوش مصنوعی را به دستگاه‌های شخصی گسترش داد. رشد سریع ارزش‌گذاری Cognition نشانگر سرمایه‌گذاری گسترده در زیرساخت‌های پردازش و تجزیه‌وتحلیل داده‌های بزرگ است. به‌کارگیری honeytokens توسط Anthropic رویکرد پیشگیرانه‌ای برای ایمن‌سازی عامل‌های هوش مصنوعی خودمختار ارائه می‌کند و می‌تواند خطرات سایبری را در این حوزه کاهش دهد.",
+      "link": "https://tldr.tech/ai/2026-12-04",
+      "posted_at": 1796514898
+    },
+    "-1004482051328:2542": {
+      "chat_id": -1004482051328,
+      "message_id": 2542,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Open Magazine)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Dario Amodei",
+      "watch_person": "Dario Amodei",
+      "person_name": "Dario Amodei",
+      "people_lane": true,
+      "title": "Anthropic با ارزش‌گذاری 81 میلیارد دلاری در Nasdaq؛ Dario Amodei به پدرش اشاره کرد",
+      "summary": "شرکت Anthropic در بازار Nasdaq به‌صورت عمومی فهرست شد و ارزش‌گذاری آن به 81 میلیارد دلار رسید. در همین مراسم Dario Amodei، بنیان‌گذار و مدیرعامل Anthropic، در مصاحبه‌ای تازه منتشر شده دربارهٔ پدرش صحبت کرد؛ جزئیات گفت‌وگو در متن موجود ارائه نشده است.",
+      "why_it_matters": "فهرست شدن Anthropic نشانگر سرعت رشد شرکت‌های هوش مصنوعی و تمایل سرمایه‌گذاران به ورود به این حوزه است. اشارهٔ شخصی Amodei به پدرش، تصویری انسانی از رهبری شرکت ارائه می‌دهد که می‌تواند به تقویت اعتماد عمومی و سرمایه‌گذاران کمک کند.",
+      "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamxUV0NIZlVQTk82Ui1kanljMDkzNjdtXzEzdHozREpKcVBWazVvcmlDaU9JdmdPSlJDSDFNUUc2NXlDSzhfUFFSMDd4UlhNcEduUzFaNV9lZENGTk9zQVcwd2ZxSjRLcmxLRmtUdVhsR2M0d21lLXhkTXJ0bUNnVnA1QV8xTnpsbWhDc3FxSDBVVDdOYXNTZWpRTW1zU21xWGhPdGtrbU9LOTA?oc=5",
+      "posted_at": 1796514944
     }
   }
 }

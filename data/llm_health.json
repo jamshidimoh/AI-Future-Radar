@@ -2,19 +2,25 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796491240.81,
-      "last_error": "quota",
+      "disabled_until": 1796518546.032,
+      "last_error": "rate_limit",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796494335.359,
+      "disabled_until": 1796518546.032,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:~recursive/flint-latest:free": {
+    "openrouter:stealth/tinsel-alpha": {
       "failures": 1,
-      "disabled_until": 1796494335.359,
+      "disabled_until": 1796518546.032,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "failures": 1,
+      "disabled_until": 1796518546.032,
       "last_error": "quota",
       "last_success": 0
     }
@@ -27,16 +33,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1796512335.359,
+      "disabled_until": 1796536546.032,
       "last_error": "quota"
     }
   },
-  "updated_at": 1796490735.3592222,
+  "updated_at": 1796514946.0321608,
   "version": 1,
   "telemetry": {
-    "observed_failures": 97,
-    "observed_events": 238,
-    "updated_at": 1796490735.3592222
+    "observed_failures": 29,
+    "observed_events": 53,
+    "updated_at": 1796514946.0321608
   },
   "observed_failures": 0,
   "observed_events": 0

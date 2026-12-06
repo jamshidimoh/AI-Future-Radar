@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1796514945,
+  "updated_at": 1796552962,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -27154,6 +27154,46 @@
       "why_it_matters": "فهرست شدن Anthropic نشانگر سرعت رشد شرکت‌های هوش مصنوعی و تمایل سرمایه‌گذاران به ورود به این حوزه است. اشارهٔ شخصی Amodei به پدرش، تصویری انسانی از رهبری شرکت ارائه می‌دهد که می‌تواند به تقویت اعتماد عمومی و سرمایه‌گذاران کمک کند.",
       "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOamxUV0NIZlVQTk82Ui1kanljMDkzNjdtXzEzdHozREpKcVBWazVvcmlDaU9JdmdPSlJDSDFNUUc2NXlDSzhfUFFSMDd4UlhNcEduUzFaNV9lZENGTk9zQVcwd2ZxSjRLcmxLRmtUdVhsR2M0d21lLXhkTXJ0bUNnVnA1QV8xTnpsbWhDc3FxSDBVVDdOYXNTZWpRTW1zU21xWGhPdGtrbU9LOTA?oc=5",
       "posted_at": 1796514944
+    },
+    "-1004482051328:2543": {
+      "chat_id": -1004482051328,
+      "message_id": 2543,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "MarkTechPost",
+      "content_type": "research",
+      "category": "ai",
+      "leader": "",
+      "title": "Mistral AI منتشر می‌کند Crashtral، یک مدل بنیادی 1.5 میلیاردی برای شبیه‌سازی تصادف",
+      "summary": "Mistral AI Crashtral، یک مدل بنیادی 1.5 میلیاردی برای شبیه‌سازی تصادف را معرفی کرده است. این مدل با 55,049 شبیه‌سازی تصادف کامل و جلو-راستی آموزش داده شده است. Crashtral می‌تواند وضعیت کامل تصادف را در هر زمان درخواستی با یک پاس جلو به‌طور مستقیم پیش‌بینی کند و نیازی به رول‌آ웃 خودکار ندارد. Crashtral اولین مدل بنیادی فیزیکی در خانواده Forged Mistral است.",
+      "description": "artificial intelligence",
+      "why_it_matters": "Crashtral به تیم‌های CAE اجازه می‌دهد تا تحلیل ایمنی خودرو را با کاهش هزینه محاسباتی برای تولید داده‌های تصادف با کیفیت بالا سرعت‌بخشند. این مدل می‌تواند مدل‌های متخصص برای هر خودرو را شکست دهد و توسعه را در چندین پلت‌فرم خودرو راحت‌تر می‌کند.",
+      "link": "https://www.marktechpost.com/2026/12/04/mistral-crashtral-crash-simulation-foundation-model/",
+      "posted_at": 1796552793
+    },
+    "-1004482051328:2544": {
+      "chat_id": -1004482051328,
+      "message_id": 2544,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (finance.biggo.com)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Yann LeCun",
+      "watch_person": "Yann LeCun",
+      "person_name": "Yann LeCun",
+      "people_lane": true,
+      "title": "یانی لکون در کلاس مسترکلاس فاندرز 2026: آینده هوش مصنوعی در زندگی روزمره",
+      "summary": "یانی لکون، بنیانگذار AMI Labs، در کلاس مسترکلاس فاندرز 2026، در مورد ادغام کامل هوش مصنوعی در زندگی روزمره صحبت کرد. او معتقد است که هوش مصنوعی باید در صنایع مختلف مانند پزشکی، مهندسی و اقتصاد ادغام شود و همچنین در آموزش و پرورش برای استفاده دانش‌آموزان.",
+      "why_it_matters": "ادغام کامل هوش مصنوعی در زندگی روزمره می‌تواند زندگی ما را به طور کامل تغییر دهد. این ادغام در صنایع مختلف و در آموزش و پرورش می‌تواند به مزایای زیادی برای جامعه منجر شود.",
+      "link": "https://news.google.com/rss/articles/CBMiX0FVX3lxTE5lTXpDVUxjSkthZEkwaHZHZElzWEgyNmFBSVZka2FQOEJSaDlpV0xYRVU0VkQ3TVZVZnp5MVNJMHp0YjBNV1R0a1FyRDJvUUs0R3paaG12S2J6YU5YZS00?oc=5",
+      "posted_at": 1796552962
     }
   }
 }

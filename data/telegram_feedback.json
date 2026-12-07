@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1796601880,
+  "updated_at": 1796642913,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -27350,6 +27350,67 @@
       "why_it_matters": "NSA باید مطمئن شود که تحقیقات رمزنگاری AI به امنیت ملی ایالات متحده آسیب نزند. اگر این تحقیقات به امنیت ملی ایالات متحده آسیب بزند، ممکن است امنیت ملی ایالات متحده به خطر بیفتد. Raphael Satter از Reuters گزارش می‌دهد که NSA پس از درخواست گوگل، OpenAI و Anthropic برای توقف تحقیقات رمزنگاری AI، مجوزهای امنیتی را برای این تحقیقات بررسی می‌کند.",
       "link": "https://www.techmeme.com/261206/p12#a261206p12",
       "posted_at": 1796601880
+    },
+    "-1004482051328:2553": {
+      "chat_id": -1004482051328,
+      "message_id": 2553,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Computational Biology and Bioinformatics",
+      "content_type": "research",
+      "category": "ai_biology_bioinformatics",
+      "leader": "",
+      "title": "ابزار DELSSOME پیش‌بینی سریع دینامیک‌های واقعی مغز را ممکن می‌سازد",
+      "summary": "پژوهشگران ابزار DELSSOME (DEep Learning for Surrogate Statistics Optimization in MEan field modeling) را معرفی کردند؛ این سامانه به‌جای ادغام عددی معادلات دیفرانسیل، توانایی پیش‌بینی این را دارد که آیا مجموعه‌ای از پارامترها دینامیک‌های واقعی مغزی تولید می‌کند. آزمایش روی سه مدل بزرگ‌مقیاس مدارهای مغزی نشان داد که DELSSOME سرعت پیش‌بینی واقع‌گرایی را ۱٬۵۰۰ تا ۸٬۰۰۰ برابر نسبت به ادغام عددی افزایش می‌دهد. وقتی این پیش‌بینی در چارچوب بهینه‌سازی تکاملی به‌کار گرفته شد، زمان برآورد پارامترها ۵۰ تا ۱۰۰ برابر سریع‌تر شد بدون کاهش دقت. با اعمال این روش بر داده‌های ۱۲٬۰۰۵ فرد از ۱۴ مجموعه، مسیرهای سنی نرمال نسبت تحریک/مهار (E/I) استخراج شد و تفاوت‌های جنسی و الگوهای شبکه‌ای مشخص گردید.",
+      "description": "artificial intelligence",
+      "why_it_matters": "سرعت فوق‌العاده DELSSOME امکان مدل‌سازی زیست‌فیزیکی در مقیاس جمعیتی را فراهم می‌کند؛ کاری که پیش از این به‌دلیل هزینه محاسباتی ادغام عددی غیرممکن بود. توانایی تخمین نسبت E/I برای هر فرد ابزار جدیدی برای بررسی تغییرات عصبی در طول عمر و مقایسهٔ جنسیتی ارائه می‌دهد و می‌تواند به شناسایی نشانگرهای زیستی برای اختلالات مغزی کمک کند. با این حال، اعتبار پیش‌بینی‌های این سامانه به داده‌های آموزشی محدود به سه مدل خاص وابسته است و تعمیم به سایر مدل‌های زیست‌فیزیکی هنوز ثابت نشده است.",
+      "link": "https://www.nature.com/articles/s41592-026-03292-7",
+      "posted_at": 1796642693
+    },
+    "-1004482051328:2554": {
+      "chat_id": -1004482051328,
+      "message_id": 2554,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Superpower Daily)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Sam Altman",
+      "watch_person": "Sam Altman",
+      "person_name": "Sam Altman",
+      "people_lane": true,
+      "title": "سام آلتمن از اعمال نظارت شدیدتر دولتی بر پژوهش‌های رمزنگاری هوش مصنوعی حمایت کرد",
+      "summary": "سام آلتمن، مدیرعامل OpenAI، در مصاحبه‌ای با Superpower Daily حمایت خود را از اعمال کنترل‌های دولتی قوی‌تر بر تحقیقات رمزنگاری هوش مصنوعی اعلام کرد. او معتقد است نظارت می‌تواند خطرات سوءاستفاده را کاهش دهد. این اقدام همچنین می‌تواند حریم‌خصوصی داده‌ها را محافظت کند، اما ممکن است سرعت نوآوری را تحت‌تأثیر قرار دهد.",
+      "why_it_matters": "نظارت قوی‌تر بر تحقیقات رمزنگاری هوش مصنوعی می‌تواند توسعه ابزارهای مخرب را محدود کند و حریم‌خصوصی داده‌ها را محافظت نماید. این اقدام همچنین می‌تواند فشار برای تدوین قوانین واضح‌تر در سطح بین‌المللی را افزایش دهد. با این حال، ممکن است سرعت نوآوری را تحت‌تأثیر قرار دهد.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOT2Q2bXRDbzdFNU9UV1RuRmJ2dzVMLXNfTFF4cGQ0NmdZcVczWDVNekFMTGFtUUFtZTdkM2ZnTXdwTzdpV3BGZkZPckdmMW0weHRGUXlseFJIS0ZiY1QxeS1rOWQxUWdfeXg5b0UzTXh2eWlTaGpESFFjSWVCUVRUZi1WYzA0SmxhOGpaWkpQNmJkMmlhNXc4N01aT2p2XzhuRzU5OWNsWURXUQ?oc=5",
+      "posted_at": 1796642785
+    },
+    "-1004482051328:2555": {
+      "chat_id": -1004482051328,
+      "message_id": 2555,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Tech Times)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Jensen Huang",
+      "watch_person": "Jensen Huang",
+      "person_name": "Jensen Huang",
+      "people_lane": true,
+      "title": "جنسن هوانگ: ادعای قاچاق مورد مناقشه؛ جزئیات GPUهای Megaspeed نامشخص",
+      "summary": "رئیس نیدیا، جنسن هوانگ، ادعای قاچاق قطعات را مورد مناقشه قرار داده است. وی همچنین جزئیات فنی GPUهای «Megaspeed» را نامشخص اعلام کرده است. در این میان، شرکت نیدیا نقص‌های مسیرهای کنترل سخت‌افزاری را در محصولات خود برجسته کرده است. این نقص‌ها می‌تواند ریسک‌های امنیتی و پایداری سیستم‌های حیاتی را افزایش دهد.",
+      "why_it_matters": "ادعای قاچاق قطعات می‌تواند زنجیره تأمین فناوری‌های پیشرفته را مختل کند. در صورت صحت این ادعا، می‌تواند به ریسک‌های امنیتی و پایداری سیستم‌های حیاتی منجر شود. در عین حال، عرضهٔ GPUهای Megaspeed توان محاسباتی مورد نیاز هوش مصنوعی را به‌طور چشمگیری افزایش می‌دهد.",
+      "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxPYUozTnRqLXBhX3dwTjdoeGFQbldROE81YmFRTzh4X2VXRUVGMGpkandFdi1MTFpBTTEyeHhxQ2F5ckhSVmVSVmRvXzJBM0VUX1Q4azNyelFITk5QY01ZS09oWHpVdEYwODl3eVlYa0lkckYyQVY1eTBIaFFZdTZxQXB4YlNhYU04UkJUZmpTWDh1ajZhMVpLUS1YSnVscDVCQnY0aUZLUHlmTlQyMVV6TnpzbVAwemNPeFNqVG96U2ZZMlZfOXJrVUYwWDAzdDJsX1BlazczX1BDWlozVUJSWXE0RVV4QQ?oc=5",
+      "posted_at": 1796642787
     }
   }
 }

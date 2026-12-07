@@ -2,55 +2,19 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796577368.784,
+      "disabled_until": 1796602114.901,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:baidu/ernie-5.5-flash-preview:free": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "kiraai:kira-mini-1.0": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-31b-it:free": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "rate_limit",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796580401.381,
+      "disabled_until": 1796605481.635,
       "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
-      "failures": 1,
-      "disabled_until": 1796580401.381,
-      "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:~recursive/flint-latest:free": {
       "failures": 1,
-      "disabled_until": 1796580401.381,
+      "disabled_until": 1796605481.635,
       "last_error": "quota",
       "last_success": 0
     }
@@ -63,16 +27,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1796598401.381,
+      "disabled_until": 1796623481.635,
       "last_error": "quota"
     }
   },
-  "updated_at": 1796576801.3811185,
+  "updated_at": 1796601881.6348228,
   "version": 1,
   "telemetry": {
-    "observed_failures": 71,
-    "observed_events": 190,
-    "updated_at": 1796576801.3811185
+    "observed_failures": 98,
+    "observed_events": 254,
+    "updated_at": 1796601881.6348228
   },
   "observed_failures": 0,
   "observed_events": 0

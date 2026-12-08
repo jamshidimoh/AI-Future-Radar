@@ -18,6 +18,8 @@ def _reset(monkeypatch):
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
     monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
+    monkeypatch.delenv("NARAROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
     monkeypatch.setenv("RADAR_ENABLE_GEMINI_FALLBACK", "1")
     monkeypatch.delenv("RADAR_ENABLE_HF_FALLBACK", raising=False)

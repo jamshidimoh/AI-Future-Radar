@@ -52,7 +52,7 @@ def test_google_news_wrapper_is_retained_as_discovery_not_canonical_url():
     register_post(
         store,
         {"chat_id": -100123, "message_id": 79, "date": 1796680002},
-        {"title": "Aggregator-discovered story", "link": wrapper},
+        {"title": "Aggregator-discovered story", "link": wrapper, "canonical_url": wrapper},
     )
     record = store["messages"]["-100123:79"]
     assert "canonical_url" not in record

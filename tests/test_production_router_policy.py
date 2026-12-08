@@ -920,3 +920,48 @@ def test_nara_daily_free_quota_is_persisted_to_provider_utc_reset(monkeypatch, c
     output = capfd.readouterr().out
     assert "[Quota Cooldown] scope=provider target=nararouter" in output
     assert "window=daily" in output
+
+
+def test_kira_trial_quota_disables_provider_for_one_time_trial_window(monkeypatch, capfd):
+    _reset(monkeypatch)
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    monkeypatch.setenv("RADAR_MAX_LLM_ATTEMPTS", "2")
+    apply()
+    calls = []
+
+    class FakeRouter:
+        def completion(self, *, model, **_kwargs):
+            calls.append(model)
+            raise RuntimeError(
+                "KiraAI kira-mini-1.0: HTTP 429 free trial quota exhausted"
+            )
+
+    deployments = [
+        {"model_name": "radar-production-1", "model_info": {"id": "kiraai:kira-mini-1.0"}},
+        {"model_name": "radar-production-2", "model_info": {"id": "kiraai:kira-mini-1.1"}},
+        {"model_name": "radar-production-3", "model_info": {"id": "groq:openai/gpt-oss-20b"}},
+    ]
+    monkeypatch.setattr(router, "_get_litellm_router", lambda: FakeRouter())
+    monkeypatch.setattr(router, "_litellm_model_list", lambda: deployments)
+
+    result, provider = router._call_litellm("system", "user")
+
+    assert result is None
+    assert provider is None
+    assert calls == ["radar-production-1"]
+    assert "kiraai" in router._DISABLED_FAMILIES
+    output = capfd.readouterr().out
+    assert "[Quota Cooldown] scope=provider target=kiraai" in output
+    assert "window=trial" in output
+    assert "delay_seconds=31536000.0" in output
+
+
+def test_kira_trial_quota_is_provider_scoped_but_wallet_billing_is_still_billing():
+    trial_message = "KiraAI kira-mini-1.0 HTTP 429 free trial quota exhausted"
+    assert router._failure_class(trial_message) == "quota"
+    assert router._provider_quota_is_family_scoped("kiraai", "quota", trial_message)
+
+    wallet_message = "KiraAI HTTP 402 insufficient VND wallet balance"
+    assert router._failure_class(wallet_message) == "billing"
+    assert router._provider_quota_is_family_scoped("kiraai", "billing", wallet_message)

@@ -304,3 +304,54 @@ def test_dynamic_discovery_cannot_reintroduce_paid_kira_or_nara_routes(monkeypat
         row["family"] == "kiraai" and row["id"] != "kira-mini-1.0"
         for row in entries
     )
+
+
+def test_manual_kira_litellm_deployment_cannot_bypass_free_trial_model_gate(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    calls = []
+
+    class FakeRouter:
+        def completion(self, **kwargs):
+            calls.append(kwargs)
+            return None
+
+    deployment = {
+        "model_name": "radar-production-manual",
+        "model_info": {"id": "kiraai:minimax-m3-free", "response_format": True},
+    }
+    try:
+        router._call_direct_deployment(
+            FakeRouter(), deployment, "system", "user", max_tokens=128, timeout=1
+        )
+    except router.QuotaExceeded as exc:
+        assert "free-plan confirmation or credential" in str(exc)
+    else:
+        raise AssertionError("A hand-built LiteLLM deployment must not bypass the Kira free gate")
+    assert calls == []
+
+
+def test_confirmed_kira_trial_still_rejects_partner_model_on_direct_path(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    calls = []
+
+    class FakeRouter:
+        def completion(self, **kwargs):
+            calls.append(kwargs)
+            return None
+
+    deployment = {
+        "model_name": "radar-production-manual",
+        "model_info": {"id": "kiraai:qwen3.8-max-free", "response_format": True},
+    }
+    try:
+        router._call_direct_deployment(
+            FakeRouter(), deployment, "system", "user", max_tokens=128, timeout=1
+        )
+    except router.QuotaExceeded as exc:
+        assert "only Kira-owned kira- models" in str(exc)
+    else:
+        raise AssertionError("A Kira trial must not route a partner model")
+    assert calls == []

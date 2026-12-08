@@ -39,7 +39,8 @@ def build_model_list() -> list[dict[str, Any]]:
             _append(rows, order, model, ident, "GROQ_API_KEY")
     if _env("KIRAAI_FREE_TRIAL_CONFIRMED") == "1":
         _append(rows, 5, "openai/kira-mini-1.0", "kiraai-kira-mini-1.0", "KIRAAI_API_KEY", api_base="https://kiraai.vn/api/v1")
-    _append(rows, 6, "cerebras/glm-4.7", "cerebras-glm-4.7", "CEREBRAS_API_KEY")
+    if _env("CEREBRAS_FREE_TIER_CONFIRMED") == "1":
+        _append(rows, 6, "cerebras/glm-4.7", "cerebras-glm-4.7", "CEREBRAS_API_KEY")
     return rows
 
 

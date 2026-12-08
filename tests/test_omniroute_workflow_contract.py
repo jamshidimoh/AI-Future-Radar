@@ -48,6 +48,12 @@ def test_omniroute_workflow_uses_audited_release_and_only_verified_free_provider
     assert "LLM7 is not a managed production inference service" in workflow
     assert "Cloudflare" in workflow
     assert "OMNIROUTE_READY" in workflow
+    assert workflow.count("KIRAAI_API_KEY: ${{ vars.KIRAAI_FREE_TRIAL_CONFIRMED == '1' && secrets.KIRAAI_API_KEY || '' }}") == 3
+    assert workflow.count("KIRAAI_FREE_TRIAL_CONFIRMED: ${{ vars.KIRAAI_FREE_TRIAL_CONFIRMED || '0' }}") == 3
+    assert workflow.count("NARAROUTER_API_KEY: ${{ vars.NARAROUTER_FREE_TIER_CONFIRMED == '1' && secrets.NARAROUTER_API_KEY || '' }}") == 2
+    assert workflow.count("NARAROUTER_FREE_TIER_CONFIRMED: ${{ vars.NARAROUTER_FREE_TIER_CONFIRMED || '0' }}") == 2
+    assert "NARA_MODEL: auto/bynara" not in workflow
+    assert "NARAROUTER_API_KEY: ${{ secrets.NARAROUTER_API_KEY }}" not in workflow
     assert "providers test-all" not in workflow
     assert '"POST", endpoint' in workflow
     assert "/api/providers/{provider_id}/sync-models?mode=sync&quiet=1" in workflow

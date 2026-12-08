@@ -37,7 +37,9 @@ selection:
   history_topic_guard_threshold: 0.68
   history_topic_guard_soft_threshold: 0.62
   history_topic_guard_min_anchor_overlap: 2
-  people_person_cooldown_publications: 8
+  # Recent 40-post audit found repeated leader coverage (Sam Altman 4; Jensen Huang 3).
+  # Increase spacing without removing the independent expert-voice lane.
+  people_person_cooldown_publications: 12
 
 editorial:
   leader_priority_weight: 2

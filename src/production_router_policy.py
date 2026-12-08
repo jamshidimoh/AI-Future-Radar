@@ -74,6 +74,8 @@ def _openrouter_namespace(deployment_id: str) -> str:
 
 def _is_provider_quota(message: str) -> bool:
     text = str(message or "")
+    if "kiraai" in text.casefold() and _KIRAAI_TRIAL_EXHAUSTED_PATTERN.search(text):
+        return True
     if re.search(r"upstream_provider_shared_pool|free-models-per-minute", text, re.IGNORECASE):
         return False
     if re.search(r"\b402\b", text):

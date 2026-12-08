@@ -18,6 +18,9 @@ def test_temporal_trend_queries_cover_current_frontier_gaps():
         "Robotics and embodied AI research",
         "Quantum error correction and fault-tolerant computing",
         "AI compute, semiconductor and power infrastructure",
+        "Philosophy of mind and machine consciousness",
+        "Philosophy of science and AI epistemology",
+        "Strategic technology foresight and future scenarios",
     }
     for name in expected:
         marker = f'- name: "{name}"'

@@ -88,8 +88,10 @@ def register_post(store: dict[str, Any], delivery: dict[str, Any], item: dict[st
     source_published_at = item.get("published") or item.get("published_at")
     if source_published_at is not None:
         record["source_published_at"] = source_published_at
-    canonical_url = item.get("canonical_url")
+    canonical_url = str(item.get("canonical_url") or "").strip()
     raw_link = str(item.get("link") or "").strip()
+    if "news.google.com/" in canonical_url or "news.googleusercontent.com/" in canonical_url:
+        canonical_url = ""
     if not canonical_url and raw_link and "news.google.com/" not in raw_link and "news.googleusercontent.com/" not in raw_link:
         canonical_url = raw_link
     if canonical_url:

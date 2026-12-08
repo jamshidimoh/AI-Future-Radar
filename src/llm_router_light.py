@@ -56,7 +56,19 @@ def _provider_credential_available(name: str) -> bool:
     family = _provider_family(name)
     if family == "cloudflare-ai":
         return bool(os.getenv("CLOUDFLARE_API_TOKEN") and os.getenv("CLOUDFLARE_ACCOUNT_ID"))
-    env = {"groq":"GROQ_API_KEY","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
+    if family == "nararouter":
+        configured_model = os.getenv("NARA_MODEL", NARA_DEFAULT_MODEL).strip() or NARA_DEFAULT_MODEL
+        return bool(
+            os.getenv("NARAROUTER_API_KEY")
+            and os.getenv("NARAROUTER_FREE_TIER_CONFIRMED", "0").strip() == "1"
+            and configured_model == NARA_DEFAULT_MODEL
+        )
+    if family == "kiraai":
+        return bool(
+            os.getenv("KIRAAI_API_KEY")
+            and os.getenv("KIRAAI_FREE_TRIAL_CONFIRMED", "0").strip() == "1"
+        )
+    env = {"groq":"GROQ_API_KEY","openrouter":"OPENROUTER_API_KEY","huggingface":"HF_TOKEN"}.get(family)
     return bool(os.getenv(env)) if env else False
 
 def _extract_message(payload: dict):
@@ -120,8 +132,11 @@ def _cloudflare_ai(system_prompt, user_content, model, *, output_mode="native"):
 
 def _nara(system_prompt, user_content, model=None):
     key = os.getenv("NARAROUTER_API_KEY")
-    if not key: return None
+    if not key or os.getenv("NARAROUTER_FREE_TIER_CONFIRMED", "0").strip() != "1":
+        return None
     selected_model = (model or os.getenv("NARA_MODEL") or NARA_DEFAULT_MODEL).strip()
+    if selected_model != NARA_DEFAULT_MODEL:
+        raise QuotaExceeded("NaraRouter fallback accepts only the confirmed free auto/bynara route")
     payload = {"model":selected_model,"messages":[{"role":"system","content":system_prompt},{"role":"user","content":user_content}],"max_tokens":900,"temperature":0.15}
     r = requests.post("https://router.bynara.id/v1/chat/completions",headers={"Authorization":f"Bearer {key}","Content-Type":"application/json"},json=payload,timeout=8)
     if r.status_code in (401,402,403,404,429,503): raise QuotaExceeded(f"NaraRouter {selected_model}: HTTP {r.status_code} {r.text[:800]}")

@@ -267,6 +267,16 @@ def _call_direct_deployment(litellm_router,deployment,system_prompt,user_content
 
 def _failure_class(message: str) -> str:
     text = str(message or "").lower()
+    # Kira free-trial quota is a one-time promotional allowance, not a daily
+    # renewable bucket. Keep it distinct from wallet billing and generic 429s
+    # so production can persist a long provider-level cooldown.
+    if "kiraai" in text and re.search(
+        r"free.?trial.{0,50}(?:quota|limit|exhaust|deplet|used)|"
+        r"(?:quota|limit|exhaust|deplet|used).{0,50}free.?trial",
+        text,
+        re.I,
+    ):
+        return "quota"
     # A successful HTTP response with no assistant content is not a transient
     # network error. Persist it as a model-scoped incompatibility and avoid
     # repeatedly spending scarce free-tier requests on the same deployment.
@@ -327,6 +337,16 @@ def _provider_quota_is_family_scoped(family: str, reason: str, message: str) -> 
         # Workers AI free Neurons are account-wide; exhausting the daily
         # allocation must stop every model on this Cloudflare account.
         return True
+    if family == "kiraai":
+        # The Kira trial is an account-level, one-time allowance. Partner
+        # models are excluded from this chain; a trial exhaustion blocks the
+        # provider rather than retrying sibling Kira models.
+        return re.search(
+            r"free.?trial.{0,50}(?:quota|limit|exhaust|deplet|used)|"
+            r"(?:quota|limit|exhaust|deplet|used).{0,50}free.?trial",
+            message,
+            re.I,
+        ) is not None
     if family == "openrouter":
         # The free-model daily request ceiling is shared by the API key. A
         # per-minute cap is a short window and must not create a long provider

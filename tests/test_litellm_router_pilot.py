@@ -31,6 +31,7 @@ def _install_fake_litellm(monkeypatch):
 def test_model_list_is_credential_driven(monkeypatch):
     for name in ("OPENROUTER_API_KEY", "GROQ_API_KEY", "KIRAAI_API_KEY", "CEREBRAS_API_KEY"):
         monkeypatch.setenv(name, "test-key")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
 
     from src.litellm_router_pilot import build_model_list
 
@@ -41,6 +42,7 @@ def test_model_list_is_credential_driven(monkeypatch):
     assert rows[0]["litellm_params"]["model"].startswith("openrouter/")
     assert rows[1]["litellm_params"]["model"].startswith("groq/")
     assert rows[4]["litellm_params"]["api_base"] == "https://kiraai.vn/api/v1"
+    assert rows[4]["litellm_params"]["model"] == "openai/kira-mini-1.0"
     assert rows[5]["litellm_params"]["model"].startswith("cerebras/")
 
 

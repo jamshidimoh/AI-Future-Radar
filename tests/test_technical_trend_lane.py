@@ -61,3 +61,65 @@ def test_frontier_capability_candidate_is_eligible():
     selected = choose_technical_trend_candidate([item])
     assert len(selected) == 1
     assert selected[0]["technical_trend_lane_selected"] is True
+
+
+def test_agent_interoperability_is_a_frontier_technical_candidate():
+    item = {
+        "title": "Nvidia, Microsoft and OpenAI form consortium for interoperable AI agents",
+        "summary": "The effort defines agent-to-agent interoperability and a shared communication protocol.",
+        "source": "Reuters",
+        "source_type": "news",
+        "source_tier": 2,
+        "category": "ai",
+    }
+    assert is_technical_trend_candidate(item)
+    selected = choose_technical_trend_candidate([item])
+    assert len(selected) == 1
+    assert selected[0]["editorial_lane"] == "technical_trend"
+
+
+def test_deep_research_and_scientific_literature_agents_are_eligible():
+    item = {
+        "title": "DR Tulu 2 is an open deep research agent",
+        "summary": "The agent is trained in simulated environments for AI for science and scientific literature workflows.",
+        "source": "Allen Institute for AI",
+        "source_type": "research",
+        "source_tier": 1,
+        "category": "ai",
+    }
+    assert is_technical_trend_candidate(item)
+
+
+def test_convergence_frontier_signals_require_an_ai_anchor():
+    quantum = {
+        "title": "Quantum error correction advances fault-tolerant quantum computing",
+        "summary": "AI-assisted optimization improves the evaluation of logical qubits.",
+        "source": "Nature",
+        "source_type": "research",
+        "source_tier": 1,
+        "category": "quantum",
+    }
+    genome = {
+        "title": "Large-scale genome editing with CRISPR",
+        "summary": "AI-guided analysis supports precise gene editing and genome engineering.",
+        "source": "Nature",
+        "source_type": "research",
+        "source_tier": 1,
+        "category": "genetics",
+    }
+    assert is_technical_trend_candidate(quantum)
+    assert is_technical_trend_candidate(genome)
+    genome_without_ai = dict(genome, summary="A laboratory method for precise genome editing.")
+    assert not is_technical_trend_candidate(genome_without_ai)
+
+
+def test_cross_vendor_agent_connectivity_story_from_production_discovery_is_eligible():
+    item = {
+        "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+        "summary": "The initiative aims to connect AI agents through shared communication and interoperability standards.",
+        "source": "The Verge",
+        "source_type": "news",
+        "source_tier": 2,
+        "category": "ai",
+    }
+    assert is_technical_trend_candidate(item)

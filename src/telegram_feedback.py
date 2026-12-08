@@ -80,9 +80,27 @@ def register_post(store: dict[str, Any], delivery: dict[str, Any], item: dict[st
         "source", "content_type", "category", "leader", "watch_person",
         "person_name", "people_lane",
         "title", "summary", "description", "why_it_matters", "link",
+        "source_name", "source_domain", "source_tier", "source_type",
+        "mission_area", "editorial_lane", "technical_trend_score",
     ):
         if item.get(key) is not None:
             record[key] = item.get(key)
+    source_published_at = item.get("published") or item.get("published_at")
+    if source_published_at is not None:
+        record["source_published_at"] = source_published_at
+    canonical_url = str(item.get("canonical_url") or "").strip()
+    raw_link = str(item.get("link") or "").strip()
+    if "news.google.com/" in canonical_url or "news.googleusercontent.com/" in canonical_url:
+        canonical_url = ""
+    if not canonical_url and raw_link and "news.google.com/" not in raw_link and "news.googleusercontent.com/" not in raw_link:
+        canonical_url = raw_link
+    if canonical_url:
+        record["canonical_url"] = canonical_url
+    discovery_url = item.get("discovery_link") or item.get("discovery_url")
+    if not discovery_url and raw_link and ("news.google.com/" in raw_link or "news.googleusercontent.com/" in raw_link):
+        discovery_url = raw_link
+    if discovery_url:
+        record["discovery_url"] = discovery_url
     record["posted_at"] = int(delivery.get("date") or time.time())
 
 

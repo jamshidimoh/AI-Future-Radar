@@ -55,3 +55,29 @@ def test_supplemental_rss_registry_contains_no_excluded_source():
     for source in (payload or {}).get("rss_sources", []):
         assert not is_excluded_source_url(source.get("url"))
         assert not is_excluded_source_text(source.get("name"))
+
+
+
+def test_google_news_discovery_records_publisher_domain(monkeypatch):
+    class Feed:
+        entries = [{
+            "title": "A new AI research result",
+            "summary": "A scientific AI research update.",
+            "link": "https://news.google.com/rss/articles/example",
+            "source": {"title": "Nature", "href": "https://www.nature.com/"},
+        }]
+
+    monkeypatch.setattr("src.fetch_google_news._parse_feed", lambda _url: Feed())
+    query = {
+        "query": "site:nature.com AI research",
+        "category": "ai",
+        "tier": 1,
+        "content_type": "research",
+        "preferred_source": "Nature",
+    }
+
+    _, items, error = _collect_query(query, 0)
+
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["source_domain"] == "www.nature.com"

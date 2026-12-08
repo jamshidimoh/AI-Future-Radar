@@ -61,6 +61,21 @@ def _provider_runtime_available(provider: dict) -> bool:
     return provider.get("credential_valid") is not False
 
 
+def _nara_free_tier_enabled() -> bool:
+    """Require an explicit free-plan assertion and the documented free auto route."""
+    confirmed = os.getenv("NARAROUTER_FREE_TIER_CONFIRMED", "0").strip() == "1"
+    model = os.getenv("NARA_MODEL", NARA_DEFAULT_MODEL).strip() or NARA_DEFAULT_MODEL
+    return bool(confirmed and os.getenv("NARAROUTER_API_KEY", "").strip() and model == NARA_DEFAULT_MODEL)
+
+
+def _kira_free_trial_enabled() -> bool:
+    """Kira's free allowance applies only to Kira-prefixed models, not partner models."""
+    return bool(
+        os.getenv("KIRAAI_FREE_TRIAL_CONFIRMED", "0").strip() == "1"
+        and os.getenv("KIRAAI_API_KEY", "").strip()
+    )
+
+
 def _blocked_model_id(family: str, model_id: str) -> bool:
     return family == "openrouter" and model_id.strip().casefold() in _BLOCKED_OPENROUTER_IDS
 
@@ -99,6 +114,7 @@ def canonical_entries() -> list[dict]:
             not _credential_available(credential_env)
             or (account_id_env and not _credential_available(account_id_env))
             or not _provider_runtime_available(provider)
+            or (family == "kiraai" and not _kira_free_trial_enabled())
         ):
             continue
         for model in provider.get("models", []) or []:
@@ -106,6 +122,8 @@ def canonical_entries() -> list[dict]:
                 continue
             model_id = str(model.get("id") or "").strip()
             if not model_id or _blocked_model_id(family, model_id):
+                continue
+            if family == "kiraai" and not model_id.startswith("kira-"):
                 continue
             if int(model.get("priority", 9999)) >= 1000:
                 continue
@@ -193,6 +211,8 @@ def model_capability(model_id: str) -> dict:
 
 def _kiraai_call(router, system_prompt, user_content, model):
     key = os.getenv("KIRAAI_API_KEY")
+    if not _kira_free_trial_enabled() or not str(model).startswith("kira-"):
+        raise router.QuotaExceeded("KiraAI is disabled unless the Kira free-trial gate is confirmed and the model is Kira-prefixed")
     if not key:
         return None
     payload = {"model": model, "messages": [{"role": "system", "content": system_prompt}, {"role": "user", "content": user_content}], "max_tokens": 700, "temperature": 0.15}
@@ -266,7 +286,7 @@ def build_litellm_model_list() -> list[dict]:
             },
         })
 
-    if os.getenv("NARAROUTER_API_KEY", "").strip():
+    if _nara_free_tier_enabled():
         first_nara_index = next((i for i, row in enumerate(rows) if row["model_info"]["provider_family"] != "groq"), len(rows))
         rows.insert(first_nara_index, _nara_deployment(0))
 
@@ -300,8 +320,8 @@ def build_production_chain(router):
         }.get(family, family.title())
         chain.append((f"{display_family}:{model_id}", fn))
 
-    if os.getenv("NARAROUTER_API_KEY", "").strip():
-        nara_model = os.getenv("NARA_MODEL", NARA_DEFAULT_MODEL).strip()
+    if _nara_free_tier_enabled():
+        nara_model = NARA_DEFAULT_MODEL
         insert_at = next((i for i, (name, _) in enumerate(chain) if not name.startswith("Groq:")), len(chain))
         chain.insert(insert_at, (f"NaraRouter:{nara_model}", lambda sp, uc, m=nara_model: router._nara(sp, uc, m)))
 

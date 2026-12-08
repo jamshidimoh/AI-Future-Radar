@@ -78,3 +78,4 @@ def test_rss_discovery_records_the_publisher_domain(monkeypatch):
     assert error is None
     assert len(items) == 1
     assert items[0]["source_domain"] == "www.nature.com"
+    assert items[0]["source_name"] == "Nature"

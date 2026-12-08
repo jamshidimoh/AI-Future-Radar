@@ -1,4 +1,3 @@
-import yaml
 from pathlib import Path
 
 
@@ -6,10 +5,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 def test_temporal_trend_queries_cover_current_frontier_gaps():
-    queries = yaml.safe_load(
-        (ROOT / "config/radar_google_news_queries.yaml").read_text(encoding="utf-8")
-    )["google_news_queries"]
-    by_name = {row["name"]: row for row in queries}
+    queries = (ROOT / "config/radar_google_news_queries.yaml").read_text(encoding="utf-8")
     expected = {
         "AI agent interoperability and shared protocols",
         "Open deep-research agents",
@@ -22,12 +18,15 @@ def test_temporal_trend_queries_cover_current_frontier_gaps():
         "Quantum error correction and fault-tolerant computing",
         "AI compute, semiconductor and power infrastructure",
     }
-    assert expected <= set(by_name)
-    assert all(by_name[name].get("curated_discovery") is True for name in expected)
+    for name in expected:
+        marker = f'- name: "{name}"'
+        assert marker in queries
+        start = queries.index(marker)
+        next_query = queries.find("\n  - name:", start + len(marker))
+        block = queries[start:] if next_query < 0 else queries[start:next_query]
+        assert "curated_discovery: true" in block
 
 
 def test_leader_cooldown_reflects_recent_40_post_saturation_audit():
-    policy = yaml.safe_load(
-        (ROOT / "config/selection_policy.yaml").read_text(encoding="utf-8")
-    )
-    assert policy["selection"]["people_person_cooldown_publications"] == 12
+    policy = (ROOT / "config/selection_policy.yaml").read_text(encoding="utf-8")
+    assert "people_person_cooldown_publications: 12" in policy

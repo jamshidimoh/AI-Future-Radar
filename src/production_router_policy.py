@@ -57,6 +57,11 @@ _PROVIDER_AUTH_PATTERNS = re.compile(
     re.IGNORECASE,
 )
 _KIRAAI_WALLET_PATTERN = re.compile(r"(?:insufficient.*(?:vnd|wallet|balance)|wallet.*balance|vnd.*balance)", re.IGNORECASE)
+_KIRAAI_TRIAL_EXHAUSTED_PATTERN = re.compile(
+    r"free.?trial.{0,50}(?:quota|limit|exhaust|deplet|used)|"
+    r"(?:quota|limit|exhaust|deplet|used).{0,50}free.?trial",
+    re.IGNORECASE,
+)
 
 
 def _openrouter_namespace(deployment_id: str) -> str:
@@ -613,9 +618,16 @@ def _install_production_circuit_breaker() -> None:
                     router._disable(deployment_id, reason)
                     scope = "model"
 
+                kira_trial_exhausted = family == "kiraai" and bool(_KIRAAI_TRIAL_EXHAUSTED_PATTERN.search(message))
                 if reason in {"quota", "rate_limit"}:
                     retry_after = _provider_retry_after_seconds(message)
-                    if retry_after <= 0:
+                    if kira_trial_exhausted:
+                        # Kira describes this as a one-time promotional trial, not
+                        # a replenishing daily quota. Stop all Kira deployments for
+                        # one year rather than repeatedly spending requests against
+                        # an exhausted trial or falling through to wallet models.
+                        retry_after = 365.0 * 24.0 * 3600.0
+                    elif retry_after <= 0:
                         if family == "openrouter" and re.search(r"upstream_provider_shared_pool", message, re.I):
                             # Shared upstream pools commonly return 429 without
                             # a useful Retry-After header. Use a bounded five-minute
@@ -673,10 +685,10 @@ def _install_production_circuit_breaker() -> None:
                             + 86400
                         )
                         retry_after = max(5.0, next_day - time.time())
-                    retry_after = max(5.0, min(retry_after, 86400.0))
+                    retry_after = max(5.0, min(retry_after, 365.0 * 24.0 * 3600.0 if kira_trial_exhausted else 86400.0))
                     cooldown_target = family if scope == "provider" else deployment_id
                     disabled_until = time.time() + retry_after
-                    daily_window = retry_after >= 3600.0 or (
+                    daily_window = not kira_trial_exhausted and (retry_after >= 3600.0 or (
                         family == "openrouter" and re.search(r"free-models-per-day|daily", message, re.I)
                     ) or (
                         family == "groq" and re.search(r"\bTPD\b|tokens?\s+per\s+day|requests?\s+per\s+day", message, re.I)
@@ -684,8 +696,8 @@ def _install_production_circuit_breaker() -> None:
                         family == "cloudflare-ai" and re.search(r"neurons?|daily|quota|free usage|usage limit", message, re.I)
                     ) or (
                         family == "nararouter" and re.search(r"daily|tokens?\s+per\s+day|requests?\s+per\s+day|7m.{0,12}day", message, re.I)
-                    )
-                    quota_window = "daily" if daily_window else "minute"
+                    ))
+                    quota_window = "trial" if kira_trial_exhausted else "daily" if daily_window else "minute"
                     # The in-process router must observe the same provider reset
                     # as the persisted health file. Otherwise mission recovery can
                     # clear a short generic cooldown and hit a still-exhausted

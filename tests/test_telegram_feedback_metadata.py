@@ -44,3 +44,16 @@ def test_register_post_remains_backward_compatible_without_source_timestamp():
     assert record["title"] == "Legacy item"
     assert "source_published_at" not in record
     assert record["canonical_url"] == "https://example.com/story"
+
+
+def test_google_news_wrapper_is_retained_as_discovery_not_canonical_url():
+    store = {"messages": {}}
+    wrapper = "https://news.google.com/rss/articles/example"
+    register_post(
+        store,
+        {"chat_id": -100123, "message_id": 79, "date": 1796680002},
+        {"title": "Aggregator-discovered story", "link": wrapper},
+    )
+    record = store["messages"]["-100123:79"]
+    assert "canonical_url" not in record
+    assert record["discovery_url"] == wrapper

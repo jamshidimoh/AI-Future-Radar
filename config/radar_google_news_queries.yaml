@@ -206,3 +206,76 @@ google_news_queries:
     tier: 1
     content_type: leader_signal
     curated_discovery: true
+
+
+  # Time-sensitive frontier signals surfaced in the 2026-12-08 retrospective.
+  # Curated discovery raises recall; all existing evidence, quality and publication gates remain active.
+  - name: "AI agent interoperability and shared protocols"
+    query: 'site:reuters.com (Nvidia OR Microsoft OR OpenAI) ("AI agents" OR agentic) (interoperability OR consortium OR protocol)'
+    category: ai
+    tier: 1
+    content_type: news
+    preferred_source: "Reuters"
+    curated_discovery: true
+  - name: "Open deep-research agents"
+    query: 'site:allenai.org/blog ("deep research agent" OR "DR Tulu" OR "research agent")'
+    category: ai
+    tier: 1
+    content_type: research
+    preferred_source: "Allen Institute for AI"
+    curated_discovery: true
+  - name: "Agentic scientific literature workflows"
+    query: 'site:deepmind.google/blog ("scientific literature" OR "citation verification" OR "AI for science")'
+    category: ai
+    tier: 1
+    content_type: official
+    preferred_source: "Google DeepMind"
+    curated_discovery: true
+  - name: "Open-weight models for agentic software and research"
+    query: 'site:aboutamazon.com (Ergo OR "open-weights model") (agentic OR "software engineering" OR reasoning)'
+    category: ai
+    tier: 1
+    content_type: product_news
+    preferred_source: "Amazon"
+    curated_discovery: true
+  - name: "Frontier benchmarks for AI agents and research code"
+    query: 'site:bair.berkeley.edu/blog (FrontierCS OR FantasticML OR benchmark) (agents OR research OR code)'
+    category: ai
+    tier: 1
+    content_type: research
+    preferred_source: "Berkeley Artificial Intelligence Research"
+    curated_discovery: true
+  - name: "Nature Machine Intelligence frontier research"
+    query: 'site:nature.com ("multi-large language model" OR "semantic collapse" OR "AI in materials science" OR "protein design")'
+    category: ai
+    tier: 1
+    content_type: research
+    preferred_source: "Nature"
+    curated_discovery: true
+  - name: "Large-scale genome editing and CRISPR"
+    query: 'site:nature.com ("large-scale genome editing" OR CRISPR OR "homology-directed repair") (AI OR "machine learning" OR genome)'
+    category: genetics
+    tier: 1
+    content_type: research
+    preferred_source: "Nature"
+    curated_discovery: true
+  - name: "Robotics and embodied AI research"
+    query: 'site:news.mit.edu (robotics OR humanoid OR "embodied AI") (autonomous OR learning OR foundation model)'
+    category: ai
+    tier: 1
+    content_type: research
+    preferred_source: "MIT News"
+    curated_discovery: true
+  - name: "Quantum error correction and fault-tolerant computing"
+    query: 'site:nature.com ("quantum error correction" OR "fault-tolerant quantum computing" OR qubits) (AI OR machine learning OR optimization)'
+    category: quantum
+    tier: 1
+    content_type: research
+    preferred_source: "Nature"
+    curated_discovery: true
+  - name: "AI compute, semiconductor and power infrastructure"
+    query: '("AI data center" OR "AI data centre" OR "AI accelerator") (semiconductor OR power grid OR electricity OR energy infrastructure OR inference efficiency)'
+    category: ai
+    tier: 1
+    content_type: news
+    curated_discovery: true

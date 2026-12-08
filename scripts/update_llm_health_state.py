@@ -52,7 +52,7 @@ KIRAAI_WALLET_RE = re.compile(
 QUOTA_COOLDOWN_RE = re.compile(
     r"\[Quota Cooldown\]\s+scope=(?P<scope>provider|model)\s+"
     r"target=(?P<target>\S+)\s+disabled_until=(?P<until>[0-9]+(?:\.[0-9]+)?)"
-    r"(?:\s+delay_seconds=[0-9.]+)?\s+window=(?P<window>minute|daily)(?:\s+.*)?$",
+    r"(?:\s+delay_seconds=[0-9.]+)?\s+window=(?P<window>minute|daily|trial)(?:\s+.*)?$",
 )
 
 _PROVIDER_CANONICAL = {
@@ -113,7 +113,8 @@ def is_provider_scoped_failure(deployment: str, failure_kind: str, wallet_only: 
     if wallet_only or failure_kind in PROVIDER_COOLDOWN:
         return True
     return (
-        (family(deployment) == "openrouter" and failure_kind == "quota")
+        (family(deployment) == "kiraai" and failure_kind in {"quota", "billing"})
+        or (family(deployment) == "openrouter" and failure_kind == "quota")
         or (family(deployment) == "cloudflare-ai" and failure_kind in {"quota", "rate_limit"})
     )
 
@@ -131,6 +132,13 @@ def classify(message: str) -> str:
         return "auth"
     if re.search(r"\b401\b|unauthorized|unauthenticated|invalid.*(?:api|credential|key|token)|authentication", text):
         return "auth"
+    if "kiraai" in text and re.search(
+        r"free.?trial.{0,50}(?:quota|limit|exhaust|deplet|used)|"
+        r"(?:quota|limit|exhaust|deplet|used).{0,50}free.?trial",
+        text,
+        re.I,
+    ):
+        return "quota"
     # Daily/account ceilings are classified before generic 429 so they retain
     # their correct day-long reset window.
     if re.search(

@@ -8,6 +8,8 @@ This production workflow is designed to consume provider-published free allowanc
 - **Groq:** Enabled only when the repository Actions variable `GROQ_FREE_TIER_CONFIRMED=1` is set. The account must remain on Groq Free with no payment method attached. Per-model RPM/RPD/TPM/TPD response limits are honored; model-specific exhaustion cools down only that model and the cooldown follows the provider reset rather than disabling sibling models.
 - **SambaNova:** Enabled only when `SAMBANOVA_FREE_TIER_CONFIRMED=1` is set. The account must have no payment method linked, which is the documented condition for SambaNova Free Tier. The current production models have a 20 RPM, 20 RPD, and 200,000 TPD allowance per model. The provider's response headers are the source of current remaining/reset values.
 - **API.Airforce:** Enabled only when `API_AIRFORCE_FREE_TIER_CONFIRMED=1` is set. The account must be on its Free plan and have zero Pay-as-you-go wallet balance; a positive PayGo balance bypasses the Free request limits. The Free plan's published cap is 1 RPM and 1,000 RPD.
+- **NaraRouter:** Available as an independent direct fallback only when `NARAROUTER_FREE_TIER_CONFIRMED=1` and `NARAROUTER_API_KEY` are both present. The workflow pins the documented `auto/bynara` route; it does not accept a custom paid model ID. The current Free plan advertises 7M tokens/day and 15 requests/minute, resetting at 00:00 UTC. These are provider-operated quotas, not guaranteed capacity; the router persists a daily cooldown and does not probe the exhausted route again before reset.
+- **KiraAI:** Disabled by default. It is included only when `KIRAAI_FREE_TRIAL_CONFIRMED=1`, and the registry permits only the Kira-owned `kira-mini-1.0` model. Kira's free trial is limited and applies only to `kira-` prefixed models; partner models such as Qwen, MiniMax and DeepSeek are wallet-billed and are excluded from the free chain.
 
 All three opt-in variables default to `0`. The corresponding API key is not passed to the inference process unless its variable is exactly `1`. Set a variable only after checking the provider account itself; the workflow cannot infer whether an externally stored API key has a linked payment method or funded wallet.
 
@@ -28,8 +30,7 @@ Unknown quota, missing quota telemetry, missing credentials, or an account that 
 - **NVIDIA API:** Free access is restricted to prototyping, development, research, or evaluation, so it is not part of the production pool.
 - **LLM7 and AnyAPI:** Not admitted to this production route until their production eligibility and account-level no-billing cutoff can be verified.
 - **Cloudflare Workers AI:** Requires an account-specific plan check and a confirmed free-plan cap; it is not currently wired into the provisioned OmniRoute connection.
-- **NaraRouter and KiraAI:** Remain disabled in the automatic pool while their account-linking/wallet conditions are unresolved.
-- **Hugging Face:** Monthly inference credits are not treated as a guaranteed recurring hard-stop free allowance.
+- **Hugging Face:** Not enabled in the production fallback chain. The current Free account terms do not provide a recurring included inference-credit allowance.
 
 ## Required GitHub Actions variables
 
@@ -40,9 +41,11 @@ In **Repository Settings → Secrets and variables → Actions → Variables**, 
 | `GROQ_FREE_TIER_CONFIRMED` | Groq Free plan; no payment method linked |
 | `SAMBANOVA_FREE_TIER_CONFIRMED` | SambaNova account has no payment method linked |
 | `API_AIRFORCE_FREE_TIER_CONFIRMED` | API.Airforce Free plan; PayGo balance is zero |
+| `NARAROUTER_FREE_TIER_CONFIRMED` | NaraRouter Free plan active; use the documented `auto/bynara` route and confirm no paid plan/model is selected |
+| `KIRAAI_FREE_TRIAL_CONFIRMED` | Kira free trial is intentionally enabled; only `kira-mini-1.0` is admitted, and remaining trial quota has been checked |
 
 The API keys remain repository Actions secrets:
-`GROQ_API_KEY`, `SAMBANOVA_API_KEY`, and `API_AIRFORCE_API_KEY`.
+`GROQ_API_KEY`, `SAMBANOVA_API_KEY`, `API_AIRFORCE_API_KEY`, `NARAROUTER_API_KEY`, and `KIRAAI_API_KEY`. The two new provider keys are not passed to production unless their matching confirmation variable is exactly `1`.
 
 ## Official references
 
@@ -53,4 +56,7 @@ The API keys remain repository Actions secrets:
 - SambaNova rate limits and Free Tier eligibility: https://docs.sambanova.ai/docs/en/models/rate-limits
 - API.Airforce Free-plan request limits: https://api.airforce/docs/quickstart/
 - API.Airforce PayGo and billing behavior: https://api.airforce/docs/billing/
+- NaraRouter Free plan, token quota and request rate: https://router.bynara.id/pricing
+- NaraRouter free-quota reset and fair-use policy: https://router.bynara.id/fair-use
+- KiraAI free trial scope and supported model IDs: https://kiraai.vn/models/ and https://kiraai.vn/documents/
 - Mistral plan and API access: https://docs.mistral.ai/admin/billing-usage/usage-limits

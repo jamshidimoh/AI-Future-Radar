@@ -639,8 +639,27 @@ def _install_production_circuit_breaker() -> None:
                             now_utc = datetime.now(timezone.utc)
                             next_day = now_utc.replace(hour=0, minute=0, second=0, microsecond=0).timestamp() + 86400
                             retry_after = max(5.0, next_day - time.time())
+                        elif family == "nararouter" and re.search(r"daily|tokens?\s+per\s+day|requests?\s+per\s+day|7m.{0,12}day", message, re.I):
+                            # NaraRouter's Free tier is a shared daily bucket and
+                            # resets at 00:00 UTC. Do not retry its auto route before
+                            # the next reset after the 7M-token daily allowance is exhausted.
+                            now_utc = datetime.now(timezone.utc)
+                            next_day = now_utc.replace(hour=0, minute=0, second=0, microsecond=0).timestamp() + 86400
+                            retry_after = max(5.0, next_day - time.time())
                         else:
                             retry_after = 60.0
+                    if family == "nararouter" and re.search(
+                        r"daily|tokens?\s+per\s+day|requests?\s+per\s+day|7m.{0,12}day", message, re.I
+                    ):
+                        # NaraRouter's Free allowance resets at 00:00 UTC. A
+                        # generic 429 retry header must not shorten a daily reset.
+                        now_utc = datetime.now(timezone.utc)
+                        next_day = (
+                            now_utc.replace(hour=0, minute=0, second=0, microsecond=0)
+                            .timestamp()
+                            + 86400
+                        )
+                        retry_after = max(5.0, next_day - time.time())
                     if family == "cloudflare-ai" and re.search(
                         r"neurons?|daily|quota|free usage|usage limit", message, re.I
                     ):
@@ -663,6 +682,8 @@ def _install_production_circuit_breaker() -> None:
                         family == "groq" and re.search(r"\bTPD\b|tokens?\s+per\s+day|requests?\s+per\s+day", message, re.I)
                     ) or (
                         family == "cloudflare-ai" and re.search(r"neurons?|daily|quota|free usage|usage limit", message, re.I)
+                    ) or (
+                        family == "nararouter" and re.search(r"daily|tokens?\s+per\s+day|requests?\s+per\s+day|7m.{0,12}day", message, re.I)
                     )
                     quota_window = "daily" if daily_window else "minute"
                     # The in-process router must observe the same provider reset

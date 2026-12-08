@@ -19,6 +19,7 @@ def test_nara_is_independent_fallback(monkeypatch):
 
 def test_nara_uses_openai_compatible_endpoint(monkeypatch):
     monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
     seen = {}
 
     class Response:
@@ -104,3 +105,30 @@ def test_nara_daily_free_quota_is_provider_scoped_but_minute_limit_is_not():
     assert not router._provider_quota_is_family_scoped(
         "nararouter", "quota", "HTTP 429 rate_limited: retry after 60 seconds"
     )
+
+
+
+def test_nara_direct_adapter_fails_closed_without_free_tier_confirmation(monkeypatch):
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
+    assert router._nara("system", "user", "auto/bynara") is None
+
+
+def test_nara_direct_adapter_rejects_custom_paid_model(monkeypatch):
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
+    try:
+        router._nara("system", "user", "gpt-6.1-sol")
+    except router.QuotaExceeded as exc:
+        assert "only the confirmed free auto/bynara route" in str(exc)
+    else:
+        raise AssertionError("A custom Nara model must not bypass the free-route gate")
+
+
+def test_provider_credential_check_requires_explicit_free_plan_gates(monkeypatch):
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
+    monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
+    assert not router._provider_credential_available("NaraRouter:auto/bynara")
+    assert not router._provider_credential_available("KiraAI:kira-mini-1.0")

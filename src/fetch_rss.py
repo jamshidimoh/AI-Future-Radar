@@ -147,6 +147,7 @@ def _collect_source(source, categories, cutoff):
                 "link": link,
                 "summary": summary,
                 "source": source_name,
+                "source_name": source_name,
                 "source_domain": source_domain,
                 "category": matched_category,
                 "published": published_str,

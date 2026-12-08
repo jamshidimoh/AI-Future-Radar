@@ -152,6 +152,12 @@ def canonical_entries() -> list[dict]:
         family = str(candidate.get("family") or "").strip().casefold()
         if not model_id or model_id in known_ids or _blocked_model_id(family, model_id):
             continue
+        # These providers have account/trial-specific free-plan gates and do not
+        # participate in the generic dynamic discovery bridge. Keep their routes
+        # solely in the audited canonical registry to prevent stale discoveries
+        # from reintroducing paid partner models or an arbitrary Nara model.
+        if family in {"kiraai", "nararouter"}:
+            continue
         if candidate.get("free") is not True or candidate.get("chat_capable") is not True:
             continue
         # Dynamic discovery metadata is not sufficient for production JSON.

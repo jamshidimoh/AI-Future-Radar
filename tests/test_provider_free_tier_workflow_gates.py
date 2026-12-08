@@ -21,6 +21,8 @@ def test_optional_provider_credentials_are_never_passed_without_free_confirmatio
                 assert "NARAROUTER_FREE_TIER_CONFIRMED == '1'" in line
             if "GROQ_API_KEY:" in line:
                 assert "GROQ_FREE_TIER_CONFIRMED == '1'" in line
+            if "CEREBRAS_API_KEY:" in line:
+                assert "CEREBRAS_FREE_TIER_CONFIRMED == '1'" in line
 
 
 def test_kira_registry_and_pilot_only_admit_kira_owned_free_model():

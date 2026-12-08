@@ -21,6 +21,7 @@ FRONTIER_SIGNALS = (
     r"\bworld model\b", r"\bscientific discovery\b", r"\bautonomous\b",
     r"\brobotics\b", r"\bhumanoid\b", r"\bmultimodal\b",
     r"\bagent interoperability\b", r"\binteroperable agents?\b",
+    r"\bconnect(?:ing)? ai agents\b", r"\bagent connectivity\b",
     r"\bagent[- ]to[- ]agent\b", r"\bdeep research agent\b",
     r"\bai for science\b",
     r"\bprotein design\b", r"\bgene editing\b", r"\bgenome editing\b",
@@ -34,6 +35,8 @@ FRONTIER_SIGNALS = (
 
 TECHNICAL_SIGNALS = (
     r"\bagent interoperability\b", r"\binteroperable agents?\b",
+    r"\bconnect(?:ing)? ai agents\b", r"\bagent connectivity\b",
+    r"\bagent communication\b",
     r"\bagent[- ]to[- ]agent protocol\b", r"\bagent communication protocol\b",
     r"\ba2a protocol\b", r"\bdeep research agent\b", r"\bresearch agent\b",
     r"\bscientific literature\b", r"\bcitation verification\b", r"\bai for science\b",

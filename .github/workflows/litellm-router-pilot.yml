@@ -34,5 +34,6 @@ jobs:
           GROQ_API_KEY: ${{ vars.GROQ_FREE_TIER_CONFIRMED == '1' && secrets.GROQ_API_KEY || '' }}
           KIRAAI_API_KEY: ${{ vars.KIRAAI_FREE_TRIAL_CONFIRMED == '1' && secrets.KIRAAI_API_KEY || '' }}
           KIRAAI_FREE_TRIAL_CONFIRMED: ${{ vars.KIRAAI_FREE_TRIAL_CONFIRMED || '0' }}
-          CEREBRAS_API_KEY: ${{ secrets.CEREBRAS_API_KEY }}
+          CEREBRAS_API_KEY: ${{ vars.CEREBRAS_FREE_TIER_CONFIRMED == '1' && secrets.CEREBRAS_API_KEY || '' }}
+          CEREBRAS_FREE_TIER_CONFIRMED: ${{ vars.CEREBRAS_FREE_TIER_CONFIRMED || '0' }}
         run: python -u scripts/litellm_router_pilot.py

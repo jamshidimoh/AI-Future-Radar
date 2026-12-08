@@ -9,6 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_nara_is_independent_fallback(monkeypatch):
     monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
@@ -76,3 +77,30 @@ def test_nara_telegram_required_is_persisted_as_provider_auth_not_model_error():
     events = list(health_state._iter_events([line]))
     assert events == [("nararouter:auto/bynara", "failure", "auth", False)]
 
+
+
+
+def test_nara_is_not_added_when_free_tier_confirmation_is_missing(monkeypatch):
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    names = [name for name, _ in registry.build_production_chain(router)]
+    assert not any(name.startswith("NaraRouter:") for name in names)
+
+
+def test_nara_custom_paid_model_is_not_admitted_to_free_fallback(monkeypatch):
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
+    monkeypatch.setenv("NARA_MODEL", "gpt-6.1-sol")
+    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+    names = [name for name, _ in registry.build_production_chain(router)]
+    assert not any(name.startswith("NaraRouter:") for name in names)
+
+
+def test_nara_daily_free_quota_is_provider_scoped_but_minute_limit_is_not():
+    assert router._provider_quota_is_family_scoped(
+        "nararouter", "quota", "HTTP 429 daily token quota exhausted: tokens per day"
+    )
+    assert not router._provider_quota_is_family_scoped(
+        "nararouter", "quota", "HTTP 429 rate_limited: retry after 60 seconds"
+    )

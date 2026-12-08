@@ -46,6 +46,10 @@ def _reset(monkeypatch):
     monkeypatch.delenv("OMNIROUTE_MODEL", raising=False)
     monkeypatch.delenv("OMNIROUTE_TIMEOUT_SECONDS", raising=False)
     monkeypatch.delenv("OPENROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("NARAROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
+    monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
+    monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
     monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
     monkeypatch.delenv("CLOUDFLARE_ACCOUNT_ID", raising=False)
 

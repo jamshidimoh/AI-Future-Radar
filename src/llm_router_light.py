@@ -178,7 +178,13 @@ def _chain_key():
     return tuple(os.getenv(x,"") for x in (
         "GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID",
         "NARAROUTER_API_KEY", "OPENROUTER_API_KEY", "KIRAAI_API_KEY", "HF_TOKEN",
-    )) + (os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER","0"),os.getenv("RADAR_ENABLE_HF_FALLBACK","0"),os.getenv("NARA_MODEL",NARA_DEFAULT_MODEL))
+    )) + (
+        os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER", "0"),
+        os.getenv("RADAR_ENABLE_HF_FALLBACK", "0"),
+        os.getenv("NARA_MODEL", NARA_DEFAULT_MODEL),
+        os.getenv("NARAROUTER_FREE_TIER_CONFIRMED", "0"),
+        os.getenv("KIRAAI_FREE_TRIAL_CONFIRMED", "0"),
+    )
 
 def get_quality_chain():
     global _CHAIN_CACHE,_CHAIN_CACHE_KEY

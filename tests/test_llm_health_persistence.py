@@ -441,3 +441,51 @@ def test_cloudflare_workers_ai_daily_quota_persists_provider_cooldown(tmp_path, 
     assert "cloudflare-ai" in payload["providers"]
     assert payload["providers"]["cloudflare-ai"]["disabled_until"] == 4102444800.0
     assert "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast" in payload["models"]
+
+
+def test_kira_trial_quota_persists_provider_trial_cooldown(tmp_path, monkeypatch):
+    state = tmp_path / "llm_health.json"
+    log = tmp_path / "run.log"
+    log.write_text(
+        "[Production Circuit] failed=kiraai:kira-mini-1.0 reason=quota scope=provider: "
+        "exception=QuotaExceeded provider=kiraai model=kiraai:kira-mini-1.0 "
+        "KiraAI kira-mini-1.0 HTTP 429 free trial quota exhausted\n"
+        "[Quota Cooldown] scope=provider target=kiraai disabled_until=4102444800.000 "
+        "delay_seconds=31536000.0 window=trial reason=quota\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(persistence, "STATE_PATH", state)
+    monkeypatch.setattr(persistence.sys, "argv", ["update_llm_health_state.py", str(log)])
+
+    assert persistence.classify(
+        "KiraAI kira-mini-1.0 HTTP 429 free trial quota exhausted"
+    ) == "quota"
+    assert persistence.is_provider_scoped_failure(
+        "kiraai:kira-mini-1.0", "quota"
+    )
+    assert persistence.main() == 0
+    payload = json.loads(state.read_text(encoding="utf-8"))
+    assert payload["providers"]["kiraai"]["disabled_until"] == 4102444800.0
+    assert payload["providers"]["kiraai"]["last_error"] == "quota"
+
+
+def test_kira_trial_provider_cooldown_survives_success_ordering_until_manual_reset():
+    initial = {
+        "models": {},
+        "providers": {"kiraai": {"disabled_until": 4102444800.0, "last_error": "quota"}},
+    }
+    trial_cooldown = (
+        "[Quota Cooldown] scope=provider target=kiraai disabled_until=4102444800.000 "
+        "delay_seconds=31536000.0 window=trial reason=quota"
+    )
+    success = "[Light Router] success=KiraAI:kira-mini-1.0 model=kira-mini-1.0"
+
+    after_success_then_trial = persistence.clear_successful_health_records(
+        initial, [success, trial_cooldown]
+    )
+    assert "kiraai" in after_success_then_trial["providers"]
+
+    after_trial_then_success = persistence.clear_successful_health_records(
+        initial, [trial_cooldown, success]
+    )
+    assert "kiraai" not in after_trial_then_success["providers"]

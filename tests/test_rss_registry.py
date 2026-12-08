@@ -3,6 +3,7 @@ from pathlib import Path
 import yaml
 
 import src.dedup as dedup
+import src.fetch_rss as fetch_rss
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -52,3 +53,28 @@ def test_rss_cross_source_duplicate_remains_blocked_by_canonical_gate():
     ]
 
     assert len(dedup.filter_new_items(items, set())) == 1
+
+
+
+def test_rss_discovery_records_the_publisher_domain(monkeypatch):
+    class Feed:
+        entries = [{
+            "title": "A new AI research result",
+            "summary": "A scientific AI research update.",
+            "link": "https://www.nature.com/articles/example",
+        }]
+
+    monkeypatch.setattr(fetch_rss, "_parse_feed", lambda _url: Feed())
+    source = {
+        "name": "Nature",
+        "url": "https://www.nature.com/nature.rss",
+        "mission": "ai",
+        "tier": 1,
+        "type": "research",
+    }
+
+    _, items, error = fetch_rss._collect_source(source, {}, cutoff=0)
+
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["source_domain"] == "www.nature.com"

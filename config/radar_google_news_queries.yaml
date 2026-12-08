@@ -279,3 +279,27 @@ google_news_queries:
     tier: 1
     content_type: news
     curated_discovery: true
+
+
+  # Preserve the project's mind, philosophy-of-science and futures remit alongside frontier AI.
+  - name: "Philosophy of mind and machine consciousness"
+    query: '("philosophy of mind" OR "machine consciousness" OR "AI consciousness" OR "cognitive science") (AI OR "artificial intelligence" OR "large language model" OR "neural network")'
+    category: mind
+    tier: 1
+    content_type: research
+    preferred_source: "Nature"
+    curated_discovery: true
+  - name: "Philosophy of science and AI epistemology"
+    query: '("philosophy of science" OR epistemology OR "scientific explanation" OR "theory of knowledge") (AI OR "machine learning" OR "AI for science" OR "foundation model")'
+    category: mind
+    tier: 1
+    content_type: research
+    preferred_source: "Philosophy of Science"
+    curated_discovery: true
+  - name: "Strategic technology foresight and future scenarios"
+    query: '("technology foresight" OR "strategic foresight" OR "future scenarios" OR "technology futures") (AI OR quantum OR biotechnology OR robotics) (2026 OR 2027 OR scenarios OR governance)'
+    category: ai
+    tier: 1
+    content_type: analysis
+    preferred_source: "OECD"
+    curated_discovery: true

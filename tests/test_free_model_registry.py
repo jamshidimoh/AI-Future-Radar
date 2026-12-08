@@ -259,3 +259,48 @@ def test_kira_partner_model_is_rejected_even_when_free_trial_is_confirmed(monkey
         assert "Kira-prefixed" in str(exc)
     else:
         raise AssertionError("A wallet-billed partner model must never enter the free trial route")
+
+
+def test_dynamic_discovery_cannot_reintroduce_paid_kira_or_nara_routes(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
+    monkeypatch.setattr(
+        registry,
+        "discovered_candidates",
+        lambda: [
+            {
+                "id": "minimax-m3-free",
+                "family": "kiraai",
+                "free": True,
+                "chat_capable": True,
+                "json_capable": True,
+                "quality_score": 99,
+            },
+            {
+                "id": "qwen3.8-max-free",
+                "family": "kiraai",
+                "free": True,
+                "chat_capable": True,
+                "json_capable": True,
+                "quality_score": 99,
+            },
+            {
+                "id": "gpt-6.1-sol",
+                "family": "nararouter",
+                "free": True,
+                "chat_capable": True,
+                "json_capable": True,
+                "quality_score": 99,
+            },
+        ],
+    )
+
+    entries = registry.canonical_entries()
+    assert not any(row["family"] == "nararouter" for row in entries)
+    assert not any(
+        row["family"] == "kiraai" and row["id"] != "kira-mini-1.0"
+        for row in entries
+    )

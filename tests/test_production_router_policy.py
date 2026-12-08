@@ -960,6 +960,7 @@ def test_kira_trial_quota_disables_provider_for_one_time_trial_window(monkeypatc
 def test_kira_trial_quota_is_provider_scoped_but_wallet_billing_is_still_billing():
     trial_message = "KiraAI kira-mini-1.0 HTTP 429 free trial quota exhausted"
     assert router._failure_class(trial_message) == "quota"
+    assert policy._is_provider_quota(trial_message)
     assert router._provider_quota_is_family_scoped("kiraai", "quota", trial_message)
 
     wallet_message = "KiraAI HTTP 402 insufficient VND wallet balance"

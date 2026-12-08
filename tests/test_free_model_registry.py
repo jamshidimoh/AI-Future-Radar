@@ -17,6 +17,7 @@ def _reset(monkeypatch):
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
+    monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
     monkeypatch.setenv("GEMINI_API_KEY", "test-gemini")
     monkeypatch.setenv("RADAR_ENABLE_GEMINI_FALLBACK", "1")
     monkeypatch.delenv("RADAR_ENABLE_HF_FALLBACK", raising=False)
@@ -46,23 +47,27 @@ def test_runtime_chain_does_not_exhaust_groq_before_openrouter(monkeypatch):
     assert "OpenRouter:openrouter/free" not in names
 
 
-def test_kiraai_free_quota_lane_is_included_when_credentialed(monkeypatch):
+def test_kiraai_free_trial_is_opt_in_and_only_kira_prefixed_model_is_admitted(monkeypatch):
     _reset(monkeypatch)
     monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
     names = [name for name, _ in registry.build_production_chain(router)]
-    assert "KiraAI:minimax-m3-free" in names
-    assert names.index("KiraAI:minimax-m3-free") < names.index("Groq:openai/gpt-oss-20b")
-    assert "KiraAI:gpt-5.6-luna-free" not in names
-    assert "KiraAI:kira-auto" in names
+    assert not any(name.startswith("KiraAI:") for name in names)
+
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    names = [name for name, _ in registry.build_production_chain(router)]
+    assert "KiraAI:kira-mini-1.0" in names
+    assert not any(name.startswith("KiraAI:") and not name.startswith("KiraAI:kira-") for name in names)
+    assert "KiraAI:minimax-m3-free" not in names
+    assert "KiraAI:kira-auto" not in names
 
 
-def test_provider_only_kira_models_are_conservatively_scored(monkeypatch):
+def test_kira_registry_only_contains_kira_owned_free_trial_model(monkeypatch):
     _reset(monkeypatch)
     monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
-    rows = {row["id"]: row for row in registry.canonical_entries()}
-    assert rows["minimax-m3-free"]["quality_score"] > rows["kira-auto"]["quality_score"]
-    assert rows["kira-auto"]["base_quality"] <= 84
-    assert rows["qwen3.8-max-free"]["base_quality"] <= 84
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    rows = {row["id"]: row for row in registry.canonical_entries() if row["family"] == "kiraai"}
+    assert set(rows) == {"kira-mini-1.0"}
+    assert rows["kira-mini-1.0"]["free"] is True
 
 
 def test_retired_nemotron_nano_and_qwen38_are_not_trusted(monkeypatch):
@@ -99,6 +104,7 @@ def test_nemotron_ultra_uses_prompt_json_not_response_format(monkeypatch):
 def test_kiraai_adapter_is_openai_compatible(monkeypatch):
     _reset(monkeypatch)
     monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
     seen = {}
 
     class Response:
@@ -115,10 +121,10 @@ def test_kiraai_adapter_is_openai_compatible(monkeypatch):
         return Response()
 
     monkeypatch.setattr(registry.requests, "post", post)
-    fn = dict(registry.build_production_chain(router))["KiraAI:minimax-m3-free"]
+    fn = dict(registry.build_production_chain(router))["KiraAI:kira-mini-1.0"]
     assert fn("system", "user") == '{"ok":true}'
     assert seen["url"] == "https://kiraai.vn/api/v1/chat/completions"
-    assert seen["json"]["model"] == "minimax-m3-free"
+    assert seen["json"]["model"] == "kira-mini-1.0"
     assert seen["json"]["max_tokens"] == 700
 
 
@@ -238,3 +244,16 @@ def test_cloudflare_direct_adapter_sends_json_mode_and_extracts_content(monkeypa
     )
     assert seen["headers"]["Authorization"] == "Bearer test-cloudflare-token"
     assert seen["json"]["response_format"] == {"type": "json_object"}
+
+
+
+def test_kira_partner_model_is_rejected_even_when_free_trial_is_confirmed(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
+    try:
+        registry._kiraai_call(router, "system", "user", "minimax-m3-free")
+    except router.QuotaExceeded as exc:
+        assert "Kira-prefixed" in str(exc)
+    else:
+        raise AssertionError("A wallet-billed partner model must never enter the free trial route")

@@ -163,6 +163,7 @@ def test_wallet_exhaustion_is_family_scoped_and_survives_recovery_reset():
 def test_wallet_exhaustion_skips_sibling_models_but_keeps_other_provider_fallback(monkeypatch):
     _reset()
     monkeypatch.setenv("KIRAAI_API_KEY", "test-kiraai")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     calls = []
 
@@ -264,6 +265,7 @@ def test_nar_router_telegram_link_requirement_is_family_scoped_auth():
 def test_nara_router_telegram_link_requirement_skips_siblings_but_keeps_other_fallback(monkeypatch):
     _reset()
     monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     calls = []
 

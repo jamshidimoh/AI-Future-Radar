@@ -204,7 +204,6 @@ def _fallback_quality(model_id: str) -> tuple[float, float, str]:
         "qwen/qwen3.6-27b": (93, 97, "curated-independent"),
         "openai/gpt-oss-20b": (84, 91, "curated-independent"),
         "openai/gpt-oss-20b:free": (84, 91, "curated-independent"),
-        "minimax-m3-free": (89, 95, "curated-independent"),
     }
     return overrides.get(model_id.lower(), (0, 0, "unverified"))
 
@@ -232,7 +231,8 @@ def refresh() -> dict:
     registry = copy.deepcopy(static["registry"])
     token_or = os.getenv("OPENROUTER_API_KEY")
     token_groq = os.getenv("GROQ_API_KEY")
-    token_kira = os.getenv("KIRAAI_API_KEY")
+    kira_trial_confirmed = os.getenv("KIRAAI_FREE_TRIAL_CONFIRMED", "0").strip() == "1"
+    token_kira = os.getenv("KIRAAI_API_KEY") if kira_trial_confirmed else None
     token_flr = os.getenv("FREE_LLM_ROUTER_API_KEY")
     generated_at = datetime.now(timezone.utc).isoformat()
 
@@ -256,9 +256,12 @@ def refresh() -> dict:
             provider["validation"] = groq_reason
             catalog = groq_models
         elif family == "kiraai":
-            provider["credential_valid"] = kira_ok
-            provider["validation"] = kira_reason
-            catalog = kira_models
+            provider["credential_valid"] = kira_ok and kira_trial_confirmed
+            provider["validation"] = (
+                kira_reason if kira_trial_confirmed
+                else "disabled: set KIRAAI_FREE_TRIAL_CONFIRMED=1 after verifying the Kira free trial"
+            )
+            catalog = kira_models if kira_trial_confirmed else {}
         else:
             env_name = str(provider.get("credential_env") or "").strip()
             provider["credential_valid"] = bool(env_name and os.getenv(env_name))
@@ -290,7 +293,13 @@ def refresh() -> dict:
                 model["enabled"] = False
                 model["runtime_reason"] = "not_listed"
             elif family == "kiraai":
-                if not live or not provider["credential_valid"]:
+                if not model_id.startswith("kira-"):
+                    model["enabled"] = False
+                    model["runtime_reason"] = "partner_model_excluded_from_free_trial"
+                elif not kira_trial_confirmed:
+                    model["enabled"] = False
+                    model["runtime_reason"] = "free_trial_not_confirmed"
+                elif not live or not provider["credential_valid"]:
                     model["enabled"] = False
                     model["runtime_reason"] = "provider_unavailable"
                 else:
@@ -361,7 +370,10 @@ def refresh() -> dict:
             "provider_validation": {
                 "openrouter": {"valid": or_auth_ok, "reason": f"{or_auth_reason}; {or_catalog_reason}; {or_benchmark_reason}"},
                 "groq": {"valid": groq_ok, "reason": groq_reason},
-                "kiraai": {"valid": kira_ok, "reason": kira_reason},
+                "kiraai": {
+                    "valid": kira_ok and kira_trial_confirmed,
+                    "reason": kira_reason if kira_trial_confirmed else "free trial not explicitly confirmed",
+                },
                 "free_llm_router": {"valid": flr_ok, "reason": flr_reason},
             },
             "evidence": {

@@ -50,6 +50,9 @@ def _reset(monkeypatch):
     monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
     monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
+    monkeypatch.delenv("NARAROUTER_API_KEY", raising=False)
+    monkeypatch.delenv("NARAROUTER_FREE_TIER_CONFIRMED", raising=False)
+    monkeypatch.delenv("KIRAAI_FREE_TRIAL_CONFIRMED", raising=False)
     monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
     monkeypatch.delenv("CLOUDFLARE_ACCOUNT_ID", raising=False)
 
@@ -323,6 +326,7 @@ def test_production_openrouter_upstream_shared_pool_is_model_scoped(monkeypatch)
 def test_kira_wallet_error_does_not_disable_kira_family(monkeypatch):
     _reset(monkeypatch)
     monkeypatch.setenv("KIRAAI_API_KEY", "test-kira")
+    monkeypatch.setenv("KIRAAI_FREE_TRIAL_CONFIRMED", "1")
     apply()
     calls = []
 
@@ -883,3 +887,36 @@ def test_cloudflare_daily_neuron_quota_is_account_scoped(monkeypatch):
     assert router._failure_class(
         "Cloudflare Workers AI HTTP 403 permission denied"
     ) == "auth"
+
+
+
+def test_nara_daily_free_quota_is_persisted_to_provider_utc_reset(monkeypatch, capfd):
+    _reset(monkeypatch)
+    monkeypatch.setenv("NARAROUTER_API_KEY", "test-nara")
+    monkeypatch.setenv("NARAROUTER_FREE_TIER_CONFIRMED", "1")
+    monkeypatch.setenv("RADAR_MAX_LLM_ATTEMPTS", "2")
+    apply()
+
+    class FakeRouter:
+        def completion(self, **_kwargs):
+            raise RuntimeError(
+                "NaraRouter auto/bynara: HTTP 429 daily token quota exhausted; tokens per day exceeded"
+            )
+
+    deployments = [
+        {
+            "model_name": "radar-production-1",
+            "model_info": {"id": "nararouter:auto/bynara"},
+        }
+    ]
+    monkeypatch.setattr(router, "_get_litellm_router", lambda: FakeRouter())
+    monkeypatch.setattr(router, "_litellm_model_list", lambda: deployments)
+
+    result, provider = router._call_litellm("system", "user")
+
+    assert result is None
+    assert provider is None
+    assert "nararouter" in router._DISABLED_FAMILIES
+    output = capfd.readouterr().out
+    assert "[Quota Cooldown] scope=provider target=nararouter" in output
+    assert "window=daily" in output

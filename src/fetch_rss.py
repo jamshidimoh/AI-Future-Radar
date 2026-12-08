@@ -7,6 +7,7 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
+from urllib.parse import urlsplit
 
 import feedparser
 import requests
@@ -140,11 +141,13 @@ def _collect_source(source, categories, cutoff):
                     break
 
         if matched_category:
+            source_domain = urlsplit(link).netloc.lower() if link else ""
             results.append({
                 "title": title,
                 "link": link,
                 "summary": summary,
                 "source": source_name,
+                "source_domain": source_domain,
                 "category": matched_category,
                 "published": published_str,
                 "source_tier": source.get("tier", 3),

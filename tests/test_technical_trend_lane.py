@@ -111,3 +111,15 @@ def test_convergence_frontier_signals_require_an_ai_anchor():
     assert is_technical_trend_candidate(genome)
     genome_without_ai = dict(genome, summary="A laboratory method for precise genome editing.")
     assert not is_technical_trend_candidate(genome_without_ai)
+
+
+def test_cross_vendor_agent_connectivity_story_from_production_discovery_is_eligible():
+    item = {
+        "title": "Nvidia, Microsoft, and OpenAI team up to connect AI agents",
+        "summary": "The initiative aims to connect AI agents through shared communication and interoperability standards.",
+        "source": "The Verge",
+        "source_type": "news",
+        "source_tier": 2,
+        "category": "ai",
+    }
+    assert is_technical_trend_candidate(item)

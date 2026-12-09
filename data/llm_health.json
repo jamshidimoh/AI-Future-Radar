@@ -1,49 +1,72 @@
 {
   "models": {
+    "groq:openai/gpt-oss-120b": {
+      "failures": 1,
+      "disabled_until": 1796827642.762,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "failures": 1,
+      "disabled_until": 1796831055.281,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1796765513.389,
+      "disabled_until": 1796831055.281,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "kiraai:kira-auto": {
+      "failures": 1,
+      "disabled_until": 1796831055.281,
+      "last_error": "quota",
       "last_success": 0
     },
     "openrouter:liquid/lfm-3-1.7b:free": {
       "failures": 1,
-      "disabled_until": 1796765513.389,
+      "disabled_until": 1796831055.281,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:google/gemma-4-26b-a4b-it:free": {
       "failures": 1,
-      "disabled_until": 1796765513.389,
+      "disabled_until": 1796831055.281,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "failures": 1,
-      "disabled_until": 1796765513.389,
+      "disabled_until": 1796831055.281,
       "last_error": "invalid_response",
       "last_success": 0
     },
-    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+    "openrouter:~recursive/flint-latest:free": {
       "failures": 1,
-      "disabled_until": 1796765513.389,
-      "last_error": "invalid_response",
+      "disabled_until": 1796831055.281,
+      "last_error": "quota",
       "last_success": 0
     }
   },
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1796766585.705,
+      "disabled_until": 1796913855.281,
       "last_error": "wallet"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1796849055.281,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1796761913.3893135,
+  "updated_at": 1796827455.2808578,
   "version": 1,
   "telemetry": {
-    "observed_failures": 155,
-    "observed_events": 289,
-    "updated_at": 1796761913.3893135
+    "observed_failures": 176,
+    "observed_events": 348,
+    "updated_at": 1796827455.2808578
   },
   "observed_failures": 0,
   "observed_events": 0

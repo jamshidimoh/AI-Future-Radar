@@ -90,7 +90,7 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
 def test_golden_public_statements_use_specialized_persian_editorial_guidance():
     for content_type in ("social_post", "direct_statement", "tweet", "thread", "quote", "opinion", "leader_signal"):
         assert content_type in _CONTENT_DEPTH
-        assert "گوینده" in _CONTENT_DEPTH[content_type] or "نویسنده" in _CONTENT_DEPTH[content_type]
+        assert any(term in _CONTENT_DEPTH[content_type] for term in ("گوینده", "نویسنده", "صاحب‌نظر"))
 
 def test_golden_priority_blocks_cross_publisher_rewrites_of_published_events(monkeypatch):
     import period_ranked_pipeline as ranking

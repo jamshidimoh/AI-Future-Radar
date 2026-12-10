@@ -6,7 +6,7 @@ import re
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import feedparser
@@ -176,6 +176,16 @@ def _load_watchlist_people_queries():
         logger.warning("Leader watchlist unavailable for generic discovery: %s", exc, exc_info=True)
         return []
     people = payload.get("people", {}) if isinstance(payload, dict) else {}
+    try:
+        golden_policy = yaml.safe_load((_ROOT / "config" / "golden_priority.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        golden_policy = {}
+    golden_people = {str(name).strip().casefold() for name in golden_policy.get("people", [])}
+    try:
+        golden_cutoff = datetime.strptime(str(golden_policy.get("effective_from") or "2026-12-10"), "%Y-%m-%d").date()
+        golden_after = (golden_cutoff - timedelta(days=1)).isoformat()
+    except ValueError:
+        golden_after = "2026-12-09"
     rows = []
     if isinstance(people, dict):
         for group, cfg in people.items():
@@ -211,6 +221,11 @@ def _load_watchlist_people_queries():
                     f'(launch OR announces OR announced OR acquisition OR research OR policy OR regulation OR '
                     f'forecast OR prediction OR investment OR product OR model OR platform OR partnership OR electricity OR "power demand" OR "data center" OR infrastructure)'
                 )
+                if name.casefold() in golden_people:
+                    date_filter = f" after:{golden_after}"
+                    voice_query += date_filter
+                    social_query += date_filter
+                    activity_query += date_filter
                 common = {
                     "watch_person": name,
                     "category": category,

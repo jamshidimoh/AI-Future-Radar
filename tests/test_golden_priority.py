@@ -88,9 +88,18 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
 
 
 def test_golden_public_statements_use_specialized_persian_editorial_guidance():
-    for content_type in ("social_post", "direct_statement", "tweet", "thread", "quote", "opinion", "leader_signal"):
+    required_terms = {
+        "social_post": "نویسنده",
+        "direct_statement": "گوینده",
+        "tweet": "گوینده",
+        "thread": "گوینده",
+        "quote": "قابل انتساب",
+        "opinion": "صاحب‌نظر",
+        "leader_signal": "گوینده",
+    }
+    for content_type, term in required_terms.items():
         assert content_type in _CONTENT_DEPTH
-        assert any(term in _CONTENT_DEPTH[content_type] for term in ("گوینده", "نویسنده", "صاحب‌نظر"))
+        assert term in _CONTENT_DEPTH[content_type]
     golden_depth = _summary_depth({"content_type": "social_post", "golden_priority": True})
     ordinary_depth = _summary_depth({"content_type": "social_post"})
     assert _CONTENT_DEPTH["social_post"] in golden_depth

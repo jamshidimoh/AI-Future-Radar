@@ -71,6 +71,9 @@ _LEADER_STRONG_CONTEXT_TERMS = (
     "deepmind", "nvidia", "meta", "google", "microsoft", "apple", "amazon", "technology", "tech", "europe", "eu",
     "european", "regulation", "regulatory", "policy", "government", "law", "legislation", "governance", "safety", "risk",
     "future", "innovation", "economy", "education", "jobs", "labor", "workforce", "health", "science", "research",
+    "consciousness", "cognition", "cognitive science", "philosophy of mind", "philosophy of science",
+    "sentience", "qualia", "neuroscience", "predictive processing", "integrated information",
+    "global workspace", "quantum", "biotechnology", "gene editing", "crispr",
     "infrastructure", "energy", "electricity", "electric power", "power demand", "power supply", "power grid", "grid", "data center power", "data centre power", "compute capacity", "compute bottleneck", "autonomy", "cybersecurity", "security", "consciousness", "singularity", "intimacy",
 )
 _LEADER_SIGNAL_CONTEXT_TERMS = (
@@ -211,7 +214,7 @@ def _load_watchlist_people_queries():
                 voice_query = (
                     f'"{name}" (interview OR podcast OR keynote OR speech OR lecture OR '
                     f'"in conversation" OR transcript OR fireside OR panel OR roundtable OR debate OR "Q&A") '
-                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness)'
+                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "philosophy of science" OR quantum OR biotechnology)'
                 )
                 social_query = (
                     f'"{name}" (tweet OR tweets OR post OR posted OR writes OR wrote OR statement OR '

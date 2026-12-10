@@ -4,6 +4,7 @@ import yaml
 
 from src.fetch_google_news import _load_watchlist_people_queries
 from src.golden_priority import apply_golden_priority, load_golden_priority_policy
+from src.golden_coverage import build_golden_coverage_report, write_golden_coverage_report
 from src.story_gate import _technology_relevant
 from src.summarize import _CONTENT_DEPTH, _DEFAULT_CONTENT_DEPTH, _summary_depth
 
@@ -236,4 +237,55 @@ def test_golden_priority_recognizes_configured_expert_podcast_rss_items():
     )
     assert result[0]["golden_priority"] is True
     assert result[0]["leader"] == "Sam Altman"
+
+def test_golden_coverage_report_counts_people_sources_and_query_formats(tmp_path):
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    plan = [
+        {"watch_person": "Sam Altman", "leader_format": "voice"},
+        {"watch_person": "Sam Altman", "leader_format": "social_post"},
+        {"watch_person": "Dario Amodei", "leader_format": "voice"},
+    ]
+    raw = [
+        {"title": "Sam Altman interview on AI", "watch_person": "Sam Altman"},
+        {"title": "A Dario Amodei discussion", "leader": "Dario Amodei"},
+    ]
+    tagged = [
+        {
+            "title": "Sam Altman interview on AI",
+            "watch_person": "Sam Altman",
+            "golden_priority": True,
+            "source": "Lex Fridman Podcast",
+            "source_type": "expert_interviews",
+            "content_type": "interview",
+            "published": "2026-12-10T12:00:00Z",
+            "link": "https://example.org/sam",
+        },
+    ]
+    report = build_golden_coverage_report(
+        raw, tagged, policy, query_plan=plan,
+        youtube_channels=[{"name": "TED"}],
+        rss_sources=[{"name": "Lex Fridman Podcast"}],
+        run_id="unit-test",
+        generated_at="2026-12-10T12:00:00+00:00",
+    )
+    assert report["people_total"] == 20
+    assert report["people_with_qualifying_candidates"] == 1
+    assert report["people_observed_coverage_percent"] == 5.0
+    sam = next(row for row in report["people"] if row["person"] == "Sam Altman")
+    assert sam["planned_queries"] == 2
+    assert sam["raw_mentions"] == 1
+    assert sam["qualifying_candidates"] == 1
+    assert report["qualifying_candidates_by_source"] == {"Lex Fridman Podcast": 1}
+    assert report["interpretation"]["not_a_recall_measure"] is True
+    path = write_golden_coverage_report(report, tmp_path / "coverage.json")
+    assert path.exists()
+    assert '"run_id": "unit-test"' in path.read_text(encoding="utf-8")
+
+
+def test_golden_coverage_does_not_call_missing_results_source_failures():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    report = build_golden_coverage_report([], [], policy, query_plan=[])
+    assert report["people_with_qualifying_candidates"] == 0
+    assert report["interpretation"]["source_attempt_status"] == "not_instrumented_by_current_fetcher_contract"
+    assert report["interpretation"]["no_result_does_not_mean_source_unavailable"] is True
 

@@ -457,7 +457,19 @@ def _global_ranked_selection(items, max_posts, max_per_source, max_per_type, pol
     ), reverse=True)
     priority_candidates = [x for x in eligible if x.get("_rank_is_tier0")]
     normal = [x for x in eligible if not x.get("_rank_is_tier0")]
-    priority = _priority_story_diversified(priority_candidates)
+    # Golden Priority must retain every independent qualifying event from a
+    # watched person; the ordinary Tier-0 lane keeps its legacy one-per-person
+    # diversity rule. Event-level deduplication has already run upstream.
+    golden_priority_candidates = [x for x in priority_candidates if x.get("golden_priority")]
+    ordinary_priority_candidates = [x for x in priority_candidates if not x.get("golden_priority")]
+    golden_priority_candidates.sort(
+        key=lambda x: (
+            freshness_score(x, 36.0),
+            str(x.get("published") or x.get("published_at") or ""),
+        ),
+        reverse=True,
+    )
+    priority = golden_priority_candidates + _priority_story_diversified(ordinary_priority_candidates)
     priority_ids = {id(x) for x in priority}
     normal = [x for x in normal if id(x) not in priority_ids]
     contract = load_editorial_contract()

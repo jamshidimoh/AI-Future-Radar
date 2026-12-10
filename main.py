@@ -412,12 +412,13 @@ def _refill_after_late_dedup(selected, editorial_pool, select_editorial_fn, max_
         # Bootstrap selection already has explicit People batching plus the
         # independent special lanes. Never refill with normal-lane candidates.
         return selected
-    golden_count = sum(1 for x in selected if x.get("golden_priority"))
-    target = golden_count + min(runtime_selection_cap, max_posts + int(policy.get("leader_protected_max", 2) or 2) + MAX_MIND_IDEAS_VOICES_PER_PERIOD)
+    target_cap = min(runtime_selection_cap, max_posts + int(policy.get("leader_protected_max", 2) or 2) + MAX_MIND_IDEAS_VOICES_PER_PERIOD)
     people_selected = [x for x in selected if x.get("people_lane")]
     non_people_selected = [x for x in selected if not x.get("people_lane")]
     non_people_selected = _filter_new_items_with_history(non_people_selected, seen_hashes, seen_signatures)
     selected = people_selected + non_people_selected
+    golden_count = sum(1 for x in selected if x.get("golden_priority"))
+    target = golden_count + target_cap
     existing = {_publication_identity(x) for x in selected}
     pool = [x for x in editorial_pool if not x.get("people_lane") and not x.get("protected_content") and not x.get("protected_slot") and _publication_identity(x) not in existing]
     pool = _filter_new_items_with_history(pool, seen_hashes, seen_signatures)

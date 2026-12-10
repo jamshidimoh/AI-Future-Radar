@@ -16,6 +16,12 @@ VOICE_MARKERS = (
     "statement", "tweet", "thread", "مصاحبه", "پادکست", "گفتگو", "گفت‌وگو",
     "اظهارنظر", "بیانیه", "دیدگاه",
 )
+PERSON_ALIASES = {
+    "yuval noah harari": ("yuval harari",),
+    "geoffrey hinton": ("geoff hinton",),
+    "yann lecun": ("yann le cun", "yann le-cun"),
+    "fei-fei li": ("fei fei li",),
+}
 
 
 def load_golden_priority_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
@@ -49,15 +55,24 @@ def _published_date(item: dict[str, Any]) -> date | None:
 
 
 def _person_name(item: dict[str, Any], people: set[str]) -> str:
+    aliases = {
+        alias.casefold(): canonical
+        for canonical, variants in PERSON_ALIASES.items()
+        for alias in (canonical, *variants)
+        if canonical in people
+    }
     for key in ("watch_person", "leader", "person_name", "person", "speaker", "interviewee", "guest"):
         raw = str(item.get(key) or "").strip()
-        if raw.casefold() in people:
-            return raw
+        if raw.casefold() in aliases:
+            return aliases[raw.casefold()]
     text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "description", "speakers"))
     folded = text.casefold()
     for name in sorted(people, key=len, reverse=True):
         if name in folded:
             return name
+        for alias in PERSON_ALIASES.get(name, ()):
+            if alias.casefold() in folded:
+                return name
     return ""
 
 

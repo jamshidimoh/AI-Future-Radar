@@ -5,7 +5,7 @@ import yaml
 from src.fetch_google_news import _load_watchlist_people_queries
 from src.golden_priority import apply_golden_priority, load_golden_priority_policy
 from src.story_gate import _technology_relevant
-from src.summarize import _CONTENT_DEPTH
+from src.summarize import _CONTENT_DEPTH, _DEFAULT_CONTENT_DEPTH, _summary_depth
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -91,6 +91,10 @@ def test_golden_public_statements_use_specialized_persian_editorial_guidance():
     for content_type in ("social_post", "direct_statement", "tweet", "thread", "quote", "opinion", "leader_signal"):
         assert content_type in _CONTENT_DEPTH
         assert any(term in _CONTENT_DEPTH[content_type] for term in ("گوینده", "نویسنده", "صاحب‌نظر"))
+    golden_depth = _summary_depth({"content_type": "social_post", "golden_priority": True})
+    ordinary_depth = _summary_depth({"content_type": "social_post"})
+    assert _CONTENT_DEPTH["social_post"] in golden_depth
+    assert _DEFAULT_CONTENT_DEPTH in ordinary_depth
 
 def test_golden_priority_blocks_cross_publisher_rewrites_of_published_events(monkeypatch):
     import period_ranked_pipeline as ranking

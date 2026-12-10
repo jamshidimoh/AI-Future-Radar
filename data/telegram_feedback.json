@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1796897980,
+  "updated_at": 1796901013,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -27995,6 +27995,55 @@
       "source_published_at": "2026-11-23 08:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxONWIyU0hyZ3I3QlZBOFJxLTIwS1Vhbl80X1A2WW1lWGFZLXNBM3NuUTdQcWFnZFp4WmhYZmtKeEpzMnZsY19GTHJibzY1R1pzb2UyaEdjVEI0RTFTTHhTUVprMGlKS3RMWW5PV0NxS1o2RTkwQU9IQnRsenIzTWdvN3EtTUFqM0F3THhEdjV3SVM4LVlISGJMSFIweGMwUC1mTHZXdXFMVUQzMFYyTjdsUEtaYi1yZWNvZ2g5LUNuVUlGTmxIX3ZhcjBFVl9GU1lfcTktZk5hVVQyV3NYVjNEenVHM0J5cHE1VF9yZGhtOEhFMmh3QUVV0gH8AUFVX3lxTFBpUi12Z2FjS0llbHhSNkNXUWxWSEZlQmVSYnBSMS1ZNGxQRnduMEYyTXluSjM2d2puTWdmSE1udkNOdlVUSnotT01VRzZzX0tGeFNfRVZhSFNHVVlIR2dkaUQ1c2FfOHk0SURDTGdXdlVTb0ZsdVNmTklxMlRLRmstUE1BbDA4SFJRSmZHWUlLZlZ3bXc2ZHVfSkNfWi10Z2s3U3V3VEdLeGVZR0tidTZ5M2pGZVN5SGY5QkVkdWFmeUw2ZWZ1SUlzLXdTSERSS2U2LXVXMlRWTTFrd201ZVFRNnc1UHpKS1ZaczlMNVp1bm15UkdWWUtKaTgzZQ?oc=5",
       "posted_at": 1796897980
+    },
+    "-1004482051328:2580": {
+      "chat_id": -1004482051328,
+      "message_id": 2580,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Machine Learning",
+      "content_type": "research",
+      "category": "ai_science",
+      "leader": "",
+      "title": "همکاری Bidirectional انسان و AI در ارزیابی تومور مغزی عملکرد هر دو انسان متخصص و Agent AI را بهبود می‌بخشد",
+      "summary": "تحقیقات نشان داده‌اند که همکاری Bidirectional انسان و AI در ارزیابی تومور مغزی، عملکرد هر دو انسان متخصص و Agent AI را بهبود می‌بخشد. در این تحقیق، 11 متخصص رادیولوژی با استفاده از داده‌های 564 مورد از 10 مجموعه داده و در 4 کشور، با استفاده از تصویربرداری رزونانس مغناطیسی پیش از CONTRAST و با و بدون کمک AI در زمینه ارزیابی تومور مغزی، عملکرد خود را بهبود دادند. همچنین، استفاده از AI، عملکرد متخصصان رادیولوژی را از 0.698 به 0.743 و زمان گزارش را از 45.6 به 30.6 ثانیه در هر مورد کاهش داد. در مقابل، استفاده از متخصصان رادیولوژی، عملکرد AI را از 0.824 به 0.842 و همبستگی بین اطمینان و دقت را از -0.078 به 0.272 بهبود داد.",
+      "why_it_matters": "این یافته‌ها نشان می‌دهد که همکاری Bidirectional انسان و AI در ارزیابی تومور مغزی، عملکرد هر دو انسان متخصص و Agent AI را بهبود می‌بخشد. این یافته‌ها می‌تواند در توسعه سیستم‌های AI در زمینه پزشکی و ارزیابی تومور مغزی، مفید باشد.",
+      "link": "https://www.nature.com/articles/s41467-026-79653-9",
+      "source_name": "Nature - Machine Learning",
+      "source_domain": "www.nature.com",
+      "source_tier": 1,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-10 00:00",
+      "canonical_url": "https://www.nature.com/articles/s41467-026-79653-9",
+      "posted_at": 1796900820
+    },
+    "-1004482051328:2581": {
+      "chat_id": -1004482051328,
+      "message_id": 2581,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Y Combinator",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "چگونگی حفظ چابکی Ollama در حالی که 10 میلیون توسعه‌دهنده را خدمت می‌کند",
+      "summary": "مایکل چیانگ، بنیانگذار Ollama، در مصاحبه با دیانا هو، مدیر عامل Y Combinator، توضیح داد که چگونه یک شرکت سازه‌ساز زیرساخت‌های کُبِرنِتِس به Ollama تبدیل شد. آنها در مورد مسیر مایکل از مهندسی سخت‌افزار تا ساخت نرم‌افزار، نقش هوش مصنوعی در حفظ چابکی تیم و فرصت ارتباط بین اکوسیستم سخت‌افزار تایوان و جامعه هوش مصنوعی سیلیکون ولی صحبت کردند. Ollama به توسعه‌دهندگان کمک می‌کند تا مدل‌های هوش مصنوعی بازسازگار را به راحتی در محلی و در ابر اجرا کنند.",
+      "description": "Ollama (W21) makes it easy to run open-source AI models locally and in the cloud. \n\nAt Startup School Taipei, co-founder Michael Chiang sat down with YC Managing Partner Diana Hu to share how a Kubernetes infrastructure startup became Ollama. They discuss Michael's path from hardware engineering to building software, how AI helps keep the team lean, and the opportunity to connect Taiwan's hardware ecosystem with Silicon Valley's AI community. \n\nhttps://ollama.com\n\nChapters:\n00:00 — The Pivot That Became Ollama\n03:07 — Betting on Open Source AI\n06:07 — 10 Million Developers, 16 People\n09:50 — From Hardware Engineer to Founder\n13:38 — Why Silicon Valley Matters\n17:16 — Taiwan’s Hardware Advantage\n20:24 — The Opportunity in Local AI\n\nApply to Y Combinator: https://www.ycombinator.com/apply\nWork at a startup: https://www.ycombinator.com/jobs artificial intelligence",
+      "why_it_matters": "Ollama با استفاده از هوش مصنوعی، توانسته است چابکی خود را حفظ کند و 10 میلیون توسعه‌دهنده را خدمت کند. این شرکت همچنین فرصت را برای ارتباط بین اکوسیستم سخت‌افزار تایوان و جامعه هوش مصنوعی سیلیکون ولی فراهم کرده است.",
+      "link": "https://www.youtube.com/watch?v=kVrbqGu1NQM",
+      "source_tier": 1,
+      "source_type": "venture_platform",
+      "mission_area": "future_governance",
+      "source_published_at": "2026-12-08 23:00",
+      "canonical_url": "https://www.youtube.com/watch?v=kVrbqGu1NQM",
+      "posted_at": 1796900822
     }
   }
 }

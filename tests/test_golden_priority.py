@@ -3,8 +3,8 @@ from pathlib import Path
 import yaml
 
 from src.fetch_google_news import _load_watchlist_people_queries
-from src.golden_priority import apply_golden_priority, load_golden_priority_policy
 from src.golden_coverage import build_golden_coverage_report, write_golden_coverage_report
+from src.golden_priority import apply_golden_priority, load_golden_priority_policy
 from src.story_gate import _technology_relevant
 from src.summarize import _CONTENT_DEPTH, _DEFAULT_CONTENT_DEPTH, _summary_depth
 

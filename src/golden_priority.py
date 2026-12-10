@@ -91,7 +91,15 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
         return has_interview_evidence(candidate)
     text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "description", "key_quote", "evidence_text")).casefold()
     if ctype == "keynote":
-        return "keynote" in text or "سخنرانی" in text
+        if "keynote" in text or "سخنرانی" in text:
+            return True
+        candidate = dict(item)
+        if person:
+            candidate.setdefault("leader", person)
+            candidate.setdefault("watch_person", person)
+            candidate.setdefault("is_leader_watch", True)
+        candidate["content_type"] = "talk"
+        return has_interview_evidence(candidate)
     if ctype == "leader_signal":
         classification = item.get("leader_signal_classification") or {}
         if isinstance(classification, dict) and classification.get("accepted") and (
@@ -99,8 +107,8 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
         ):
             return True
     statement_markers = (
-        "said", "says", "argues", "warns", "predicts", "writes", "posted",
-        "tweet", "statement", "opinion", "essay", "thread", "direct quote",
+        "said", "says", "argues", "warns", "predicts", "writes", "wrote",
+        "post", "posts", "posted", "tweet", "statement", "opinion", "essay", "thread", "direct quote",
         "اظهار کرد", "اظهار داشت", "می‌گوید", "گفت", "دیدگاه", "بیانیه",
     )
     if ctype in statement_types:

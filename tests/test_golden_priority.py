@@ -1,8 +1,9 @@
 from pathlib import Path
 
+import yaml
+
 import period_ranked_pipeline as ranking
 import production_entrypoint as production
-import yaml
 
 from src.fetch_google_news import _load_watchlist_people_queries
 from src.golden_priority import apply_golden_priority, load_golden_priority_policy

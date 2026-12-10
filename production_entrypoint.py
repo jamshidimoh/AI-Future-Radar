@@ -150,7 +150,12 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
             f"[People Lane Eligibility] non_interview_reclassified={reclassified_people}",
             flush=True,
         )
-    selected: list[dict[str, Any]] = []
+    golden_selected = sorted(
+        [x for x in all_candidates if x.get("golden_priority")],
+        key=lambda x: (item_timestamp(x), int(x.get("leader_source_authority", 0) or 0)),
+        reverse=True,
+    )
+    selected: list[dict[str, Any]] = list(golden_selected)
 
     people_bootstrap = [x for x in all_candidates if x.get("people_lane") and x.get("people_bootstrap")]
     people_bootstrap.sort(key=lambda x: (item_timestamp(x), str(x.get("title") or "")), reverse=True)
@@ -169,6 +174,7 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
             x for x in all_candidates
             if x.get("people_lane")
             and not x.get("people_bootstrap")
+            and not x.get("golden_priority")
             and is_substantive_priority_interview(x)
         ]
         people_pool, people_blocked = filter_people_person_cooldown(
@@ -188,7 +194,7 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
             ),
             reverse=True,
         )
-        if people_pool and len(selected) < int(max_posts):
+        if people_pool and (len(selected) - len(golden_selected)) < int(max_posts):
             people_regular.append(people_pool[0])
             selected.append(people_pool[0])
             print(
@@ -203,6 +209,7 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
     protected_pool = [
         x for x in pool
         if not x.get("people_lane")
+        and not x.get("golden_priority")
         and (
             x.get("protected_slot")
             or x.get("_rank_is_tier0")
@@ -223,11 +230,11 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
     )
     protected_limit = max(0, int(policy.get("leader_protected_max", 1) or 1))
     for candidate in protected_pool[:protected_limit]:
-        if len(selected) >= int(max_posts):
+        if (len(selected) - len(golden_selected)) >= int(max_posts):
             break
         selected.append(candidate)
 
-    remaining_capacity = max(0, int(max_posts) - len(selected))
+    remaining_capacity = max(0, int(max_posts) - (len(selected) - len(golden_selected)))
     replacement_buffer = max(0, int(policy.get("replacement_buffer", 3) or 3))
     target_pool_size = remaining_capacity + replacement_buffer
 
@@ -322,7 +329,9 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
         "mission_aware=true strict_relevance=true",
         flush=True,
     )
-    return combined[:max(0, int(max_posts) - len(people_bootstrap)) + replacement_buffer + len(people_bootstrap)]
+    golden_count = len(golden_selected)
+    non_golden_non_bootstrap = max(0, len(selected) - golden_count - len(people_bootstrap))
+    return combined[:golden_count + len(people_bootstrap) + max(0, int(max_posts) - non_golden_non_bootstrap) + replacement_buffer]
 
 
 def _is_tier0_or_protected(item):
@@ -503,7 +512,7 @@ def normal_news_policy_allowed(score: float, previous_normal_score: float | None
 
 
 def _is_tier0_publication_candidate(item: dict) -> bool:
-    return is_substantive_priority_interview(item) or bool(
+    return bool(item.get("golden_priority")) or is_substantive_priority_interview(item) or bool(
         item.get("critical_ai_incident") and item.get("protected_slot")
     )
 
@@ -589,6 +598,7 @@ def _people_bootstrap_batch(candidates, limit: int = MAX_PEOPLE_BOOTSTRAP_PER_PE
 def _bound_runtime_candidates(candidates, max_posts: int, policy: dict):
     candidates = list(candidates or [])
     people = [item for item in candidates if item.get("people_lane")]
+    golden = [item for item in candidates if item.get("golden_priority")]
     replacement_buffer = max(0, int(EDITORIAL_CONTRACT.get("replacement_buffer", 0) or 0))
     # Summarization is expensive and provider quotas are finite. Replacement
     # candidates remain in editorial_pool and are summarized lazily only after a
@@ -599,7 +609,7 @@ def _bound_runtime_candidates(candidates, max_posts: int, policy: dict):
     mind = [item for item in candidates if _is_mind_ideas_voices(item) and not item.get("people_lane")][:MAX_MIND_IDEAS_VOICES_PER_PERIOD]
     non_special = [
         item for item in candidates
-        if not item.get("people_lane") and not _is_mind_ideas_voices(item) and not _is_technical_trend(item) and not _is_voices_perspectives(item)
+        if not item.get("people_lane") and not item.get("golden_priority") and not _is_mind_ideas_voices(item) and not _is_technical_trend(item) and not _is_voices_perspectives(item)
     ]
     protected_limit = max(0, int(policy.get("leader_protected_max", 2) or 0))
     normal_capacity = max(0, int(max_posts or 0))
@@ -625,7 +635,7 @@ def _bound_runtime_candidates(candidates, max_posts: int, policy: dict):
     # behind three normal posts and never reach Telegram's three-post capacity.
     bounded = []
     seen = set()
-    for item in people + protected:
+    for item in people + golden + protected:
         key = id(item)
         if key in seen:
             continue

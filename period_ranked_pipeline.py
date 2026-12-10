@@ -308,7 +308,13 @@ def _exclude_published_candidates(items):
                         continue
                     semantic_comparisons += 1
                     index.note_comparison()
-                    if probable_same_story(item, record):
+                    same_protected_story = probable_same_story(item, record)
+                    if item.get("golden_priority") and not same_protected_story:
+                        same_protected_story = (
+                            _semantic_conflict(title, summary, record)
+                            >= REGULAR_SAME_STORY_THRESHOLD
+                        )
+                    if same_protected_story:
                         conflict, conflict_record = "semantic", record
                         protected_same_story_blocked += 1
                         break

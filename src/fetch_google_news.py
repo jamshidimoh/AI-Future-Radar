@@ -215,7 +215,7 @@ def _load_watchlist_people_queries():
                 )
                 social_query = (
                     f'"{name}" (tweet OR tweets OR post OR posted OR writes OR wrote OR statement OR '
-                    f'thread OR opinion OR essay OR predicts OR argues OR blog OR "blog post" OR newsletter OR Substack OR "op-ed" OR column OR testimony OR "open letter" OR memo OR "press conference" OR remarks OR authored) '
+                    f'thread OR opinion OR essay OR predicts OR argues OR blog OR "blog post" OR newsletter OR Substack OR "op-ed" OR column OR testimony OR "open letter" OR memo OR "press conference" OR remarks OR authored OR LinkedIn OR Twitter OR "X post" OR x.com OR twitter.com) '
                     f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
                 )
                 activity_query = (

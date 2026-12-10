@@ -19,7 +19,7 @@ def _fold(value: Any) -> str:
 
 def _item_text(item: dict[str, Any]) -> str:
     return _fold(" ".join(str(item.get(key) or "") for key in (
-        "title", "summary", "description", "evidence_text", "key_quote", "speakers",
+        "title", "summary", "description", "evidence_text", "key_quote", "speakers", "watch_person", "leader", "guest",
     )))
 
 

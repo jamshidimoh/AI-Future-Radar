@@ -210,12 +210,12 @@ def _load_watchlist_people_queries():
                 # Person identity is coverage metadata, never an editorial score.
                 voice_query = (
                     f'"{name}" (interview OR podcast OR keynote OR speech OR lecture OR '
-                    f'"in conversation" OR transcript OR fireside) '
+                    f'"in conversation" OR transcript OR fireside OR panel OR roundtable OR debate OR "Q&A") '
                     f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness)'
                 )
                 social_query = (
                     f'"{name}" (tweet OR tweets OR post OR posted OR writes OR wrote OR statement OR '
-                    f'thread OR opinion OR essay OR predicts OR argues) '
+                    f'thread OR opinion OR essay OR predicts OR argues OR blog OR "blog post" OR newsletter OR Substack OR "op-ed" OR column OR testimony OR "open letter" OR memo OR "press conference" OR remarks OR authored) '
                     f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
                 )
                 activity_query = (

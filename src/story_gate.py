@@ -41,6 +41,17 @@ def _technology_relevant(item):
     if has_technology_evidence(content):
         return True
 
+    if item.get("golden_priority"):
+        mind_science_terms = (
+            "consciousness", "machine consciousness", "philosophy of mind",
+            "cognitive science", "cognition", "qualia", "sentience",
+            "self-awareness", "awareness", "predictive processing",
+            "integrated information theory", "global workspace",
+            "philosophy of science", "epistemology", "scientific method",
+        )
+        if any(term in content for term in mind_science_terms):
+            return True
+
     leader_routed = bool(item.get("leader") or item.get("watch_person") or item.get("leader_watch_protected"))
     if leader_routed and str(item.get("content_type") or "").casefold() in {
         "interview", "podcast", "conversation", "discussion", "talk", "lecture", "q&a"

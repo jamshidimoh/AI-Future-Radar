@@ -186,6 +186,9 @@ def _summary_depth(item):
     domain_depth = _DEPTH.get(key, _DEPTH["ai"])
     content_type = str(item.get("content_type") or "news").strip().casefold()
     format_depth = _CONTENT_DEPTH.get(content_type, _DEFAULT_CONTENT_DEPTH)
+    golden_statement_types = {"social_post", "direct_statement", "tweet", "thread", "quote"}
+    if content_type in golden_statement_types and not item.get("golden_priority"):
+        format_depth = _DEFAULT_CONTENT_DEPTH
     return f"{domain_depth}\n{format_depth}"
 
 

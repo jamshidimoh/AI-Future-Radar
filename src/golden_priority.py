@@ -80,7 +80,6 @@ def _person_name(item: dict[str, Any], people: set[str]) -> str:
 
 def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person: str = "") -> bool:
     ctype = str(item.get("content_type") or "").strip().casefold().replace("-", "_")
-    allowed = {str(x).strip().casefold().replace("-", "_") for x in policy.get("content_types", [])}
     voice_types = {"interview", "podcast", "talk", "lecture", "keynote", "conversation", "discussion", "fireside"}
     statement_types = {"social_post", "direct_statement", "tweet", "thread", "opinion", "quote"}
     if ctype in voice_types:

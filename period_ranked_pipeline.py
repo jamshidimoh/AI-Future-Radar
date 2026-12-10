@@ -513,6 +513,10 @@ def _eligibility_split(items, max_protected=2):
         is_interview = _pipeline._is_protected_leader_interview(item)
         is_activity = not is_interview and _pipeline._is_protected_leader_activity(item)
         if is_golden or is_interview or is_activity:
+            authority = _pipeline._leader_source_authority(item)
+            if is_golden and authority < 2:
+                print(f"[Golden Priority Source Gate] rejected non-authoritative source: {str(item.get('source') or '')[:100]}", flush=True)
+                continue
             if ((is_activity and not _substantive_protected_activity(item) and not is_golden)
                     or not _technology_relevant(item)):
                 item["protected_content"] = False

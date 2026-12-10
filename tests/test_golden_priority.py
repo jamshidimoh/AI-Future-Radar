@@ -191,3 +191,49 @@ def test_golden_priority_does_not_consume_normal_global_news_capacity():
     assert not production._global_news_capacity_reached(state, {"golden_priority": True}, capacity=4)
     assert not production._global_news_capacity_reached(state, {"title": "normal story"}, capacity=5)
     assert production._global_news_capacity_reached(state, {"title": "normal story"}, capacity=4)
+
+def test_golden_queries_cover_public_statement_formats_and_mind_science_topics():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    queries = _load_watchlist_people_queries()
+    for name in policy["people"]:
+        rows = [q for q in queries if str(q.get("watch_person") or "").casefold() == name.casefold()]
+        assert len(rows) >= 3
+        by_format = {str(q.get("leader_format") or ""): str(q.get("query") or "").casefold() for q in rows}
+        assert "panel" in by_format["voice"]
+        assert "newsletter" in by_format["social_post"]
+        assert "testimony" in by_format["social_post"]
+        assert "philosophy of mind" in by_format["voice"]
+        assert "cognitive science" in by_format["social_post"]
+        assert "quantum" in by_format["activity"]
+
+
+def test_golden_lane_includes_additional_existing_public_youtube_channels():
+    sources = yaml.safe_load((ROOT / "config" / "sources.yaml").read_text(encoding="utf-8"))
+    watchlist = yaml.safe_load((ROOT / "config" / "leader_watchlist.yaml").read_text(encoding="utf-8"))
+    base = {str(x.get("name")): x for x in sources.get("youtube_channels", [])}
+    golden = {str(x.get("name")): x for x in watchlist.get("youtube_channels", [])}
+    expected = {"OpenAI", "Google DeepMind", "NVIDIA", "TED", "Y Combinator", "MIT CSAIL", "a16z"}
+    assert expected <= set(golden)
+    for name in expected:
+        merged = base.get(name) or golden[name]
+        assert merged.get("channel_id") or merged.get("handle")
+        assert "api_key" not in merged
+
+
+def test_golden_priority_recognizes_configured_expert_podcast_rss_items():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    result = apply_golden_priority(
+        [{
+            "title": "A new conversation about frontier AI",
+            "summary": "Lex Fridman speaks with Sam Altman about AI systems and the future.",
+            "source": "Lex Fridman Podcast",
+            "source_type": "expert_interviews",
+            "content_type": "interviews_podcasts",
+            "published": "2026-12-10T12:00:00Z",
+            "link": "https://lexfridman.com/example",
+        }],
+        policy,
+    )
+    assert result[0]["golden_priority"] is True
+    assert result[0]["leader"] == "Sam Altman"
+

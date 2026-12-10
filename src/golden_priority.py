@@ -8,6 +8,8 @@ from typing import Any
 
 import yaml
 
+from src.interview_evidence import has_interview_evidence
+
 ROOT = Path(__file__).resolve().parents[1]
 POLICY_PATH = ROOT / "config" / "golden_priority.yaml"
 VOICE_MARKERS = (
@@ -76,12 +78,26 @@ def _person_name(item: dict[str, Any], people: set[str]) -> str:
     return ""
 
 
-def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any]) -> bool:
+def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person: str = "") -> bool:
     ctype = str(item.get("content_type") or "").strip().casefold().replace("-", "_")
     allowed = {str(x).strip().casefold().replace("-", "_") for x in policy.get("content_types", [])}
-    if ctype in allowed:
-        return True
-    text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "description", "key_quote")).casefold()
+    voice_types = {"interview", "podcast", "talk", "lecture", "keynote", "conversation", "discussion", "fireside"}
+    statement_types = {"social_post", "direct_statement", "tweet", "thread", "opinion", "quote"}
+    if ctype in voice_types:
+        candidate = dict(item)
+        if person:
+            candidate.setdefault("leader", person)
+            candidate.setdefault("watch_person", person)
+            candidate.setdefault("is_leader_watch", True)
+        return has_interview_evidence(candidate)
+    text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "description", "key_quote", "evidence_text")).casefold()
+    statement_markers = (
+        "said", "says", "argues", "warns", "predicts", "writes", "posted",
+        "tweet", "statement", "opinion", "essay", "thread", "direct quote",
+        "اظهار کرد", "اظهار داشت", "می‌گوید", "گفت", "دیدگاه", "بیانیه",
+    )
+    if ctype in statement_types:
+        return bool(str(item.get("key_quote") or "").strip()) or any(marker in text for marker in statement_markers)
     return any(marker in text for marker in VOICE_MARKERS) or bool(str(item.get("key_quote") or "").strip())
 
 
@@ -102,7 +118,7 @@ def apply_golden_priority(items: list[dict[str, Any]], policy: dict[str, Any] | 
     for raw in items or []:
         item = dict(raw)
         person = _person_name(item, people)
-        if not person or not _is_voice_or_statement(item, policy):
+        if not person or not _is_voice_or_statement(item, policy, person):
             output.append(item)
             continue
         published = _published_date(item)

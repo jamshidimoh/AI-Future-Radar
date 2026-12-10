@@ -126,13 +126,19 @@ def apply_golden_priority(items: list[dict[str, Any]], policy: dict[str, Any] | 
     policy = policy or load_golden_priority_policy()
     if not policy.get("enabled", False):
         return list(items or [])
-    people = {str(x).strip().casefold() for x in policy.get("people", [])}
+    canonical_people = {
+        str(x).strip().casefold(): str(x).strip()
+        for x in policy.get("people", [])
+        if str(x).strip()
+    }
+    people = set(canonical_people)
     cutoff = date.fromisoformat(str(policy.get("effective_from") or "2026-12-10"))
     output: list[dict[str, Any]] = []
     dropped_old = 0
     for raw in items or []:
         item = dict(raw)
         person = _person_name(item, people)
+        person = canonical_people.get(person.casefold(), person) if person else ""
         if not person or not _is_voice_or_statement(item, policy, person):
             output.append(item)
             continue

@@ -84,6 +84,27 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
 
 
 
+
+def test_golden_priority_blocks_cross_publisher_rewrites_of_published_events(monkeypatch):
+    import period_ranked_pipeline as ranking
+
+    record = {
+        "title": "Dario Amodei discusses AI safety and model development",
+        "link": "https://example.com/old-interview",
+    }
+    candidate = {
+        "title": "Dario Amodei on the next phase of AI safety",
+        "link": "https://example.com/new-interview",
+        "content_type": "interview",
+        "summary": "A substantive interview about AI safety, frontier models and deployment risks.",
+        "leader": "Dario Amodei",
+        "golden_priority": True,
+        "protected_slot": True,
+    }
+    monkeypatch.setattr(ranking, "_load_records", lambda: [record])
+    monkeypatch.setattr(ranking, "_semantic_conflict", lambda *args, **kwargs: 0.99)
+    assert ranking._exclude_published_candidates([candidate]) == []
+
 def test_golden_priority_preserves_mind_and_consciousness_topics_without_ai_keyword():
     story = {
         "golden_priority": True,

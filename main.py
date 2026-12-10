@@ -17,6 +17,7 @@ from src.fetch_rss import fetch_rss_items
 from src.fetch_youtube import fetch_youtube_items
 from src.interview_evidence import has_interview_evidence
 from src.golden_priority import apply_golden_priority
+from src.golden_coverage import build_golden_coverage_report, write_golden_coverage_report
 from src.llm_router_light import QuotaExceeded
 from src.logging_setup import configure_logging
 from src.mission_selector import _source_tier
@@ -908,7 +909,34 @@ def main(hooks=None):
             )
     print(f"Raw total: {len(all_items)}")
     all_items = _annotate_named_leader_interviews(all_items, leader_people, leader_priorities)
+    golden_raw_items = list(all_items)
     all_items = apply_golden_priority(all_items)
+    try:
+        from src.fetch_google_news import _load_watchlist_people_queries
+        from src.golden_priority import load_golden_priority_policy
+
+        coverage_report = build_golden_coverage_report(
+            golden_raw_items,
+            all_items,
+            load_golden_priority_policy(),
+            query_plan=_load_watchlist_people_queries(),
+            youtube_channels=leader_config.get("youtube_channels", []),
+            rss_sources=config.get("rss_sources", []),
+        )
+        coverage_path = write_golden_coverage_report(
+            coverage_report,
+            os.getenv("RADAR_GOLDEN_COVERAGE_PATH", "artifacts/golden_coverage/coverage_latest.json"),
+        )
+        print(
+            "[Golden Coverage] "
+            f"people={coverage_report['people_with_qualifying_candidates']}/{coverage_report['people_total']} "
+            f"coverage={coverage_report['people_observed_coverage_percent']}% "
+            f"qualifying={coverage_report['qualifying_golden_candidates']} "
+            f"report={coverage_path}",
+            flush=True,
+        )
+    except Exception as exc:
+        logger.warning("Golden coverage report could not be written; publication continues: %s", exc, exc_info=True)
     seen_hashes, seen_signatures = load_seen()
     source_history = load_source_history()
     # The completed-bootstrap branch also consumes this local list below.

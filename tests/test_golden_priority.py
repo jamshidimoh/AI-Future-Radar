@@ -86,6 +86,8 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
 
 
 def test_golden_priority_bypasses_tier0_score_and_topic_diversity_caps():
+    import production_entrypoint as production
+
     story = {"golden_priority": True, "final_editorial_score": 0.0}
     assert production._is_tier0_publication_candidate(story) is True
     assert production._portfolio_diversity_block_reason(
@@ -96,6 +98,8 @@ def test_golden_priority_bypasses_tier0_score_and_topic_diversity_caps():
     ) is None
 
 def test_golden_priority_is_not_limited_by_ordinary_protected_slots(monkeypatch):
+    import period_ranked_pipeline as ranking
+
     monkeypatch.setattr(ranking._pipeline, "_is_protected_leader_interview", lambda item: bool(item.get("ordinary_interview")))
     monkeypatch.setattr(ranking._pipeline, "_is_protected_leader_activity", lambda item: False)
     monkeypatch.setattr(ranking._pipeline, "_leader_source_authority", lambda item: 3)
@@ -115,6 +119,8 @@ def test_golden_priority_is_not_limited_by_ordinary_protected_slots(monkeypatch)
 
 
 def test_golden_priority_is_not_cut_by_runtime_candidate_bound():
+    import production_entrypoint as production
+
     candidates = [
         {"title": f"Golden candidate {i}", "golden_priority": True, "protected_slot": True,
          "protected_content": True, "_rank_is_tier0": True, "final_editorial_score": 1}
@@ -130,6 +136,8 @@ def test_golden_priority_is_not_cut_by_runtime_candidate_bound():
 
 
 def test_golden_priority_does_not_consume_normal_global_news_capacity():
+    import production_entrypoint as production
+
     state = {"news_delivered_count": 11, "golden_priority_delivered_count": 7}
     assert not production._global_news_capacity_reached(state, {"golden_priority": True}, capacity=4)
     assert not production._global_news_capacity_reached(state, {"title": "normal story"}, capacity=5)

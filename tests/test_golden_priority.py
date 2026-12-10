@@ -3,6 +3,7 @@ from pathlib import Path
 
 import period_ranked_pipeline as ranking
 import production_entrypoint as production
+from src.fetch_google_news import _load_watchlist_people_queries
 from src.golden_priority import apply_golden_priority, load_golden_priority_policy
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -63,6 +64,34 @@ def test_golden_priority_resolves_canonical_aliases():
     assert result[0]["golden_priority"] is True
     assert result[0]["leader"] == "Yuval Noah Harari"
 
+
+
+def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    watchlist = yaml.safe_load((ROOT / "config" / "leader_watchlist.yaml").read_text(encoding="utf-8"))
+    watched = {
+        str(name).casefold()
+        for group in watchlist["people"].values()
+        for name in group.get("names", [])
+    }
+    assert all(name.casefold() in watched for name in policy["people"])
+
+    queries = _load_watchlist_people_queries()
+    for name in policy["people"]:
+        rows = [q for q in queries if str(q.get("watch_person") or "").casefold() == name.casefold()]
+        assert {q.get("leader_format") for q in rows} >= {"voice", "social_post", "activity"}
+        assert all("after:2026-12-09" in q["query"] for q in rows)
+
+
+def test_golden_priority_bypasses_tier0_score_and_topic_diversity_caps():
+    story = {"golden_priority": True, "final_editorial_score": 0.0}
+    assert production._is_tier0_publication_candidate(story) is True
+    assert production._portfolio_diversity_block_reason(
+        {"genetics_delivered_count": 100, "medical_health_delivered_count": 100},
+        story,
+        max_genetics=0,
+        max_medical=0,
+    ) is None
 
 def test_golden_priority_is_not_limited_by_ordinary_protected_slots(monkeypatch):
     monkeypatch.setattr(ranking._pipeline, "_is_protected_leader_interview", lambda item: bool(item.get("ordinary_interview")))

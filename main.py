@@ -927,7 +927,9 @@ def main(hooks=None):
         print(f"[People Bootstrap] required=30 discovered_now={len(discovered_people)} baseline={len(baseline_people)} planned={len(planned_people)}")
         # Keep the full discovered set for baseline/state construction, but cap
         # actual Telegram publication to the canonical per-run People batch.
-        people_publication_candidates = _people_bootstrap_batch(people_candidates)
+        people_publication_candidates = _people_bootstrap_batch(
+            [x for x in people_candidates if not x.get("golden_priority")]
+        )
         print(
             f"[People Bootstrap] publication_batch={len(people_publication_candidates)} "
             f"discovered_pool={len(people_candidates)}",
@@ -963,7 +965,11 @@ def main(hooks=None):
     # Global seen/event dedup remains for the normal Radar lanes only. People
     # must reach its own per-person event clustering first.
     new_items = _filter_new_items_with_history(all_items, seen_hashes, seen_signatures)
-    people_ids = {people_identity(x) for x in people_candidates if people_identity(x)}
+    people_ids = {
+        people_identity(x)
+        for x in people_candidates
+        if not x.get("golden_priority") and people_identity(x)
+    }
 
     normal_input_items = [x for x in new_items if people_identity(x) not in people_ids]
     protected_items, regular_items = split_protected_fn(normal_input_items, max_protected=leader_protected_max)

@@ -1,6 +1,5 @@
 from pathlib import Path
 
-import yaml
 
 import period_ranked_pipeline as ranking
 import production_entrypoint as production

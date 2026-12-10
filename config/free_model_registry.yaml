@@ -32,8 +32,8 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 90.797
-      verified_at: '2026-12-09T16:43:11.604357+00:00'
+      catalog_score: 90.755
+      verified_at: '2026-12-10T18:09:50.680318+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -53,8 +53,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 84.957
-      verified_at: '2026-12-09T16:43:11.604203+00:00'
+      catalog_score: 84.915
+      verified_at: '2026-12-10T18:09:50.680226+00:00'
     - id: minimax/minimax-m3.1-flash:free
       free: true
       chat_capable: true
@@ -136,8 +136,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 67.731
-      verified_at: '2026-12-09T16:43:11.604242+00:00'
+      catalog_score: 67.688
+      verified_at: '2026-12-10T18:09:50.680251+00:00'
     - id: recursive/flint-v1.1:free
       free: true
       chat_capable: true
@@ -149,8 +149,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 67.729
-      verified_at: '2026-12-09T16:43:11.604264+00:00'
+      catalog_score: 67.686
+      verified_at: '2026-12-10T18:09:50.680267+00:00'
     - id: apodex/apodex-1.1-mini:free
       free: true
       chat_capable: true
@@ -238,8 +238,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 62.597
-      verified_at: '2026-12-09T16:43:11.604418+00:00'
+      catalog_score: 62.555
+      verified_at: '2026-12-10T18:09:50.680365+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - priority: 6
       id: google/gemma-4-31b-it:free
@@ -251,14 +251,14 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 62.56
-      verified_at: '2026-12-09T16:43:11.604441+00:00'
+      catalog_score: 62.518
+      verified_at: '2026-12-10T18:09:50.680377+00:00'
       quality_evidence: openrouter-free-catalog-capability
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 62.092
-      verified_at: '2026-12-09T16:43:11.604310+00:00'
+      catalog_score: 62.05
+      verified_at: '2026-12-10T18:09:50.680300+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -460,4 +460,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-09T16:43:11.604498+00:00'
+  last_refresh: '2026-12-10T18:09:50.680422+00:00'

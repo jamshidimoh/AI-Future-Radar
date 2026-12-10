@@ -44,6 +44,8 @@ _LEADER_INTERVIEW_EVIDENCE_TERMS = (
 _LEADER_SOCIAL_SIGNAL_TERMS = (
     "tweet", "tweets", "post", "posts", "posted", "writes", "wrote", "statement",
     "direct quote", "thread", "opinion", "essay", "warns", "argues", "predicts",
+    "blog", "blog post", "newsletter", "substack", "op-ed", "column", "testimony",
+    "open letter", "memo", "press conference", "remarks", "authored", "writes on",
 )
 _LEADER_ACTIVITY_EVIDENCE_TERMS = (
     "statement", "say", "said", "says", "admits", "admitted", "admit", "criticiz", "criticis", "criticise", "criticize",
@@ -214,10 +216,10 @@ def _load_watchlist_people_queries():
                 social_query = (
                     f'"{name}" (tweet OR tweets OR post OR posted OR writes OR wrote OR statement OR '
                     f'thread OR opinion OR essay OR predicts OR argues) '
-                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
                 )
                 activity_query = (
-                    f'"{name}" (AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR compute OR chips OR energy OR electricity OR power OR grid) '
+                    f'"{name}" (AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR compute OR chips OR energy OR electricity OR power OR grid OR consciousness OR cognition OR "philosophy of mind" OR quantum OR biotechnology OR neuroscience) '
                     f'(launch OR announces OR announced OR acquisition OR research OR policy OR regulation OR '
                     f'forecast OR prediction OR investment OR product OR model OR platform OR partnership OR electricity OR "power demand" OR "data center" OR infrastructure)'
                 )
@@ -334,7 +336,7 @@ def _expand_leader_signal_queries(queries):
             primary["query"] = (
                 f'"{person}" (interview OR podcast OR keynote OR speech OR lecture OR '
                 f'"in conversation" OR transcript OR fireside OR "Q&A") '
-                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
             )
             primary["content_type"] = "interview"
             primary["leader_format"] = "voice"
@@ -349,7 +351,7 @@ def _expand_leader_signal_queries(queries):
             social = dict(primary)
             social["query"] = (
                 f'"{person}" ({signal_terms}) '
-                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
             )
             social["content_type"] = "social_post"
             social["leader_format"] = "social_post"

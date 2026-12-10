@@ -80,7 +80,7 @@ def _person_name(item: dict[str, Any], people: set[str]) -> str:
 
 def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person: str = "") -> bool:
     ctype = str(item.get("content_type") or "").strip().casefold().replace("-", "_")
-    voice_types = {"interview", "podcast", "talk", "lecture", "keynote", "conversation", "discussion", "fireside"}
+    voice_types = {"interview", "podcast", "talk", "lecture", "conversation", "discussion", "fireside", "interviews_podcasts"}
     statement_types = {"social_post", "direct_statement", "tweet", "thread", "opinion", "quote"}
     if ctype in voice_types:
         candidate = dict(item)
@@ -90,6 +90,14 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
             candidate.setdefault("is_leader_watch", True)
         return has_interview_evidence(candidate)
     text = " ".join(str(item.get(k) or "") for k in ("title", "summary", "description", "key_quote", "evidence_text")).casefold()
+    if ctype == "keynote":
+        return "keynote" in text or "سخنرانی" in text
+    if ctype == "leader_signal":
+        classification = item.get("leader_signal_classification") or {}
+        if isinstance(classification, dict) and classification.get("accepted") and (
+            classification.get("analytical") or classification.get("direct_post")
+        ):
+            return True
     statement_markers = (
         "said", "says", "argues", "warns", "predicts", "writes", "posted",
         "tweet", "statement", "opinion", "essay", "thread", "direct quote",

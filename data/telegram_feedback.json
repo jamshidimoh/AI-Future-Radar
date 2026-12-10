@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1796857624,
+  "updated_at": 1796897980,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -27941,6 +27941,60 @@
       "source_published_at": "2026-12-09 11:30",
       "canonical_url": "https://news.mit.edu/2026/mit-site-google-quantum-computer-new-quantum-systems-laboratory-1209",
       "posted_at": 1796857558
+    },
+    "-1004482051328:2578": {
+      "chat_id": -1004482051328,
+      "message_id": 2578,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (YouTube)",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "الون ماسک: هیچ کس نمی‌تواند مرا کنترل کند پس از شکست مذاکرات Tesla-SpaceX؟",
+      "summary": "الون ماسک، بنیانگذار Tesla و SpaceX، در مصاحبه با DW News، گفت که پس از شکست مذاکرات بین دو شرکت، هیچ کس نمی‌تواند او را کنترل کند. او باید خود را کنترل کند و در مورد آینده فناوری‌های پیشرفته صحبت کرد. او گفت که فناوری‌های پیشرفته مانند AI و رباتیک می‌توانند زندگی بشر را تغییر دهند. همچنین در مورد اهمیت آموزش و پرورش صحبت کرد و گفت که آموزش و پرورش می‌تواند افراد را برای آینده آماده کند.",
+      "why_it_matters": "این مصاحبه نشان می‌دهد که الون ماسک چگونه به آینده فناوری‌ها نگاه می‌کند و چگونه او خود را کنترل می‌کند. همچنین اهمیت آموزش و پرورش را در آماده‌سازی افراد برای آینده تاکید می‌کند و نشان می‌دهد که او چگونه به فناوری‌های پیشرفته مانند AI و رباتیک نگاه می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Da2hONjd4UHJET3FqVWJrRm9TeVlLUlV2T0wzeHZDc0dzc05sZm9tbW45NWkwcEFMT2pIaUlOWE00QThLMGJGQTJXeUdVcXFjQkhFUUFB?oc=5",
+      "source_name": "YouTube",
+      "source_domain": "www.youtube.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-08 22:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiVkFVX3lxTE5Da2hONjd4UHJET3FqVWJrRm9TeVlLUlV2T0wzeHZDc0dzc05sZm9tbW45NWkwcEFMT2pIaUlOWE00QThLMGJGQTJXeUdVcXFjQkhFUUFB?oc=5",
+      "posted_at": 1796897976
+    },
+    "-1004482051328:2579": {
+      "chat_id": -1004482051328,
+      "message_id": 2579,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (India Today)",
+      "content_type": "interview",
+      "category": "future",
+      "leader": "Yuval Noah Harari",
+      "watch_person": "Yuval Noah Harari",
+      "person_name": "Yuval Noah Harari",
+      "people_lane": true,
+      "title": "هشدار یووال نوح هاراری دربارهٔ خطر نابودی بشریت توسط هوش مصنوعی",
+      "summary": "یووال نوح هاراری در مقالهٔ India Today هشدار داده است که هوش مصنوعی می‌تواند بدون کشتن کسی، به‌صورت غیرمستقیم بشریت را نابود کند. او تأکید می‌کند که بررسی دقیق و کنترل استفاده از این فناوری ضروری است.",
+      "why_it_matters": "این هشدار توجه پژوهشگران و سیاستگذاران را به بررسی اثرات بلندمدت هوش مصنوعی جلب می‌کند. درک خطرات احتمالی می‌تواند راهکارهای پیشگیرانه و چارچوب‌های اخلاقی را شکل دهد.",
+      "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxONWIyU0hyZ3I3QlZBOFJxLTIwS1Vhbl80X1A2WW1lWGFZLXNBM3NuUTdQcWFnZFp4WmhYZmtKeEpzMnZsY19GTHJibzY1R1pzb2UyaEdjVEI0RTFTTHhTUVprMGlKS3RMWW5PV0NxS1o2RTkwQU9IQnRsenIzTWdvN3EtTUFqM0F3THhEdjV3SVM4LVlISGJMSFIweGMwUC1mTHZXdXFMVUQzMFYyTjdsUEtaYi1yZWNvZ2g5LUNuVUlGTmxIX3ZhcjBFVl9GU1lfcTktZk5hVVQyV3NYVjNEenVHM0J5cHE1VF9yZGhtOEhFMmh3QUVV0gH8AUFVX3lxTFBpUi12Z2FjS0llbHhSNkNXUWxWSEZlQmVSYnBSMS1ZNGxQRnduMEYyTXluSjM2d2puTWdmSE1udkNOdlVUSnotT01VRzZzX0tGeFNfRVZhSFNHVVlIR2dkaUQ1c2FfOHk0SURDTGdXdlVTb0ZsdVNmTklxMlRLRmstUE1BbDA4SFJRSmZHWUlLZlZ3bXc2ZHVfSkNfWi10Z2s3U3V3VEdLeGVZR0tidTZ5M2pGZVN5SGY5QkVkdWFmeUw2ZWZ1SUlzLXdTSERSS2U2LXVXMlRWTTFrd201ZVFRNnc1UHpKS1ZaczlMNVp1bm15UkdWWUtKaTgzZQ?oc=5",
+      "source_name": "India Today",
+      "source_domain": "www.indiatoday.in",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-11-23 08:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxONWIyU0hyZ3I3QlZBOFJxLTIwS1Vhbl80X1A2WW1lWGFZLXNBM3NuUTdQcWFnZFp4WmhYZmtKeEpzMnZsY19GTHJibzY1R1pzb2UyaEdjVEI0RTFTTHhTUVprMGlKS3RMWW5PV0NxS1o2RTkwQU9IQnRsenIzTWdvN3EtTUFqM0F3THhEdjV3SVM4LVlISGJMSFIweGMwUC1mTHZXdXFMVUQzMFYyTjdsUEtaYi1yZWNvZ2g5LUNuVUlGTmxIX3ZhcjBFVl9GU1lfcTktZk5hVVQyV3NYVjNEenVHM0J5cHE1VF9yZGhtOEhFMmh3QUVV0gH8AUFVX3lxTFBpUi12Z2FjS0llbHhSNkNXUWxWSEZlQmVSYnBSMS1ZNGxQRnduMEYyTXluSjM2d2puTWdmSE1udkNOdlVUSnotT01VRzZzX0tGeFNfRVZhSFNHVVlIR2dkaUQ1c2FfOHk0SURDTGdXdlVTb0ZsdVNmTklxMlRLRmstUE1BbDA4SFJRSmZHWUlLZlZ3bXc2ZHVfSkNfWi10Z2s3U3V3VEdLeGVZR0tidTZ5M2pGZVN5SGY5QkVkdWFmeUw2ZWZ1SUlzLXdTSERSS2U2LXVXMlRWTTFrd201ZVFRNnc1UHpKS1ZaczlMNVp1bm15UkdWWUtKaTgzZQ?oc=5",
+      "posted_at": 1796897980
     }
   }
 }

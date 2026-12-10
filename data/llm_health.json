@@ -2,19 +2,49 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796858089.999,
+      "disabled_until": 1796898532.407,
       "last_error": "quota",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796861225.164,
+      "disabled_until": 1796901581.565,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:~recursive/flint-latest:free": {
+    "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1796861225.164,
+      "disabled_until": 1796901581.565,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:meta/muse-ember-1.1:free": {
+      "failures": 1,
+      "disabled_until": 1796901581.565,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1796901581.565,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1796901581.565,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "failures": 1,
+      "disabled_until": 1796901581.565,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+      "failures": 1,
+      "disabled_until": 1796901581.565,
       "last_error": "quota",
       "last_success": 0
     }
@@ -27,16 +57,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1796879225.164,
+      "disabled_until": 1796919581.565,
       "last_error": "quota"
     }
   },
-  "updated_at": 1796857625.1637688,
+  "updated_at": 1796897981.565387,
   "version": 1,
   "telemetry": {
-    "observed_failures": 68,
-    "observed_events": 162,
-    "updated_at": 1796857625.1637688
+    "observed_failures": 121,
+    "observed_events": 293,
+    "updated_at": 1796897981.565387
   },
   "observed_failures": 0,
   "observed_events": 0

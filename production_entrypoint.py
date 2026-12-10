@@ -92,10 +92,10 @@ def _global_news_capacity_reached(
     capacity: int = MAX_NORMAL_NEWS_PER_PERIOD,
 ) -> bool:
     """Enforce one shared news cap across normal, People, and special lanes."""
-    if str(story.get("content_type") or "").strip().casefold() in {"education", "educational"}:
+    if str(story.get("content_type") or "").strip().casefold() in {"education", "educational"} or story.get("golden_priority"):
         return False
     try:
-        published = max(0, int(render_state.get("news_delivered_count", 0) or 0))
+        published = max(0, int(render_state.get("news_delivered_count", 0) or 0) - int(render_state.get("golden_priority_delivered_count", 0) or 0))
     except (TypeError, ValueError):
         published = 0
     try:
@@ -113,7 +113,7 @@ def _portfolio_diversity_block_reason(
     max_medical: int | None = None,
 ) -> str | None:
     """Enforce medical/genetics diversity against confirmed delivery, across all lanes."""
-    if str(story.get("content_type") or "").strip().casefold() in {"education", "educational"}:
+    if str(story.get("content_type") or "").strip().casefold() in {"education", "educational"} or story.get("golden_priority"):
         return None
     if max_genetics is None:
         max_genetics = int(EDITORIAL_CONTRACT.get("max_genetics_per_run", 1))
@@ -757,7 +757,7 @@ def main(*, skip_education: bool = False) -> int:
         return ([education_item] if education_item else []) + selected
 
     original_summarize = pipeline.summarize_item
-    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
+    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "golden_priority_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
 
     def summarize_with_education(item):
         if item.get("content_type") == "education":
@@ -825,6 +825,8 @@ def main(*, skip_education: bool = False) -> int:
                 is_tier0 = _is_tier0_publication_candidate(item)
                 is_strategic = _is_strategic_analytical_signal(item)
                 render_state["news_delivered_count"] += 1
+                if item.get("golden_priority"):
+                    render_state["golden_priority_delivered_count"] += 1
                 if _is_health_medical_heavy(item):
                     render_state["medical_health_delivered_count"] += 1
                 if _is_genetics_heavy(item):
@@ -931,7 +933,7 @@ def main(*, skip_education: bool = False) -> int:
             score = _item_final_score(story)
             print(f"[Publication Policy] PUBLISH technical_trend tech_rank={story.get('technical_trend_period_rank')} score={score} normal_floor=not_applied normal_rank=None independent_lane=true", flush=True)
             return delivered({"message_id": None})
-        if strategic_analytical and render_state["strategic_analytical_news_delivered_count"] >= STRATEGIC_ANALYTICAL_MAX_PER_PERIOD:
+        if strategic_analytical and not story.get("golden_priority") and render_state["strategic_analytical_news_delivered_count"] >= STRATEGIC_ANALYTICAL_MAX_PER_PERIOD:
             return policy_blocked("strategic_analytical_lane_exhausted")
         if not priority_person and render_state["normal_news_delivered_count"] >= MAX_NORMAL_NEWS_PER_PERIOD:
             return policy_blocked("normal_quota_exhausted")
@@ -942,7 +944,7 @@ def main(*, skip_education: bool = False) -> int:
         normal_rank = story.get("normal_period_rank")
         normal_rank = int(normal_rank) if normal_rank is not None else None
         if priority_person:
-            if not protected_score_allowed(score):
+            if not story.get("golden_priority") and not protected_score_allowed(score):
                 return policy_blocked(f"tier0_score_policy_blocked:{score}<floor:{PROTECTED_SCORE_FLOOR}")
             print(f"[Publication Policy] PUBLISH TIER0 interview/quote global_rank={global_rank} tier0_rank={story.get('tier0_rank')} score={score} quality_floor={PROTECTED_SCORE_FLOOR} quota_exempt=true", flush=True)
             return delivered({"message_id": None})

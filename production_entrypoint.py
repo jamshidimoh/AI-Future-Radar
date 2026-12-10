@@ -91,7 +91,7 @@ def _global_news_capacity_reached(
     story: dict[str, Any],
     capacity: int = MAX_NORMAL_NEWS_PER_PERIOD,
 ) -> bool:
-    """Enforce one shared news cap across normal, People, and special lanes."""
+    """Enforce the existing cap for non-Golden items; Golden Priority is additive."""
     if str(story.get("content_type") or "").strip().casefold() in {"education", "educational"} or story.get("golden_priority"):
         return False
     try:
@@ -750,6 +750,7 @@ def main(*, skip_education: bool = False) -> int:
         )
         print(
             f"[Selection Guard] unified=true selected_queue={len(selected)} "
+            f"golden_priority={sum(1 for x in selected if x.get('golden_priority'))} golden_quota_exempt=true "
             f"final_capacity={max_posts} candidate_window={EDITORIAL_CONTRACT['candidate_window']} "
             f"replacement_buffer={EDITORIAL_CONTRACT.get('replacement_buffer', 0)}",
             flush=True,
@@ -1001,7 +1002,7 @@ def main(*, skip_education: bool = False) -> int:
     _save_cadence(cadence)
     if education_due and not render_state["education_delivered"]:
         print(f"[Education Contract] deferred: educational Telegram post was not confirmed; slot={education_slot} remains due for retry", flush=True)
-    print(f"[Production Contract] final_news={render_state['news_delivered_count']} final_capacity={MAX_NORMAL_NEWS_PER_PERIOD} normal_news={render_state['normal_news_delivered_count']} people={render_state['people_news_delivered_count']} technical_trend={render_state['technical_trend_delivered_count']} mind_ideas_voices={render_state['mind_ideas_voices_delivered_count']} voices_perspectives={render_state['voices_perspectives_delivered_count']} tier0_news={render_state['tier0_news_delivered_count']} strategic_analytical={render_state['strategic_analytical_news_delivered_count']} lane_quotas=selection_roles_only normal_score_floor={NORMAL_SCORE_FLOOR} education={'confirmed' if render_state['education_delivered'] else ('deferred' if education_due else 'not_due')}", flush=True)
+    print(f"[Production Contract] final_news={render_state['news_delivered_count']} final_capacity={MAX_NORMAL_NEWS_PER_PERIOD} normal_news={render_state['normal_news_delivered_count']} people={render_state['people_news_delivered_count']} technical_trend={render_state['technical_trend_delivered_count']} mind_ideas_voices={render_state['mind_ideas_voices_delivered_count']} voices_perspectives={render_state['voices_perspectives_delivered_count']} tier0_news={render_state['tier0_news_delivered_count']} golden_priority={render_state['golden_priority_delivered_count']} golden_priority_quota_exempt=true strategic_analytical={render_state['strategic_analytical_news_delivered_count']} lane_quotas=selection_roles_only normal_score_floor={NORMAL_SCORE_FLOOR} education={'confirmed' if render_state['education_delivered'] else ('deferred' if education_due else 'not_due')}", flush=True)
     print(f"[Telegram Feedback] stored_messages={len(store.get('messages', {}))}", flush=True)
     return 0
 

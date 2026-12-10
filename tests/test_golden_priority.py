@@ -4,6 +4,7 @@ import yaml
 
 from src.fetch_google_news import _load_watchlist_people_queries
 from src.golden_priority import apply_golden_priority, load_golden_priority_policy
+from src.story_gate import _technology_relevant
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -81,6 +82,17 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
         assert {q.get("leader_format") for q in rows} >= {"voice", "social_post", "activity"}
         assert all("after:2026-12-09" in q["query"] for q in rows)
 
+
+
+def test_golden_priority_preserves_mind_and_consciousness_topics_without_ai_keyword():
+    story = {
+        "golden_priority": True,
+        "content_type": "interview",
+        "category": "mind",
+        "title": "David Chalmers on the hard problem of consciousness",
+        "summary": "A philosophical discussion of consciousness, qualia and the philosophy of mind.",
+    }
+    assert _technology_relevant(story) is True
 
 def test_golden_priority_bypasses_tier0_score_and_topic_diversity_caps():
     import production_entrypoint as production

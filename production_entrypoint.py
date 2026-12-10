@@ -891,6 +891,7 @@ def main(*, skip_education: bool = False) -> int:
         if (
             os.getenv("RADAR_PRODUCTION_MODE", "0").strip().lower() in {"1", "true", "yes"}
             and not story.get("people_lane")
+            and not story.get("golden_priority")
             and not substantive_importance_ok(story)
         ):
             print(

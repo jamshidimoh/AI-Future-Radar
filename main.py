@@ -16,6 +16,8 @@ from src.fetch_google_news import fetch_google_news_items
 from src.fetch_rss import fetch_rss_items
 from src.fetch_youtube import fetch_youtube_items
 from src.interview_evidence import has_interview_evidence
+from src.golden_priority import apply_golden_priority
+from src.golden_coverage import build_golden_coverage_report, write_golden_coverage_report
 from src.llm_router_light import QuotaExceeded
 from src.logging_setup import configure_logging
 from src.mission_selector import _source_tier
@@ -295,9 +297,9 @@ def _split_protected(items, max_protected=2):
     candidates, regular = [], []
     for raw in items:
         item = dict(raw)
-        if _is_protected_leader_interview(item) or _is_protected_leader_activity(item):
+        if item.get("golden_priority") or _is_protected_leader_interview(item) or _is_protected_leader_activity(item):
             item["protected_content"] = True
-            item["protected_reason"] = "leader_interview_or_activity"
+            item["protected_reason"] = "golden_priority_global_thought_leader" if item.get("golden_priority") else "leader_interview_or_activity"
             item["_ai_link"] = True
             item["leader_watch_protected"] = True
             item["leader_source_authority"] = _leader_source_authority(item)
@@ -305,6 +307,7 @@ def _split_protected(items, max_protected=2):
         else:
             regular.append(item)
     candidates.sort(key=lambda x: (
+        1 if x.get("golden_priority") else 0,
         int(x.get("leader_priority", 0) or 0),
         int(x.get("leader_source_authority", _leader_source_authority(x)) or 0),
         1 if _is_protected_leader_interview(x) else 0,
@@ -312,10 +315,13 @@ def _split_protected(items, max_protected=2):
         float(x.get("editorial_score", 0) or 0),
         str(x.get("published", "")),
     ), reverse=True)
-    selected = candidates[:max(0, int(max_protected))]
+    golden = [x for x in candidates if x.get("golden_priority")]
+    regular_protected = [x for x in candidates if not x.get("golden_priority")]
+    selected = golden + regular_protected[:max(0, int(max_protected))]
     for item in selected:
         item["protected_slot"] = True
-    regular.extend(candidates[len(selected):])
+    regular.extend(regular_protected[len(selected) - len(golden):])
+    print(f"[Golden Priority Routing] selected={len(golden)} exempt_from_protected_cap=true", flush=True)
     return selected, regular
 
 
@@ -325,7 +331,9 @@ def _publication_summary_budget(items, max_posts, policy):
     education = [x for x in items if str(x.get("content_type") or "").strip().casefold() == "education"]
     news = [x for x in items if x not in education]
     normal_window = max(0, int(max_posts or 0)) + buffer
-    bounded_news = unique_candidates(news)[:normal_window]
+    golden = [x for x in news if x.get("golden_priority")]
+    normal_news = [x for x in news if not x.get("golden_priority")]
+    bounded_news = golden + unique_candidates(normal_news)[:normal_window]
     bounded = education + bounded_news
     print(
         f"[Publication Summary Budget] mode=unified_portfolio input={len(items)} news={len(news)} "
@@ -359,6 +367,7 @@ def _assign_final_publication_ranks(items):
             or _is_voices_perspectives(item)
             or item.get("technical_trend_lane_selected")
             or item.get("editorial_lane") == "technical_trend"
+            or item.get("golden_priority")
         )
         if special_lane:
             item["normal_period_rank"] = None
@@ -404,11 +413,13 @@ def _refill_after_late_dedup(selected, editorial_pool, select_editorial_fn, max_
         # Bootstrap selection already has explicit People batching plus the
         # independent special lanes. Never refill with normal-lane candidates.
         return selected
-    target = min(runtime_selection_cap, max_posts + int(policy.get("leader_protected_max", 2) or 2) + MAX_MIND_IDEAS_VOICES_PER_PERIOD)
+    target_cap = min(runtime_selection_cap, max_posts + int(policy.get("leader_protected_max", 2) or 2) + MAX_MIND_IDEAS_VOICES_PER_PERIOD)
     people_selected = [x for x in selected if x.get("people_lane")]
     non_people_selected = [x for x in selected if not x.get("people_lane")]
     non_people_selected = _filter_new_items_with_history(non_people_selected, seen_hashes, seen_signatures)
     selected = people_selected + non_people_selected
+    golden_count = sum(1 for x in selected if x.get("golden_priority"))
+    target = golden_count + target_cap
     existing = {_publication_identity(x) for x in selected}
     pool = [x for x in editorial_pool if not x.get("people_lane") and not x.get("protected_content") and not x.get("protected_slot") and _publication_identity(x) not in existing]
     pool = _filter_new_items_with_history(pool, seen_hashes, seen_signatures)
@@ -898,6 +909,34 @@ def main(hooks=None):
             )
     print(f"Raw total: {len(all_items)}")
     all_items = _annotate_named_leader_interviews(all_items, leader_people, leader_priorities)
+    golden_raw_items = list(all_items)
+    all_items = apply_golden_priority(all_items)
+    try:
+        from src.fetch_google_news import _load_watchlist_people_queries
+        from src.golden_priority import load_golden_priority_policy
+
+        coverage_report = build_golden_coverage_report(
+            golden_raw_items,
+            all_items,
+            load_golden_priority_policy(),
+            query_plan=_load_watchlist_people_queries(),
+            youtube_channels=leader_config.get("youtube_channels", []),
+            rss_sources=config.get("rss_sources", []),
+        )
+        coverage_path = write_golden_coverage_report(
+            coverage_report,
+            os.getenv("RADAR_GOLDEN_COVERAGE_PATH", "artifacts/golden_coverage/coverage_latest.json"),
+        )
+        print(
+            "[Golden Coverage] "
+            f"people={coverage_report['people_with_qualifying_candidates']}/{coverage_report['people_total']} "
+            f"coverage={coverage_report['people_observed_coverage_percent']}% "
+            f"qualifying={coverage_report['qualifying_golden_candidates']} "
+            f"report={coverage_path}",
+            flush=True,
+        )
+    except Exception as exc:
+        logger.warning("Golden coverage report could not be written; publication continues: %s", exc, exc_info=True)
     seen_hashes, seen_signatures = load_seen()
     source_history = load_source_history()
     # The completed-bootstrap branch also consumes this local list below.
@@ -916,7 +955,9 @@ def main(hooks=None):
         print(f"[People Bootstrap] required=30 discovered_now={len(discovered_people)} baseline={len(baseline_people)} planned={len(planned_people)}")
         # Keep the full discovered set for baseline/state construction, but cap
         # actual Telegram publication to the canonical per-run People batch.
-        people_publication_candidates = _people_bootstrap_batch(people_candidates)
+        people_publication_candidates = _people_bootstrap_batch(
+            [x for x in people_candidates if not x.get("golden_priority")]
+        )
         print(
             f"[People Bootstrap] publication_batch={len(people_publication_candidates)} "
             f"discovered_pool={len(people_candidates)}",
@@ -952,7 +993,11 @@ def main(hooks=None):
     # Global seen/event dedup remains for the normal Radar lanes only. People
     # must reach its own per-person event clustering first.
     new_items = _filter_new_items_with_history(all_items, seen_hashes, seen_signatures)
-    people_ids = {people_identity(x) for x in people_candidates if people_identity(x)}
+    people_ids = {
+        people_identity(x)
+        for x in people_candidates
+        if not x.get("golden_priority") and people_identity(x)
+    }
 
     normal_input_items = [x for x in new_items if people_identity(x) not in people_ids]
     protected_items, regular_items = split_protected_fn(normal_input_items, max_protected=leader_protected_max)

@@ -7,7 +7,7 @@ source is not an unverified Google News aggregation label.
 """
 
 INTERVIEW_CONTENT_TYPES = frozenset({
-    "interview", "podcast", "talk", "lecture", "fireside",
+    "interview", "podcast", "talk", "lecture", "fireside", "interviews_podcasts",
     "conversation", "discussion", "q&a",
 })
 

@@ -612,6 +612,7 @@ jobs:
           path: |
             run.log
             artifacts/ranking_audit/
+            artifacts/golden_coverage/
             artifacts/free_model_registry.runtime.yaml
           retention-days: 14
           if-no-files-found: warn

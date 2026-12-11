@@ -6,7 +6,7 @@ import re
 import time
 import urllib.parse
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 import feedparser
@@ -44,6 +44,8 @@ _LEADER_INTERVIEW_EVIDENCE_TERMS = (
 _LEADER_SOCIAL_SIGNAL_TERMS = (
     "tweet", "tweets", "post", "posts", "posted", "writes", "wrote", "statement",
     "direct quote", "thread", "opinion", "essay", "warns", "argues", "predicts",
+    "blog", "blog post", "newsletter", "substack", "op-ed", "column", "testimony",
+    "open letter", "memo", "press conference", "remarks", "authored", "writes on",
 )
 _LEADER_ACTIVITY_EVIDENCE_TERMS = (
     "statement", "say", "said", "says", "admits", "admitted", "admit", "criticiz", "criticis", "criticise", "criticize",
@@ -69,6 +71,9 @@ _LEADER_STRONG_CONTEXT_TERMS = (
     "deepmind", "nvidia", "meta", "google", "microsoft", "apple", "amazon", "technology", "tech", "europe", "eu",
     "european", "regulation", "regulatory", "policy", "government", "law", "legislation", "governance", "safety", "risk",
     "future", "innovation", "economy", "education", "jobs", "labor", "workforce", "health", "science", "research",
+    "consciousness", "cognition", "cognitive science", "philosophy of mind", "philosophy of science",
+    "sentience", "qualia", "neuroscience", "predictive processing", "integrated information",
+    "global workspace", "quantum", "biotechnology", "gene editing", "crispr",
     "infrastructure", "energy", "electricity", "electric power", "power demand", "power supply", "power grid", "grid", "data center power", "data centre power", "compute capacity", "compute bottleneck", "autonomy", "cybersecurity", "security", "consciousness", "singularity", "intimacy",
 )
 _LEADER_SIGNAL_CONTEXT_TERMS = (
@@ -176,6 +181,16 @@ def _load_watchlist_people_queries():
         logger.warning("Leader watchlist unavailable for generic discovery: %s", exc, exc_info=True)
         return []
     people = payload.get("people", {}) if isinstance(payload, dict) else {}
+    try:
+        golden_policy = yaml.safe_load((_ROOT / "config" / "golden_priority.yaml").read_text(encoding="utf-8")) or {}
+    except (OSError, UnicodeDecodeError, yaml.YAMLError):
+        golden_policy = {}
+    golden_people = {str(name).strip().casefold() for name in golden_policy.get("people", [])}
+    try:
+        golden_cutoff = datetime.strptime(str(golden_policy.get("effective_from") or "2026-12-10"), "%Y-%m-%d").date()
+        golden_after = (golden_cutoff - timedelta(days=1)).isoformat()
+    except ValueError:
+        golden_after = "2026-12-09"
     rows = []
     if isinstance(people, dict):
         for group, cfg in people.items():
@@ -198,19 +213,24 @@ def _load_watchlist_people_queries():
                 # Person identity is coverage metadata, never an editorial score.
                 voice_query = (
                     f'"{name}" (interview OR podcast OR keynote OR speech OR lecture OR '
-                    f'"in conversation" OR transcript OR fireside) '
-                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness)'
+                    f'"in conversation" OR transcript OR fireside OR panel OR roundtable OR debate OR "Q&A") '
+                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "philosophy of science" OR quantum OR biotechnology)'
                 )
                 social_query = (
                     f'"{name}" (tweet OR tweets OR post OR posted OR writes OR wrote OR statement OR '
-                    f'thread OR opinion OR essay OR predicts OR argues) '
-                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                    f'thread OR opinion OR essay OR predicts OR argues OR blog OR "blog post" OR newsletter OR Substack OR "op-ed" OR column OR testimony OR "open letter" OR memo OR "press conference" OR remarks OR authored OR LinkedIn OR Twitter OR "X post" OR x.com OR twitter.com) '
+                    f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
                 )
                 activity_query = (
-                    f'"{name}" (AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR compute OR chips OR energy OR electricity OR power OR grid) '
+                    f'"{name}" (AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR compute OR chips OR energy OR electricity OR power OR grid OR consciousness OR cognition OR "philosophy of mind" OR quantum OR biotechnology OR neuroscience) '
                     f'(launch OR announces OR announced OR acquisition OR research OR policy OR regulation OR '
                     f'forecast OR prediction OR investment OR product OR model OR platform OR partnership OR electricity OR "power demand" OR "data center" OR infrastructure)'
                 )
+                if name.casefold() in golden_people:
+                    date_filter = f" after:{golden_after}"
+                    voice_query += date_filter
+                    social_query += date_filter
+                    activity_query += date_filter
                 common = {
                     "watch_person": name,
                     "category": category,
@@ -319,7 +339,7 @@ def _expand_leader_signal_queries(queries):
             primary["query"] = (
                 f'"{person}" (interview OR podcast OR keynote OR speech OR lecture OR '
                 f'"in conversation" OR transcript OR fireside OR "Q&A") '
-                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
             )
             primary["content_type"] = "interview"
             primary["leader_format"] = "voice"
@@ -334,7 +354,7 @@ def _expand_leader_signal_queries(queries):
             social = dict(primary)
             social["query"] = (
                 f'"{person}" ({signal_terms}) '
-                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition)'
+                f'(AI OR AGI OR "artificial intelligence" OR technology OR science OR future OR consciousness OR cognition OR "philosophy of mind" OR "cognitive science" OR neuroscience OR sentience OR qualia OR "existential risk" OR quantum OR biotechnology)'
             )
             social["content_type"] = "social_post"
             social["leader_format"] = "social_post"

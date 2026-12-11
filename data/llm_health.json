@@ -2,26 +2,62 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1796922216.925,
+      "disabled_until": 1796951143.046,
       "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+      "failures": 1,
+      "disabled_until": 1796954548.643,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:meta/muse-ember-1.1:free": {
+      "failures": 1,
+      "disabled_until": 1796954548.643,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1796951025.636,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "failures": 1,
+      "disabled_until": 1796954548.643,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1796954548.643,
+      "last_error": "rate_limit",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1796924656.123,
+      "disabled_until": 1796954548.643,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "kiraai:kira-auto": {
+    "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1796924656.123,
-      "last_error": "quota",
+      "disabled_until": 1796954548.643,
+      "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:~recursive/flint-latest:free": {
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
       "failures": 1,
-      "disabled_until": 1796924656.123,
-      "last_error": "quota",
+      "disabled_until": 1796954548.643,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:recursive/flint-v1.1:free": {
+      "failures": 1,
+      "disabled_until": 1796954548.643,
+      "last_error": "invalid_response",
       "last_success": 0
     }
   },
@@ -30,19 +66,14 @@
       "failures": 1,
       "disabled_until": 1797007456.123,
       "last_error": "wallet"
-    },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1796942656.123,
-      "last_error": "quota"
     }
   },
-  "updated_at": 1796921056.1232362,
+  "updated_at": 1796950948.6432548,
   "version": 1,
   "telemetry": {
-    "observed_failures": 67,
-    "observed_events": 152,
-    "updated_at": 1796921056.1232362
+    "observed_failures": 132,
+    "observed_events": 266,
+    "updated_at": 1796950948.6432548
   },
   "observed_failures": 0,
   "observed_events": 0

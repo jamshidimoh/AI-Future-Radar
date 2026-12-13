@@ -1,63 +1,15 @@
 {
   "models": {
-    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+    "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "rate_limit",
+      "disabled_until": 1797205862.356,
+      "last_error": "quota",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:meta/muse-ember-1.1:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:recursive/flint-v1.1:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
+      "disabled_until": 1797208799.369,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:~recursive/flint-latest:free": {
-      "failures": 1,
-      "disabled_until": 1797182042.434,
-      "last_error": "invalid_response",
       "last_success": 0
     }
   },
@@ -69,16 +21,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1797200042.434,
+      "disabled_until": 1797226799.369,
       "last_error": "quota"
     }
   },
-  "updated_at": 1797178442.4339616,
+  "updated_at": 1797205199.3694692,
   "version": 1,
   "telemetry": {
-    "observed_failures": 146,
-    "observed_events": 285,
-    "updated_at": 1797178442.4339616
+    "observed_failures": 89,
+    "observed_events": 194,
+    "updated_at": 1797205199.3694692
   },
   "observed_failures": 0,
   "observed_events": 0

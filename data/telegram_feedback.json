@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797205198,
+  "updated_at": 1797269011,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -28859,6 +28859,56 @@
       "source_published_at": "2026-12-12 18:46",
       "discovery_url": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxOZmlJTkJFenN4ak1vb0NMTVd4SWxOWWFfTzV0bnNhZHNhTG81VFlOeFZtTFp6R05IQ2M5eUN0QlJWMkRCWWpsbzBfX2pmUzhGd2M0VWt6SGQxUWFubW8zS1lEVkpaTGJwNnFlM2RRTzRDYWpuSEFtcE4tRHdGWVpwWjdveENfNlY1ZEFlUHhsUWpFNGluZUxsY2YtN2NNamJzQ3NwM1h2eDl2OUtoTkpWOFFLd1dHcDVPTGtuUHB5MmU5anQxTmVGR2ZVOS1ZYjhUNGk4elpwd01RZXctMEpiZDQ4Rmk0aWs?oc=5",
       "posted_at": 1797205197
+    },
+    "-1004482051328:2614": {
+      "chat_id": -1004482051328,
+      "message_id": 2614,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - MIT CSAIL",
+      "content_type": "research",
+      "category": "ai",
+      "leader": "",
+      "title": "سارا بری: از باله تا هوش مصنوعی برای محیط‌زیست",
+      "summary": "سارا بری، استاد دستیار MIT CSAIL که پیشین رقص‌بان باله حرفه‌ای است، مسیر خود را به مهندسی و هوش مصنوعی برای بهبود جامعه تغییر داد. پس از انتقال به دانشگاه جورجیا تک، در سخنرانی‌های علمی شرکت کرد و به پتانسیل فناوری برای تحول مثبت پی برد. این تجربه او را به پژوهش در فناوری‌های محیط‌زیستی و به‌کارگیری هوش مصنوعی برای حفاظت از طبیعت سوق داد. اکنون به عنوان پژوهشگر در MIT، راهکارهای تکنولوژیک برای مسائل اجتماعی توسعه می‌دهد.",
+      "description": "How does a professional ballet dancer become a leader in using technology and AI for social good? \n\nFor MIT CSAIL assistant professor Sara Beery, it started with the classic story of a starving artist and the search for free food! While living near Georgia Tech, Sara began attending academic talks and discovered the potential of technology to transform society for the better. That experience inspired her to pursue engineering and explore ways to use technology to protect nature.\n\n#MIT #MITCSAIL #Technology #Engineering #Ballet #TechForGood #EnvironmentalTechnology",
+      "why_it_matters": "ترکیب پس‌زمینه هنری با مهندسی می‌تواند دیدگاه‌های نوآورانه‌ای برای استفاده از هوش مصنوعی در حل مشکلات زیست‌محیطی ایجاد کند. پژوهش‌های سارا بری ابزارهای عملی برای کاهش اثرات منفی تغییرات اقلیمی فراهم می‌آورد و مسیر شغلی او الگویی برای افراد با پیشینه‌های غیرمتعارف است تا به حوزه فناوری بپیوندند و بهبود جامعه را هدف بگذارند.",
+      "link": "https://www.youtube.com/shorts/PQhHnznl7_0",
+      "source_tier": 1,
+      "source_type": "university_lab",
+      "mission_area": "future_governance",
+      "source_published_at": "2026-12-14 13:00",
+      "canonical_url": "https://www.youtube.com/shorts/PQhHnznl7_0",
+      "posted_at": 1797268914
+    },
+    "-1004482051328:2615": {
+      "chat_id": -1004482051328,
+      "message_id": 2615,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Biotechnology",
+      "content_type": "research",
+      "category": "ai_biology_biotech",
+      "leader": "",
+      "title": "خوانایی پاسخ‌های مدل‌های زبانی بزرگ در حوزهٔ عقیمیت مردانه کافی نیست",
+      "summary": "Ziadeh و همکاران در سال 2026، خوانایی پاسخ‌های پنج مدل زبانی بزرگ را به 53 سؤال متداول دربارهٔ عقیمیت مردانه ارزیابی کردند. هر سؤال بدون و با یک جملهٔ کوتاه راهنمایی برای توضیح به بیماران ارسال شد. نتایج نشان داد که پاسخ‌های بدون راهنما بیش از سطح خوانایی پیشنهادی برای مواد آموزشی بیمار بودند و افزودن جملهٔ راهنما بهبود قابل توجهی در شاخص‌های Flesch‑Kincaid Reading Ease و SMOG در تمام پلتفرم‌ها ایجاد کرد؛ بیشترین بهبود در مدل Grok مشاهده شد. نویسندگان تأکید کردند که مطالعه فقط به خوانایی پرداخته و هیچ ارزیابی از دقت یا انطباق با راهنمایی‌های بالینی انجام نشده است.",
+      "description": "artificial intelligence",
+      "why_it_matters": "خوانایی بالا بدون تضمین دقت می‌تواند منجر به انتقال اطلاعات نادرست به بیماران شود. برای استفادهٔ ایمن در آموزش بیماران، خروجی‌های مدل‌های زبانی باید هم خوانا و هم دقیق و مطابق با راهنمایی‌های بالینی باشند. این نکته نشان می‌دهد که پژوهش‌های آینده باید علاوه بر خوانایی، ارزیابی‌های صحت و انطباق را نیز در بر گیرند.",
+      "link": "https://www.nature.com/articles/s41443-026-01402-9",
+      "source_name": "Nature - Biotechnology",
+      "source_domain": "www.nature.com",
+      "source_tier": 1,
+      "source_type": "specialist_media",
+      "mission_area": "convergence",
+      "source_published_at": "2026-12-14 00:00",
+      "canonical_url": "https://www.nature.com/articles/s41443-026-01402-9",
+      "posted_at": 1797268917
     }
   }
 }

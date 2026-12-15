@@ -1,55 +1,78 @@
 {
   "models": {
-    "openrouter:~z-ai/glm-latest:free": {
+    "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797312619.87,
+      "disabled_until": 1797375555.985,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:z-ai/glm-5.3:free": {
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1797312619.87,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:meta/muse-ember-1.1:free": {
-      "failures": 1,
-      "disabled_until": 1797312619.87,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797312619.87,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797312619.87,
+      "disabled_until": 1797375555.985,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1797312619.87,
+      "disabled_until": 1797375555.985,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "kiraai:kira-auto": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:meta/muse-ember-1.1:free": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:z-ai/glm-5.3:free": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:~recursive/flint-latest:free": {
+      "failures": 1,
+      "disabled_until": 1797375555.985,
+      "last_error": "quota",
       "last_success": 0
     }
   },
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1797355440.623,
+      "disabled_until": 1797458355.985,
       "last_error": "wallet"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1797393555.985,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1797309019.8697882,
+  "updated_at": 1797371955.985422,
   "version": 1,
   "telemetry": {
-    "observed_failures": 108,
-    "observed_events": 229,
-    "updated_at": 1797309019.8697882
+    "observed_failures": 115,
+    "observed_events": 234,
+    "updated_at": 1797371955.985422
   },
   "observed_failures": 0,
   "observed_events": 0

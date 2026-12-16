@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797428549,
+  "updated_at": 1797446259,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -29349,6 +29349,55 @@
       "source_published_at": "2026-12-16 00:00",
       "canonical_url": "https://www.nature.com/articles/s41746-026-03711-1",
       "posted_at": 1797428549
+    },
+    "-1004482051328:2633": {
+      "chat_id": -1004482051328,
+      "message_id": 2633,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "TechCrunch",
+      "content_type": "news",
+      "category": "ai",
+      "leader": "",
+      "title": "Cognition عامل Devin را با خرید استارتاپ امنیتی Zellic گسترش داد",
+      "summary": "Cognition، سازندهٔ عامل برنامه‌نویسی هوش مصنوعی Devin، استارتاپ امنیتی Zellic را که به‌دلیل فعالیت‌هایش در حوزهٔ رمزارز شناخته می‌شود، خریداری کرد. این معامله شامل V12، عامل خودمختار امنیت برنامه‌نویسی است که پیش‌تر از Zellic جدا شده بود. خرید دومین اقدام Cognition در حوزهٔ امنیت سایبری در کمتر از دو ماه است؛ پیش از آن Corridor Security را خریداری کرده بود. هدف این خرید تقویت محصول Devin Red Team است که با استفاده از گروهی هوشمند از عوامل، آسیب‌پذیری‌ها را شناسایی می‌کند.",
+      "why_it_matters": "با پیشرفت هوش مصنوعی در حملات سایبری، هزینهٔ اجرای حمله برای مهاجمان کاهش می‌یابد؛ در مقابل، ابزارهای دفاعی نیاز به توانمندی‌های خودکار دارند. ترکیب تخصص Zellic در امنیت رمزارز و عامل خودکار V12 به Cognition امکان می‌دهد تا Devin Red Team را به سامانه‌ای تبدیل کند که به‌صورت خودکار نقاط ضعف زیرساخت‌ها را کشف و با ربات‌های امنیتی اصلاح می‌کند. این حرکت نشان می‌دهد رقابت بین مهاجمان مبتنی بر مدل‌های پیشرفته و مدافعان سنتی در حال تشدید است و می‌تواند الگوی جدیدی برای امنیت سایبری در عصر هوش مصنوعی ایجاد کند.",
+      "link": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
+      "source_name": "TechCrunch",
+      "source_domain": "techcrunch.com",
+      "source_tier": 2,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-16 18:00",
+      "canonical_url": "https://techcrunch.com/2026/12/16/cognition-acquires-zellic-its-second-cyber-acquisition-in-as-many-months/",
+      "posted_at": 1797446118
+    },
+    "-1004482051328:2634": {
+      "chat_id": -1004482051328,
+      "message_id": 2634,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - World Economic Forum",
+      "content_type": "talk",
+      "category": "ai",
+      "leader": "",
+      "title": "مهارت‌های ضروری جوانان در عصر هوش مصنوعی",
+      "summary": "در نشست World Economic Forum، سه کارشناس پیش‌بینی کردند که تا سال ۲۰۳۰ حدود ۴۰٪ مهارت‌های اساسی جایگزین شوند. بنابراین تقویت مهارت‌های سازگار با هوش مصنوعی ضروری است. این موضوع نشان می‌دهد که مهارت‌های مانند مهارت‌های ارتباطی، حل مسئله و یادگیری در حال تغییر هستند.",
+      "description": "AI is rapidly changing the world of work - and especially the competencies required to succeed, with 40% of essential skills forecast to be replaced by 2030.\n\nSo which skills will continue to be relevant in the age of AI? And which will young people need to foster to ensure success?\n\nHere, three experts give their opinions: Olajumoke Adekeye of the Young Business Agency, Kathryn Rowan of the Global Apprenticeship Network and Molly Bevan of the social enterprise Impactic.\n\nThe World Economic Forum is the International Organization for Public-Private Cooperation. It provides a global, impartial and not-for-profit platform for meaningful connection between stakeholders to establish trust, and build initiatives for cooperation and progress.\n\nFind out more below:\nWorld Economic Forum Website ► http://www.weforum.org/\nYouTube ► https://www.youtube.com/wef\nLinkedIn ► https://www.linkedin.com/company/world-economic-forum\nFacebook ► https://www.facebook.com/worldeconomicforum/\nInstagram ► https://www.instagram.com/worldeconomicforum/ \nX ► https://twitter.com/wef\nTikTok ► https://www.tiktok.com/@worldeconomicforum\nWhatsApp ► https://www.whatsapp.com/channel/0029VaDcHBKGZNCihKxwiD0L\nThreads ► https://www.threads.com/@worldeconomicforum\nFlipboard ► https://flipboard.com/@WEF\n\n#WorldEconomicForum #wef",
+      "why_it_matters": "آگاهی از مهارت‌های کلیدی در عصر هوش مصنوعی به جوانان و نهادهای آموزشی امکان برنامه‌ریزی هدفمند را می‌دهد. این برنامه‌ریزی می‌تواند از بیکاری ناشی از جایگزینی شغل‌ها جلوگیری کند و نیروی کار متناسب با فناوری‌های نوین تأمین شود. به این ترتیب، جوانان می‌توانند مهارت‌های مورد نیاز را کسب کنند و در بازار کار موفق شوند.",
+      "link": "https://www.youtube.com/shorts/K3fNnV2NE_w",
+      "source_tier": 1,
+      "source_type": "global_forum",
+      "mission_area": "ai_core",
+      "source_published_at": "2026-12-13 12:00",
+      "canonical_url": "https://www.youtube.com/shorts/K3fNnV2NE_w",
+      "posted_at": 1797446253
     }
   }
 }

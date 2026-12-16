@@ -2,56 +2,14 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "rate_limit",
+      "disabled_until": 1797393432.687,
+      "last_error": "quota",
       "last_success": 0
     },
     "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1797375555.985,
+      "disabled_until": 1797396415.956,
       "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-31b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "kiraai:kira-auto": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:meta/muse-ember-1.1:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:z-ai/glm-5.3:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:~recursive/flint-latest:free": {
-      "failures": 1,
-      "disabled_until": 1797375555.985,
-      "last_error": "quota",
       "last_success": 0
     }
   },
@@ -67,12 +25,12 @@
       "last_error": "quota"
     }
   },
-  "updated_at": 1797371955.985422,
+  "updated_at": 1797392815.9557786,
   "version": 1,
   "telemetry": {
-    "observed_failures": 115,
-    "observed_events": 234,
-    "updated_at": 1797371955.985422
+    "observed_failures": 99,
+    "observed_events": 219,
+    "updated_at": 1797392815.9557786
   },
   "observed_failures": 0,
   "observed_events": 0

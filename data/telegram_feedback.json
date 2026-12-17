@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797496023,
+  "updated_at": 1797520172,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -29599,6 +29599,55 @@
       "source_published_at": "2026-12-16 00:00",
       "canonical_url": "https://www.nature.com/articles/s41598-026-79698-2",
       "posted_at": 1797496023
+    },
+    "-1004482051328:2643": {
+      "chat_id": -1004482051328,
+      "message_id": 2643,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - World Economic Forum",
+      "content_type": "talk",
+      "category": "ai",
+      "leader": "",
+      "title": "رهبران داونس باید از هوش مصنوعی، جاسوسی و هک‌های قوی‌تر در سال 2027 جلوگیری کنند",
+      "summary": "در برنامه رادیو داونس، دو متخصص در مورد آینده چشم‌انداز امنیت سایبری سال 2027 صحبت کردند. آنها به تهدیدهای جدیدی در امنیت سایبری اشاره کردند که شامل هوش مصنوعی، جاسوسی و هک‌های قوی‌تر است. همچنین، آنها به موضوعات مانند امنیت زنجیره تأمین، امنیت فیشینگ و امنیت فیک‌های عمیق اشاره کردند. Vinh Nguyen، Senior Fellow for Artificial Intelligence، Council on Foreign Relations، و Marielle Ehrmann، Senior Vice-President; Chief Security Officer، SAP، در این برنامه حضور داشتند.",
+      "description": "Cybersecurity has never been a more urgent topic. In this Road to Davos episode we look ahead to the Global Cybersecurity Outlook 2027 and hear from two experts on what leaders will need to focus on in Davos.\n\n2026 was a year when cyber attacks were rarely out of the news: from hacks on Europe’s supermarket freezers to a $6.3 billion crypto heist. So what does 2027 have in store and what will be top of mind for leaders meeting at the World Economic Forum’s Annual Meeting 2027.\n\nHosts:\nRobin Pomeroy, host, Radio Davos\nGiulia Moschetta, Manager, Insights, Centre for Cybersecurity, World Economic Forum\n\nGuests:\nVinh Nguyen, Senior Fellow for Artificial Intelligence, Council on Foreign Relations\nMarielle Ehrmann, Senior Vice-President; Chief Security Officer, SAP\nLinks:\nCentre for Cybersecurity: https://centres.weforum.org/centre-for-cybersecurity/home\nGlobal Cybersecurity Outlook 2026:  https://www.weforum.org/publications/global-cybersecurity-outlook-2026\n\nThis is a special Road to Davos episode, one of a series of Radio Davos episodes briefing you on some of the biggest issues that will be top of mind at the Annual Meeting 2027. Find more at wef.ch/wef27 and across social media using the hashtag #WEF27.\n\nKeep up with all the action from the World Economic Forum’s Annual Meeting 2027 at wef.ch/wef27 and across social media using the hashtag #WEF27.\n\n0:00 Radio Davos: Cybersecurity Ahead of Davos 2027\n3:25 Global Cybersecurity Outlook: AI, Geopolitics and Quantum Themes\n5:23 Guests: Vinh Nguyen and Marielle Ehrmann on Cyber Threats\n6:12 AI Ransomware Speed: 22-Second Attacks and Enterprise Blind Spots\n7:42 Rogue AI Agents: Why Unmanaged Systems Are the Real Risk\n8:46 Does AI Favor Attackers or Defenders in 2027?\n10:30 SAP AI Governance: Freedom Within Boundaries\n12:52 AI Accountability: Who Owns Rogue Autonomous Agents?\n15:45 OpenAI and Hugging Face: Lessons From a Misaligned AI Agent\n19:02 AI Security Testing: Moving From Snapshots to Continuous Monitoring\n23:04 Supply Chain Cybersecurity: Moving Beyond One-Time Questionnaires\n25:32 AI Deepfakes and Phishing: Building a Verification Culture\n30:49 Anthropic and Post-Quantum Encryption: Is Current Security Broken?\n36:19 Geopolitical Cyber Warfare: Attacks on Critical Infrastructure\n40:16 Can Global Cyber Treaties Work or Do We Need Coalitions?\n44:04 2027 Cybersecurity Predictions: Agent Sprawl and Digital Foundations\n47:55 Future of Cybersecurity: What Gives Leaders Hope for 2027?\n\nRelated episodes:\nCybersecurity Outlook 2026: the view from Interpol and the threat to ‘OT’:  https://www.weforum.org/podcasts/radio-davos/global-cybersecurity-outlook-2026-interpol-dragos\nRoad to Davos: Future of Jobs:  https://www.weforum.org/podcasts/radio-davos/road-to-davos-future-of-jobs-2027\nCheck out all our podcasts on wef.ch/podcasts:\nYouTube - https://www.youtube.com/@wef/podcasts\nRadio Davos - subscribe: https://pod.link/1504682164\nMeet the Leader - subscribe: https://pod.link/1534915560\nAgenda Dialogues - subs artificial intelligence",
+      "why_it_matters": "رهبران باید در سال 2027 با تهدیدهای جدید امنیت سایبری مقابله کنند. این تهدیدها می‌توانند امنیت زنجیره تأمین، امنیت فیشینگ و امنیت فیک‌های عمیق را تحت تأثیر قرار دهند. بنابراین، رهبران باید از هوش مصنوعی، جاسوسی و هک‌های قوی‌تر جلوگیری کنند تا امنیت سایبری را در سال 2027 تضمین کنند. Vinh Nguyen خاطرنشان کرد که AI Ransomware Speed به 22 ثانیه کاهش یافته است و این یک خطر بزرگ برای شرکت‌ها است.",
+      "link": "https://www.youtube.com/watch?v=kx9YyzJpWvE",
+      "source_tier": 1,
+      "source_type": "global_forum",
+      "mission_area": "future_governance",
+      "source_published_at": "2026-12-17 06:00",
+      "canonical_url": "https://www.youtube.com/watch?v=kx9YyzJpWvE",
+      "posted_at": 1797520037
+    },
+    "-1004482051328:2644": {
+      "chat_id": -1004482051328,
+      "message_id": 2644,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Neuroscience",
+      "content_type": "research",
+      "category": "neuroscience_neuroai_bci",
+      "leader": "",
+      "title": "نقشه‌برداری دقیق شبکه‌های مغزی کودکان با fMRI پرِسیژن",
+      "summary": "پژوهشگران با fMRI پرِسیژن 12 کودک 8 تا 12 ساله را 3 تا 12 بار اسکن کردند؛ هر اسکن حدود 45 دقیقه طول کشید و قابلیت اطمینان درون‌فردی 0.9 به‌دست آمد که از معیارهای معمول پیشی می‌گیرد. نتایج نشان داد ساختارهای اصلی شبکه‌های عملکردی بین کودکان مشترک است و بیش‌ترین تفاوت بین افراد در نواحی انجمنی ظاهر می‌شود، در حالی که تنوع بین‌فردی در کودکان کمتر از بزرگسالان است. مجموعه دادهٔ عمومی این مطالعه به‌عنوان بستر محکمی برای پژوهش‌های آیندهٔ توسعهٔ مغز در سطح فردی منتشر شد.",
+      "why_it_matters": "دست‌یابی به قابلیت اطمینان بالا امکان بررسی دقیق و شخصی‌سازی‌شدهٔ رشد شبکه‌های عصبی را فراهم می‌کند و می‌تواند به شناسایی زودهنگام اختلالات توسعه‌ای کمک کند. انتشار دیتاست عمومی پژوهشگران را قادر می‌سازد روش‌های جدید را ارزیابی و مقایسه کنند. اما نیاز به اسکن‌های متعدد و زمان طولانی برای هر کودک، استفادهٔ گستردهٔ بالینی را محدود می‌کند.",
+      "link": "https://www.nature.com/articles/s41593-026-02494-8",
+      "source_name": "Nature - Neuroscience",
+      "source_domain": "www.nature.com",
+      "source_tier": 1,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-17 00:00",
+      "canonical_url": "https://www.nature.com/articles/s41593-026-02494-8",
+      "posted_at": 1797520039
     }
   }
 }

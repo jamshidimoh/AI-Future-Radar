@@ -2,43 +2,19 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797472852.118,
+      "disabled_until": 1797496337.272,
       "last_error": "quota",
       "last_success": 0
     },
-    "openrouter:z-ai/glm-5.3:free": {
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
       "failures": 1,
-      "disabled_until": 1797476372.067,
+      "disabled_until": 1797499625.022,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "kiraai:kira-mini-1.0": {
+    "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1797476372.067,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797476372.067,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-31b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797476372.067,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797476372.067,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "failures": 1,
-      "disabled_until": 1797476372.067,
+      "disabled_until": 1797499625.022,
       "last_error": "quota",
       "last_success": 0
     }
@@ -51,16 +27,16 @@
     },
     "openrouter": {
       "failures": 1,
-      "disabled_until": 1797494372.067,
+      "disabled_until": 1797517625.022,
       "last_error": "quota"
     }
   },
-  "updated_at": 1797472772.0666666,
+  "updated_at": 1797496025.0220482,
   "version": 1,
   "telemetry": {
-    "observed_failures": 95,
-    "observed_events": 198,
-    "updated_at": 1797472772.0666666
+    "observed_failures": 82,
+    "observed_events": 185,
+    "updated_at": 1797496025.0220482
   },
   "observed_failures": 0,
   "observed_events": 0

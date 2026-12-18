@@ -303,3 +303,61 @@ google_news_queries:
     content_type: analysis
     preferred_source: "OECD"
     curated_discovery: true
+
+  # Subjective experience, singularity and human-AI transformation.
+  # Long-form interviews/talks are discovery targets, not authority exemptions.
+  - name: "Subjective experience and machine consciousness"
+    query: '("subjective experience" OR qualia OR "phenomenal consciousness" OR "first-person experience") ("artificial intelligence" OR "machine consciousness" OR "AI systems")'
+    category: mind
+    tier: 1
+    content_type: research
+    curated_discovery: true
+  - name: "Technological singularity and superintelligence"
+    query: '("technological singularity" OR singularity OR superintelligence OR "intelligence explosion" OR "recursive self-improvement") (AI OR "artificial intelligence" OR AGI)'
+    category: future
+    tier: 1
+    content_type: analysis
+    curated_discovery: true
+  - name: "Human-AI coevolution and the future of intelligence"
+    query: '("human-AI coevolution" OR "future of intelligence" OR "future of mind" OR "human machine convergence" OR posthuman) (AI OR "artificial intelligence" OR AGI)'
+    category: future
+    tier: 1
+    content_type: analysis
+    curated_discovery: true
+  - name: "Transhumanism and AI transformation"
+    query: '(transhumanism OR posthumanism OR "human enhancement" OR "extended cognition") (AI OR "artificial intelligence" OR neurotechnology)'
+    category: future
+    tier: 1
+    content_type: analysis
+    curated_discovery: true
+  - name: "Jason Silva on AI, consciousness and the singularity"
+    query: '"Jason Silva" (AI OR "artificial intelligence" OR consciousness OR singularity OR superintelligence) (interview OR podcast OR conversation OR talk)'
+    category: future
+    tier: 1
+    content_type: interview
+  - name: "Philosophical technology conversations and public lectures"
+    query: '("machine consciousness" OR "subjective experience" OR "technological singularity" OR superintelligence) (podcast OR interview OR conversation OR lecture OR "public talk") (AI OR "artificial intelligence")'
+    category: mind
+    tier: 1
+    content_type: interview
+  - name: "Institute of Art and Ideas — AI, mind and consciousness"
+    query: 'site:iai.tv (AI OR "artificial intelligence") (consciousness OR mind OR singularity OR superintelligence OR "human future")'
+    category: mind
+    tier: 1
+    content_type: talk
+    preferred_source: "Institute of Art and Ideas"
+    curated_discovery: true
+  - name: "World Science Festival — AI and consciousness"
+    query: 'site:worldsciencefestival.com (AI OR "artificial intelligence") (consciousness OR mind OR intelligence OR singularity)'
+    category: mind
+    tier: 1
+    content_type: talk
+    preferred_source: "World Science Festival"
+    curated_discovery: true
+  - name: "Big Think — AI and the future of humanity"
+    query: 'site:bigthink.com (AI OR "artificial intelligence") (consciousness OR singularity OR superintelligence OR "future of humanity")'
+    category: future
+    tier: 2
+    content_type: talk
+    preferred_source: "Big Think"
+    curated_discovery: true

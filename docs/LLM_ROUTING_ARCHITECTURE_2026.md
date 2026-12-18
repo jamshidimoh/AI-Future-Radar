@@ -1,97 +1,75 @@
-# AI Future Radar LLM Routing Architecture (2026-09-09)
+# AI Future Radar LLM Routing Architecture
+
+Last reviewed: 2026-12-18
 
 ## Purpose
 
-The LLM layer is a reliability subsystem, not an editorial authority. The editorial pipeline decides which stories deserve publication; the LLM layer transforms evidence into Persian structured drafts and performs only bounded repair.
+The LLM layer is a constrained reliability subsystem, not an editorial authority. The editorial pipeline determines which stories deserve publication. The LLM layer transforms source evidence into Persian structured drafts and performs bounded repair. It cannot waive relevance, provenance, source quality, duplicate, language, importance or publication gates.
 
 ## Runtime sequence
 
 ```text
-Current provider metadata
+Version-controlled free-model registry
         |
         v
-Daily runtime discovery/credential validation
+Provider credential and free-plan gates
         |
         v
-Canonical Trust List (explicit priority)
+Runtime model catalog/capability refresh
         |
         v
-Capability filter (free/chat/JSON-capable)
+Free/chat/JSON capability filter
         |
         v
-Provider/model health state
+Persisted provider/model health and quota state
         |
         v
-Priority queue (no random reordering)
+Deterministic priority queue
         |
         v
-Single bounded LLM call per stage + bounded repair
+Bounded LLM calls and bounded repair
         |
         v
-Deterministic language/length/value/grounding gates
+Deterministic language/value/grounding gates
         |
         v
-Publication policy and Telegram
+Final editorial policy and Telegram delivery
 ```
 
-## Trust policy
+## Source of truth and active providers
 
-Production priority is stored explicitly in `config/free_model_registry.yaml`. Runtime discovery may confirm availability, update capabilities, or disable an unavailable entry. It does not silently replace the canonical order.
+Production priority and explicit free-model eligibility are stored in `config/free_model_registry.yaml`. The registry refresh may confirm model availability, update capabilities or disable unavailable entries. It must not silently replace the canonical priority with an arbitrary catalog result.
 
-The current core order is:
+The live production chain observed in run #1754 (2026-12-18) successfully used:
+- Groq Free: `openai/gpt-oss-120b` and `openai/gpt-oss-20b`;
+- Cloudflare Workers AI Free through the direct Radar adapter: Llama 3.3 70B Fast and Llama 3.1 8B Fast.
 
-1. OpenRouter `nvidia/nemotron-3-ultra-550b-a55b:free`
-2. OpenRouter `nvidia/nemotron-3-super-120b-a12b:free`
-3. Groq `openai/gpt-oss-120b`
-4. Groq `qwen/qwen3.6-27b`
-5. OpenRouter `openai/gpt-oss-120b:free`
-6. OpenRouter `google/gemma-4-31b-it:free`
-7. OpenRouter `qwen/qwen3-next-80b-a3b-instruct:free`
-8. OpenRouter `google/gemma-4-26b-a4b-it:free`
-9. OpenRouter `nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free`
-10. Groq `openai/gpt-oss-20b`
-11. OpenRouter `openai/gpt-oss-20b:free`
+OpenRouter remains a quota-guarded fallback limited to explicit `:free` model IDs. The exact model ordering is intentionally not hard-coded here because the canonical YAML and scheduled free-model registry refresh are authoritative.
 
-`Nemotron 3 Nano 30B A3B` was removed from the trust list because its OpenRouter page announced it was going away on August 24, 2026. `Nemotron 3 Nano Omni` is the current free Nemotron small-model replacement in the registry.
+Cloudflare is not provisioned as an OmniRoute provider in the current workflow. It is called through the direct adapter and is separately guarded by `CLOUDFLARE_FREE_TIER_CONFIRMED`, token and account ID. Groq's direct adapter is similarly gated by `GROQ_FREE_TIER_CONFIRMED`. Optional SambaNova and API.Airforce OmniRoute entries remain disabled unless their own free-plan confirmation flags are explicitly enabled.
 
-`qwen/qwen3.8-27b` is not a trusted production priority. Even though Groq currently lists it among free-plan rate-limit entries, historical project behavior and the agreed trust policy make it a discovery-only candidate rather than a ranking leader.
+Gemini and Ollama are not part of the hosted production route. Local Ollama/Hermes is a separate user-operated environment and is not a production fallback.
 
-## Capability policy
+## Capability and structured output
 
-Structured JSON is a capability, not a transport assumption. Models that support OpenAI-style `response_format` receive native JSON enforcement. Models that can produce structured text but do not support `response_format` receive the same strict JSON prompt but without the unsupported parameter. The final parser and deterministic editorial gates remain authoritative.
+Structured JSON is a capability, not a transport assumption. Models that support OpenAI-style `response_format` receive native JSON enforcement. Models that support structured text but not `response_format` receive a strict JSON prompt without the unsupported parameter. The final parser and deterministic editorial gates remain authoritative.
 
-This is required for Nemotron Ultra and Nano Omni, whose current OpenRouter documentation states that they support structured/tool use but do not support `response_format`.
+## Failure and quota policy
 
-## Failure policy
+- Authentication failures disable the affected provider family for the current process.
+- Model permission/unavailability errors are model-scoped.
+- Groq quota errors are model-scoped; one model's exhaustion must not disable sibling models.
+- Cloudflare Workers AI daily free-allocation errors are account-scoped and remain blocked until the UTC reset.
+- OpenRouter's daily free allowance is account/key-scoped. The direct route checks the provider's remaining counter, enforces a local RPM ceiling and fails closed when the counter cannot be read.
+- Temporary shared-pool 429s are distinguished from provider-account quota exhaustion.
+- Timeouts and transient 5xx errors receive only bounded retry/fallback attempts.
 
-`401`, invalid credentials, and provider authentication failures disable the provider family for the current process.
-
-Model permission/unavailability errors are model-scoped.
-
-Groq `429`/quota errors are model-scoped. A Groq Qwen quota event must not disable Groq GPT-OSS.
-
-OpenRouter daily/free-tier exhaustion is provider/family scoped because the free request allowance is a platform-level constraint.
-
-Timeouts and 5xx errors are temporary model failures with one bounded retry.
-
-## Discovery policy
-
-`scripts/refresh_free_model_registry.py` runs before production. It validates the actual OpenRouter API key through `GET /api/v1/key`, refreshes the public OpenRouter model catalog, validates the Groq credential with its model catalog, updates runtime capability flags, and stores new free models only as `candidate_only` discovery entries.
-
-The generated runtime registry lives under `artifacts/` and is never committed as production configuration. The canonical trust list remains in version-controlled YAML for auditability.
+The persistent health updater parses ordered success/failure/quota events from the production log. A later successful event can clear a prior model cooldown; a later quota event must remain authoritative. Remote/local health-state merging must never revive an older cooldown after a later successful probe.
 
 ## Operational anti-burst controls
 
-The router caps concurrent provider calls so a four-worker summarization stage does not create a burst against the same free endpoint. Provider calls have bounded timeouts and one retry for transient failures. This protects Groq free-plan token/request limits and reduces avoidable 429 cascades.
+Provider calls use bounded concurrency, request timeouts and retry budgets. This protects free-tier RPM/TPM/TPD limits and reduces avoidable 429 cascades. The production workflow refreshes mutable state separately from the pinned application-code checkout.
 
-## Production health meaning
+## What a successful workflow means
 
-A green workflow means code/tests/policies completed successfully. It does not by itself mean that LLM quality was healthy. Runtime diagnostics therefore distinguish:
-
-- provider credential validation;
-- model availability;
-- LLM call success/failover;
-- editorial rejection;
-- publication success.
-
-A production run is considered operationally healthy only when at least one trusted core provider validates and the runtime log records successful LLM calls for the selected candidates. Zero publication may still be legitimate only when deterministic editorial/publication rejection evidence exists.
+A green CI run proves code and deterministic policy tests passed; it does not prove that the production LLM route or Telegram delivery worked. Runtime evidence must distinguish provider validation, successful model calls, editorial rejection, publication policy and confirmed Telegram delivery. A zero-publication run is acceptable only when no valid candidate existed; selected candidates lost to provider or QA failures must not be relabelled as “no candidate”.

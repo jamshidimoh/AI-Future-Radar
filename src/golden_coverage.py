@@ -90,7 +90,7 @@ def build_golden_coverage_report(
             "url": str(item.get("canonical_url") or item.get("link") or item.get("url") or ""),
         })
 
-    rows = []
+    rows: list[dict[str, Any]] = []
     for person in people:
         plan_counts = queries_by_person.get(person.casefold(), Counter())
         rows.append({
@@ -104,7 +104,7 @@ def build_golden_coverage_report(
             ),
         })
 
-    observed_people = sum(1 for row in rows if row["qualifying_candidates"] > 0)
+    observed_people = len([row for row in rows if int(row["qualifying_candidates"]) > 0])
     total_people = len(rows)
     timestamp = generated_at or datetime.now(timezone.utc).isoformat()
     return {

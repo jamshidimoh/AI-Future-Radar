@@ -57,9 +57,12 @@ def test_social_query_does_not_prove_direct_authorship_without_primary_source():
         query_context='"Yann LeCun" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
         content_type="social_post",
     )
-    assert result["accepted"] is False
+    # It may remain available to ordinary editorial review, but the query alone
+    # cannot prove direct authorship or qualify it for the Golden statement lane.
+    assert result["accepted"] is True
     assert result["direct_post"] is False
     assert result["reported_statement"] is False
+    assert result["primary_authored_statement"] is False
 
 
 def test_primary_social_post_requires_matching_author_and_platform():
@@ -153,6 +156,7 @@ def test_google_news_primary_social_result_is_verified_only_with_matching_byline
     assert items[0]["content_type"] == "social_post"
     assert items[0]["statement_origin"] == "direct"
     assert items[0]["direct_post_verified"] is True
+    assert items[0]["primary_statement_verified"] is True
     assert items[0]["source_tier"] == 1
 
 
@@ -228,7 +232,9 @@ def test_named_watch_query_recovers_sparse_google_news_snippet():
         content_type="social_post",
     )
     assert result["accepted"] is True
-    assert result["direct_post"] is True
+    assert result["direct_post"] is False
+    assert result["reported_statement"] is False
+    assert result["primary_authored_statement"] is False
     assert result["person_signal"] is False
     assert result["query_person_signal"] is True
 

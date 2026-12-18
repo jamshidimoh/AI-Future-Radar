@@ -488,6 +488,7 @@ def classify_leader_signal(
     # a distinct, explicitly attributed content type.
     query_format_signal = (
         ctype in {"interview", "podcast", "talk", "keynote", "conversation", "lecture"}
+        or social_query
         or direct_post_signal
         or reported_statement_signal
         or primary_authored_statement
@@ -567,11 +568,15 @@ def _collect_query(q, cutoff):
         effective_tier = 1 if direct_post_verified else resolve_google_news_tier(source_title, source_href or link)
         content_type = str(q.get("content_type", "news") or "news")
         if str(q.get("leader_format") or "").casefold() == "social_post":
-            if reported_statement_verified:
+            if direct_post_verified:
+                content_type = "social_post"
+            elif reported_statement_verified:
                 content_type = "reported_statement"
             elif primary_statement_verified:
                 content_type = "direct_statement"
-            elif not direct_post_verified:
+            else:
+                # Keep the watch signal for ordinary editorial review, but do
+                # not give it a Golden statement type without author evidence.
                 content_type = "leader_signal"
         results.append({
             "title": title, "link": link, "summary": summary,

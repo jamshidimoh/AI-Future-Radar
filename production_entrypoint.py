@@ -522,6 +522,15 @@ def normal_news_policy_allowed(score: float, previous_normal_score: float | None
     return normal_score_allowed(float(score), previous_normal_score)
 
 
+def _mind_lane_quality_allowed(story: dict[str, Any]) -> bool:
+    """Recheck the independent Mind lane floor at the final publication boundary."""
+    try:
+        score = float(story.get("mind_editorial_score", story.get("mind_ideas_voices_score", 0)) or 0)
+    except (TypeError, ValueError):
+        return False
+    return score >= 50.0
+
+
 def _is_tier0_publication_candidate(item: dict) -> bool:
     return is_substantive_priority_interview(item) or bool(
         item.get("critical_ai_incident") and item.get("protected_slot")
@@ -938,6 +947,8 @@ def main(*, skip_education: bool = False) -> int:
             print(f"[Publication Policy] PUBLISH voices_perspectives voices_rank={story.get('voices_period_rank')} score={score} normal_floor=not_applied normal_rank=None independent_lane=true", flush=True)
             return delivered({"message_id": None})
         if is_mind:
+            if not _mind_lane_quality_allowed(story):
+                return policy_blocked("mind_ideas_voices_score_below_floor")
             if not _news_language_ok(story):
                 return policy_blocked("news_language_gate")
             score = _item_final_score(story)

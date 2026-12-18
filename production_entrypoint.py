@@ -52,6 +52,7 @@ MAX_TECHNICAL_TREND_PER_PERIOD = 2
 MAX_VOICES_PERSPECTIVES_PER_PERIOD = 3  # bounded lane allowance within adaptive shared capacity
 # Bootstrap is deliberately batched. Other news volume is adaptive, not a fixed three-story quota.
 MAX_PEOPLE_BOOTSTRAP_PER_PERIOD = 2
+MAX_PEOPLE_REGULAR_PER_PERIOD = 1
 NORMAL_RELATIVE_SCORE_GAP = float(EDITORIAL_CONTRACT.get("normal_relative_score_gap", 15.0))
 RANK_WINDOW = int(EDITORIAL_CONTRACT.get("candidate_window", 40))  # default 40 if key absent
 PROTECTED_SUMMARY_SCORE_FLOOR = PROTECTED_SCORE_FLOOR
@@ -751,7 +752,7 @@ def main(*, skip_education: bool = False) -> int:
         return ([education_item] if education_item else []) + selected
 
     original_summarize = pipeline.summarize_item
-    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "people_published_names": set(), "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
+    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "people_regular_delivered_count": 0, "people_published_names": set(), "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
 
     def summarize_with_education(item):
         if item.get("content_type") == "education":
@@ -825,6 +826,8 @@ def main(*, skip_education: bool = False) -> int:
                     render_state["genetics_delivered_count"] += 1
                 if is_people:
                     render_state["people_news_delivered_count"] += 1
+                    if not item.get("people_bootstrap"):
+                        render_state["people_regular_delivered_count"] += 1
                     delivered_person = str(item.get("person_name") or item.get("watch_person") or item.get("leader") or "").strip()
                     if delivered_person:
                         render_state["people_published_names"].add(delivered_person.casefold())
@@ -901,6 +904,11 @@ def main(*, skip_education: bool = False) -> int:
         priority_person = _is_tier0_publication_candidate(story)
         strategic_analytical = _is_strategic_analytical_signal(story)
         if is_people:
+            if (
+                not story.get("people_bootstrap")
+                and render_state["people_regular_delivered_count"] >= MAX_PEOPLE_REGULAR_PER_PERIOD
+            ):
+                return policy_blocked("people_regular_slot_exhausted")
             if story.get("people_bootstrap") and not _people_bootstrap_quality_allowed(story):
                 return policy_blocked("people_bootstrap_quality_gate")
             if not story.get("people_bootstrap") and not is_substantive_priority_interview(story):

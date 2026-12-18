@@ -31,8 +31,8 @@ def load_golden_priority_policy(path: str | Path = POLICY_PATH) -> dict[str, Any
     if not isinstance(payload, dict) or not payload.get("enabled", False):
         return {"enabled": False, "people": [], "effective_from": "2026-12-10"}
     people = [str(x).strip() for x in payload.get("people", []) if str(x).strip()]
-    if len(people) != 20 or len({x.casefold() for x in people}) != 20:
-        raise ValueError("Golden Priority must contain exactly 20 unique people")
+    if not 20 <= len(people) <= 25 or len({x.casefold() for x in people}) != len(people):
+        raise ValueError("Golden Priority must contain 20–25 unique people")
     date.fromisoformat(str(payload.get("effective_from") or ""))
     return {**payload, "people": people}
 

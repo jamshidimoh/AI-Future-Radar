@@ -1,4 +1,10 @@
-from src.fetch_google_news import _expand_leader_signal_queries, _has_leader_signal_evidence, _load_watchlist_people_queries, classify_leader_signal
+from src.fetch_google_news import (
+    _collect_query,
+    _expand_leader_signal_queries,
+    _has_leader_signal_evidence,
+    _load_watchlist_people_queries,
+    classify_leader_signal,
+)
 
 
 def test_leader_signal_expansion_is_person_agnostic():
@@ -43,7 +49,7 @@ def test_every_watchlist_person_gets_voice_and_social_discovery():
     assert all({"interview", "social_post", "leader_signal"}.issubset(per_person[name]) for name in people)
 
 
-def test_named_social_post_query_recovers_attributed_expert_post():
+def test_social_query_does_not_prove_direct_authorship_without_primary_source():
     result = classify_leader_signal(
         "A new post outlines the future of AI",
         "The post discusses frontier AI systems and their implications for society.",
@@ -51,9 +57,107 @@ def test_named_social_post_query_recovers_attributed_expert_post():
         query_context='"Yann LeCun" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
         content_type="social_post",
     )
+    # It may remain available to ordinary editorial review, but the query alone
+    # cannot prove direct authorship or qualify it for the Golden statement lane.
     assert result["accepted"] is True
-    assert result["direct_post"] is True
-    assert result["query_person_signal"] is True
+    assert result["direct_post"] is False
+    assert result["reported_statement"] is False
+    assert result["primary_authored_statement"] is False
+
+
+def test_primary_social_post_requires_matching_author_and_platform():
+    query = '"Yann LeCun" (tweet OR post OR statement) (AI OR AGI OR technology OR future)'
+    direct = classify_leader_signal(
+        "A new post outlines the future of AI",
+        "The post discusses frontier AI systems and their implications for society.",
+        "Yann LeCun", query_context=query, content_type="social_post",
+        source_domain="x.com", source_author="Yann LeCun",
+    )
+    wrong_author = classify_leader_signal(
+        "A new post outlines the future of AI",
+        "The post discusses frontier AI systems and their implications for society.",
+        "Yann LeCun", query_context=query, content_type="social_post",
+        source_domain="x.com", source_author="AI News Desk",
+    )
+    assert direct["accepted"] is True
+    assert direct["direct_post"] is True
+    assert direct["reported_statement"] is False
+    assert wrong_author["direct_post"] is False
+    assert wrong_author["reported_statement"] is False
+
+
+def test_media_reporting_is_not_mislabeled_as_direct_social_post():
+    result = classify_leader_signal(
+        "Sam Altman says AI could change the economy",
+        "The OpenAI CEO said artificial intelligence will affect productivity and work.",
+        "Sam Altman",
+        query_context='"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
+        content_type="social_post",
+        source_domain="www.theverge.com", source_author="The Verge",
+    )
+    assert result["accepted"] is True
+    assert result["direct_post"] is False
+    assert result["reported_statement"] is True
+
+
+def test_google_news_social_query_preserves_statement_origin_and_byline(monkeypatch):
+    import time
+
+    class Feed:
+        entries = [{
+            "title": "Sam Altman says AI could change the economy",
+            "summary": "The OpenAI CEO said artificial intelligence will affect productivity and work.",
+            "link": "https://news.google.com/rss/articles/example",
+            "published_parsed": time.gmtime(1797500000),
+            "author": "The Verge",
+            "source": {"title": "The Verge", "href": "https://www.theverge.com/"},
+        }]
+
+    monkeypatch.setattr("src.fetch_google_news._parse_feed", lambda _url: Feed())
+    query = {
+        "query": '"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
+        "watch_person": "Sam Altman", "category": "ai", "tier": 1,
+        "content_type": "social_post", "leader_format": "social_post", "leader_discovery": True,
+    }
+    _, items, error = _collect_query(query, 0)
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["content_type"] == "reported_statement"
+    assert items[0]["statement_origin"] == "reported"
+    assert items[0]["reported_statement_verified"] is True
+    assert items[0]["direct_post_verified"] is False
+    assert items[0]["primary_statement_verified"] is False
+    assert items[0]["source_author"] == "The Verge"
+    assert items[0]["source_domain"] == "www.theverge.com"
+
+
+def test_google_news_primary_social_result_is_verified_only_with_matching_byline(monkeypatch):
+    import time
+
+    class Feed:
+        entries = [{
+            "title": "A new post outlines the future of AI",
+            "summary": "The post discusses frontier AI systems and their implications for society.",
+            "link": "https://news.google.com/rss/articles/example",
+            "published_parsed": time.gmtime(1797500000),
+            "author": "Yann LeCun",
+            "source": {"title": "X", "href": "https://x.com/"},
+        }]
+
+    monkeypatch.setattr("src.fetch_google_news._parse_feed", lambda _url: Feed())
+    query = {
+        "query": '"Yann LeCun" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
+        "watch_person": "Yann LeCun", "category": "ai", "tier": 1,
+        "content_type": "social_post", "leader_format": "social_post", "leader_discovery": True,
+    }
+    _, items, error = _collect_query(query, 0)
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["content_type"] == "social_post"
+    assert items[0]["statement_origin"] == "direct"
+    assert items[0]["direct_post_verified"] is True
+    assert items[0]["primary_statement_verified"] is True
+    assert items[0]["source_tier"] == 1
 
 
 def test_base_queries_without_leaders_are_unchanged():
@@ -128,7 +232,9 @@ def test_named_watch_query_recovers_sparse_google_news_snippet():
         content_type="social_post",
     )
     assert result["accepted"] is True
-    assert result["direct_post"] is True
+    assert result["direct_post"] is False
+    assert result["reported_statement"] is False
+    assert result["primary_authored_statement"] is False
     assert result["person_signal"] is False
     assert result["query_person_signal"] is True
 
@@ -151,3 +257,47 @@ def test_named_watch_query_does_not_rescue_non_ai_query():
         content_type="interview",
     )
     assert result["accepted"] is False
+
+
+
+def test_byline_matching_the_watched_person_is_primary_authorship_on_a_publisher_site():
+    query = '"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)'
+    result = classify_leader_signal(
+        "An essay by Sam Altman on the future of AI",
+        "The essay discusses artificial intelligence and economic productivity.",
+        "Sam Altman", query_context=query, content_type="social_post",
+        source_domain="www.theverge.com", source_author="Sam Altman",
+    )
+    assert result["accepted"] is True
+    assert result["direct_post"] is False
+    assert result["primary_authored_statement"] is True
+    assert result["reported_statement"] is False
+
+
+
+def test_google_news_byline_authorship_is_published_as_direct_statement(monkeypatch):
+    import time
+
+    class Feed:
+        entries = [{
+            "title": "An essay by Sam Altman on the future of AI",
+            "summary": "The essay discusses artificial intelligence and economic productivity.",
+            "link": "https://news.google.com/rss/articles/example",
+            "published_parsed": time.gmtime(1797500000),
+            "author": "Sam Altman",
+            "source": {"title": "The Verge", "href": "https://www.theverge.com/"},
+        }]
+
+    monkeypatch.setattr("src.fetch_google_news._parse_feed", lambda _url: Feed())
+    query = {
+        "query": '"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
+        "watch_person": "Sam Altman", "category": "ai", "tier": 1,
+        "content_type": "social_post", "leader_format": "social_post", "leader_discovery": True,
+    }
+    _, items, error = _collect_query(query, 0)
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["content_type"] == "direct_statement"
+    assert items[0]["statement_origin"] == "direct"
+    assert items[0]["primary_statement_verified"] is True
+    assert items[0]["reported_statement_verified"] is False

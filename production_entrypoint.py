@@ -22,6 +22,7 @@ from src.editorial_quality_policy import (
 from src.logging_setup import configure_logging
 from src.people_bootstrap_contract import people_bootstrap_state_complete
 from src.people_watch import filter_people_person_cooldown, item_timestamp
+from src.voices_perspectives_lane import is_voices_candidate
 from src.priority_people import is_substantive_priority_interview
 from src.publication_contract import unique_candidates
 from src.state_io import StateCorruptionError, load_json_state
@@ -136,7 +137,7 @@ def _portfolio_diversity_block_reason(
     return None
 
 
-def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=False):
+def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=False, exclude_people=None):
     """Arbitrate all editorial roles into one final portfolio and replacement buffer."""
     from src.dedup import load_seen, load_source_history
 
@@ -170,11 +171,13 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
             if x.get("people_lane")
             and not x.get("people_bootstrap")
             and is_substantive_priority_interview(x)
+            and is_voices_candidate(x)
         ]
         people_pool, people_blocked = filter_people_person_cooldown(
             people_pool,
             source_history_for_people,
             window=int(EDITORIAL_CONTRACT.get("people_person_cooldown_publications", 8) or 8),
+            exclude_people=set(exclude_people or set()),
         )
         people_pool = [
             x for x in people_pool
@@ -737,6 +740,7 @@ def main(*, skip_education: bool = False) -> int:
             max_posts=max_posts,
             policy=policy,
             bootstrap_mode=bool(bootstrap_count),
+            exclude_people=render_state.get("people_published_names", set()),
         )
         print(
             f"[Selection Guard] unified=true selected_queue={len(selected)} "
@@ -747,7 +751,7 @@ def main(*, skip_education: bool = False) -> int:
         return ([education_item] if education_item else []) + selected
 
     original_summarize = pipeline.summarize_item
-    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
+    render_state: dict[str, Any] = {"current_type": None, "current_item": None, "education_delivered": False, "news_delivered_count": 0, "normal_news_delivered_count": 0, "mind_ideas_voices_delivered_count": 0, "technical_trend_delivered_count": 0, "voices_perspectives_delivered_count": 0, "tier0_news_delivered_count": 0, "strategic_analytical_news_delivered_count": 0, "published_news_scores": [], "people_news_delivered_count": 0, "people_published_names": set(), "medical_health_delivered_count": 0, "genetics_delivered_count": 0, "delivery_transport_failed": False}
 
     def summarize_with_education(item):
         if item.get("content_type") == "education":
@@ -821,6 +825,9 @@ def main(*, skip_education: bool = False) -> int:
                     render_state["genetics_delivered_count"] += 1
                 if is_people:
                     render_state["people_news_delivered_count"] += 1
+                    delivered_person = str(item.get("person_name") or item.get("watch_person") or item.get("leader") or "").strip()
+                    if delivered_person:
+                        render_state["people_published_names"].add(delivered_person.casefold())
                 elif not is_mind and not is_technical and not is_voices and not is_tier0:
                     cadence["last_published_normal_news_score"] = score
                 if is_mind:

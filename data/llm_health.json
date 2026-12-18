@@ -17,6 +17,18 @@
       "disabled_until": 1797609140.009,
       "last_error": "quota",
       "last_success": 0
+    },
+    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
+      "failures": 1,
+      "disabled_until": 1797638400.0,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "cloudflare-ai:@cf/meta/llama-3.1-8b-instruct-fast": {
+      "failures": 1,
+      "disabled_until": 1797638400.0,
+      "last_error": "quota",
+      "last_success": 0
     }
   },
   "providers": {
@@ -31,12 +43,12 @@
       "last_error": "quota"
     }
   },
-  "updated_at": 1797605540.0085547,
+  "updated_at": 1797608899.3360415,
   "version": 1,
   "telemetry": {
-    "observed_failures": 129,
-    "observed_events": 264,
-    "updated_at": 1797605540.0085547
+    "observed_failures": 44,
+    "observed_events": 121,
+    "updated_at": 1797608899.3360415
   },
   "observed_failures": 0,
   "observed_events": 0

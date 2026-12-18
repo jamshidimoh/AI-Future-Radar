@@ -15,10 +15,11 @@ from typing import Any
 import yaml
 
 from src.future_significance import build_future_features
+from src.source_authority import resolve_source_tier
 
 ROOT = Path(__file__).resolve().parents[1]
 PEOPLE_PATH = ROOT / "config" / "pioneers.yaml"
-SPECIAL_MAX_PER_PERIOD = 3
+SPECIAL_MAX_PER_PERIOD = 2
 SPECIAL_RANK_WINDOW = 12
 MIND_IDEAS_VOICES_SCORE_FLOOR = 50.0
 
@@ -109,11 +110,36 @@ def _explicit_person_signal(item: dict[str, Any]) -> bool:
 
 
 def _trusted_source(item: dict[str, Any]) -> bool:
-    source_text = " ".join(
+    """Judge the editorial publisher, not the discovery transport.
+
+    Google News may carry a verified publisher identity and domain. Trust that
+    publisher, not the aggregator transport. Unknown aggregator payloads and
+    community/forum sources remain excluded.
+    """
+    actual_source_text = " ".join(
         str(item.get(key) or "")
-        for key in ("source", "source_name", "source_type", "source_domain", "publisher")
+        for key in ("source_name", "source_domain", "publisher", "source")
     ).casefold()
-    return not any(marker in source_text for marker in ("reddit", "community", "aggregator"))
+    if any(marker in actual_source_text for marker in ("reddit", "community", "aggregator")):
+        return False
+
+    transport_text = str(item.get("source_type") or "").strip().casefold()
+    is_aggregator_transport = any(
+        marker in transport_text for marker in ("aggregator", "google_news", "news_aggregator")
+    )
+    if not is_aggregator_transport:
+        return True
+
+    publisher_name = str(item.get("source_name") or item.get("publisher") or item.get("source") or "").strip()
+    publisher_url = item.get("source_domain") or item.get("source_href") or item.get("publisher_url") or ""
+    try:
+        supplied_tier = int(item.get("source_tier", item.get("tier", 3)) or 3)
+    except (TypeError, ValueError):
+        supplied_tier = 3
+    resolved_tier = resolve_source_tier(
+        source_name=publisher_name, source_url=publisher_url, configured_tier=supplied_tier
+    )
+    return resolved_tier <= 2
 
 
 def _mission(item: dict[str, Any]) -> str:
@@ -307,6 +333,19 @@ def mind_ideas_voices_score(item: dict[str, Any]) -> float:
     return round(min(100.0, score), 2)
 
 
+def _published_timestamp(item: dict[str, Any]) -> float:
+    raw = str(item.get("published") or item.get("published_at") or item.get("date") or "").strip()
+    if not raw:
+        return 0.0
+    try:
+        from datetime import datetime, timezone
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        dt = dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def choose_additive_candidates(
     candidates: Iterable[dict[str, Any]],
     *,
@@ -327,7 +366,12 @@ def choose_additive_candidates(
         if float(item["mind_editorial_score"]) < MIND_IDEAS_VOICES_SCORE_FLOOR:
             continue
         eligible.append(item)
-    eligible.sort(key=lambda item: (-float(item.get("mind_editorial_score", 0.0) or 0.0), str(item.get("published") or "")),)
+    eligible.sort(
+        key=lambda item: (
+            -float(item.get("mind_editorial_score", 0.0) or 0.0),
+            -_published_timestamp(item),
+        )
+    )
     selected = (
         eligible[:max(0, max_rank)]
         if max_items is None

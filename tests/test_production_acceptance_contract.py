@@ -8,6 +8,7 @@ from production_entrypoint import (
     _global_news_capacity_reached,
     _people_regular_capacity_reached,
     _is_tier0_publication_candidate,
+    _mind_lane_quality_allowed,
     _portfolio_diversity_block_reason,
 )
 from scripts.production_acceptance_guard import validate
@@ -416,3 +417,11 @@ def test_regular_people_lane_has_one_shared_slot_and_bootstrap_is_separate():
     assert _people_regular_capacity_reached(state, {"people_lane": True})
     assert not _people_regular_capacity_reached(state, {"people_lane": True, "people_bootstrap": True})
     assert not _people_regular_capacity_reached(state, {"people_lane": False})
+
+
+
+def test_mind_lane_independent_quality_floor_is_rechecked_before_publication():
+    assert _mind_lane_quality_allowed({"mind_editorial_score": 50.0})
+    assert _mind_lane_quality_allowed({"mind_ideas_voices_score": 71.0})
+    assert not _mind_lane_quality_allowed({"mind_editorial_score": 49.99})
+    assert not _mind_lane_quality_allowed({"mind_lane_selected": True})

@@ -1,5 +1,6 @@
 from src.protected_editorial_lane import (
     SPECIAL_MAX_PER_PERIOD,
+    choose_additive_candidates,
     is_mind_ideas_voices_candidate,
     mind_ideas_voices_score,
 )

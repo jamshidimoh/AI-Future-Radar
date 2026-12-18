@@ -399,3 +399,18 @@ def test_voice_recovery_cannot_resurrect_deferred_golden_candidates(monkeypatch)
     recovered = pipeline._voice_lane_recovery([], pool, lambda _item: None)
     assert observed["titles"] == ["Ordinary voice candidate"]
     assert [item["title"] for item, _summary in recovered] == ["Ordinary voice candidate"]
+
+
+
+def test_unverified_analytical_leader_signal_is_not_promoted_to_golden_priority():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    item = {
+        "title": "Sam Altman comments on AI and the economy",
+        "summary": "An analytical news article discusses artificial intelligence and economic policy.",
+        "watch_person": "Sam Altman",
+        "content_type": "leader_signal",
+        "leader_signal_classification": {"accepted": True, "analytical": True, "context": True},
+        "published": "2026-12-18T10:00:00Z",
+    }
+    result = apply_golden_priority([item], policy)
+    assert "golden_priority" not in result[0]

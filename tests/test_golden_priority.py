@@ -103,6 +103,7 @@ def test_all_golden_people_have_date_bounded_voice_and_statement_discovery():
 def test_golden_public_statements_use_specialized_persian_editorial_guidance():
     required_terms = {
         "social_post": "نویسنده",
+        "reported_statement": "گزارش رسانه‌ای",
         "direct_statement": "گوینده",
         "tweet": "گوینده",
         "thread": "گوینده",
@@ -327,3 +328,74 @@ def test_golden_priority_preserves_subjective_experience_without_ai_or_conscious
         "summary": "A discussion of phenomenology, first-person experience and embodied cognition.",
     }
     assert _technology_relevant(story) is True
+
+
+
+def test_unverified_social_post_is_not_promoted_to_golden_priority():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    item = {
+        "title": "Sam Altman posted about the future of AI",
+        "summary": "A discussion of artificial intelligence and its societal implications.",
+        "watch_person": "Sam Altman",
+        "content_type": "social_post",
+        "published": "2026-12-18T10:00:00Z",
+    }
+    result = apply_golden_priority([item], policy)
+    assert "golden_priority" not in result[0]
+
+
+def test_verified_reported_statement_is_promoted_with_reported_origin():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    item = {
+        "title": "Sam Altman says AI could change the economy",
+        "summary": "The OpenAI CEO said artificial intelligence will affect productivity and work.",
+        "watch_person": "Sam Altman",
+        "content_type": "reported_statement",
+        "reported_statement_verified": True,
+        "statement_origin": "reported",
+        "source_author": "The Verge",
+        "source_domain": "www.theverge.com",
+        "source_tier": 2,
+        "published": "2026-12-18T10:00:00Z",
+    }
+    result = apply_golden_priority([item], policy)
+    assert result[0]["golden_priority"] is True
+    assert result[0]["statement_origin"] == "reported"
+
+
+def test_verified_primary_social_post_is_promoted_only_for_matching_author():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    item = {
+        "title": "A new post outlines the future of AI",
+        "summary": "The post discusses frontier AI systems and their implications for society.",
+        "watch_person": "Yann LeCun",
+        "content_type": "social_post",
+        "direct_post_verified": True,
+        "statement_origin": "direct",
+        "source_author": "Yann LeCun",
+        "source_domain": "x.com",
+        "published": "2026-12-18T10:00:00Z",
+    }
+    result = apply_golden_priority([item], policy)
+    assert result[0]["golden_priority"] is True
+    assert result[0]["statement_origin"] == "direct"
+
+
+def test_voice_recovery_cannot_resurrect_deferred_golden_candidates(monkeypatch):
+    import main as pipeline
+
+    observed = {}
+
+    def select_voice_candidates(pool, *, existing_ids, max_items):
+        observed["titles"] = [item["title"] for item in pool]
+        return list(pool[:max_items])
+
+    monkeypatch.setattr(pipeline, "choose_voices_candidate", select_voice_candidates)
+    monkeypatch.setattr(pipeline, "_safe_summarize", lambda _item, _fn: {"summary": "validated"})
+    pool = [
+        {"title": "Deferred Golden", "golden_priority": True},
+        {"title": "Ordinary voice candidate", "content_type": "interview"},
+    ]
+    recovered = pipeline._voice_lane_recovery([], pool, lambda _item: None)
+    assert observed["titles"] == ["Ordinary voice candidate"]
+    assert [item["title"] for item, _summary in recovered] == ["Ordinary voice candidate"]

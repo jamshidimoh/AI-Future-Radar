@@ -40,6 +40,7 @@ content_types:
   - discussion
   - fireside
   - social_post
+  - reported_statement
   - direct_statement
   - tweet
   - thread

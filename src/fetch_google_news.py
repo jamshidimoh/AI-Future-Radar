@@ -83,6 +83,34 @@ _LEADER_SIGNAL_CONTEXT_TERMS = (
 # Keep a bounded safety cap, but large enough to cover the current watchlist without
 # silently dropping later people from generic companion discovery.
 _MAX_LEADER_SIGNAL_QUERIES = 220
+_PRIMARY_SOCIAL_DOMAINS = frozenset({"x.com", "twitter.com", "linkedin.com", "bsky.app"})
+_PERSON_AUTHOR_ALIASES = {
+    "yuval noah harari": ("yuval harari",),
+    "geoffrey hinton": ("geoff hinton",),
+    "yann lecun": ("yann le cun", "yann le-cun"),
+    "fei-fei li": ("fei fei li",),
+}
+_REPORTED_STATEMENT_MARKERS = (
+    "said", "says", "wrote", "writes", "posted", "tweeted", "argued", "argues",
+    "warned", "warns", "predicted", "predicts", "according to", "stated", "states",
+)
+
+
+def _normalized_name(value: str) -> str:
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+def _author_matches_watch_person(author: str, watch_person: str) -> bool:
+    author_text = _normalized_name(author)
+    person = _normalized_name(watch_person)
+    if not author_text or not person:
+        return False
+    aliases = _PERSON_AUTHOR_ALIASES.get(person, ())
+    return any(
+        re.search(rf"(?<![a-z0-9]){re.escape(candidate)}(?![a-z0-9])", author_text)
+        for candidate in (person, *(_normalized_name(alias) for alias in aliases))
+        if candidate
+    )
 
 
 def _contains_any_phrase(text: str, terms: tuple[str, ...]) -> bool:
@@ -425,30 +453,43 @@ def _expand_leader_signal_queries(queries):
     expanded = ordered + non_people + secondary
     return expanded[:_MAX_LEADER_SIGNAL_QUERIES]
 
-def classify_leader_signal(title, summary, watch_person="", *, query_context="", content_type=""):
-    """Classify leader results while preserving recall from an explicit watchlist query."""
-    text = f"{title} {summary}".lower()
-    query_text = str(query_context or "").lower()
+def classify_leader_signal(
+    title, summary, watch_person="", *, query_context="", content_type="",
+    source_domain="", source_author="",
+):
+    """Classify leader material without treating a query label as authorship evidence."""
+    text = f"{title} {summary}".casefold()
+    query_text = str(query_context or "").casefold()
     ctype = str(content_type or "").strip().casefold()
     interview = any(term in text for term in _LEADER_INTERVIEW_EVIDENCE_TERMS)
     activity = any(term in text for term in _LEADER_ACTIVITY_EVIDENCE_TERMS)
     analytical = any(term in text for term in _LEADER_ANALYTICAL_SIGNAL_TERMS)
     context = any(term in text for term in _LEADER_SIGNAL_CONTEXT_TERMS)
-    person_signal = bool(watch_person and str(watch_person).lower() in text)
-    query_person_signal = bool(watch_person and str(watch_person).lower() in query_text)
+    person_signal = bool(watch_person and _author_matches_watch_person(text, watch_person))
+    query_person_signal = bool(watch_person and _normalized_name(watch_person) in _normalized_name(query_text))
     query_context_signal = any(term in query_text for term in _LEADER_SIGNAL_CONTEXT_TERMS)
     technology_context = _contains_any_phrase(text, _LEADER_STRONG_CONTEXT_TERMS)
     query_technology_context = _contains_any_phrase(query_text, _LEADER_STRONG_CONTEXT_TERMS)
     substantive_analysis = bool(analytical and context)
-    # Google News snippets frequently omit the interviewed person's name. When
-    # the source came from an explicit named watchlist query, preserve the item
-    # for the downstream identity/evidence/quality gates instead of deleting it
-    # prematurely at discovery.
-    # Query metadata is discovery intent, not evidence. Only explicit
-    # interview/talk-style query types may contribute format evidence; the
-    # generic leader_signal query must never self-validate a result.
-    direct_post_signal = ctype in {"social_post", "direct_statement", "tweet", "thread"}
-    query_format_signal = ctype in {"interview", "podcast", "talk", "keynote", "conversation", "lecture"} or direct_post_signal
+    social_query = ctype in {"social_post", "direct_statement", "tweet", "thread"}
+    domain = str(source_domain or "").casefold().split(":", 1)[0].removeprefix("www.")
+    author_match = _author_matches_watch_person(source_author, watch_person)
+    direct_post_signal = bool(social_query and domain in _PRIMARY_SOCIAL_DOMAINS and author_match)
+    reported_statement_signal = bool(
+        social_query
+        and any(marker in text for marker in _REPORTED_STATEMENT_MARKERS)
+        and (person_signal or author_match)
+        and not direct_post_signal
+    )
+    # A query may identify a likely interview format, but it cannot prove that
+    # a post was authored by the watched person. Direct posts require a primary
+    # social host plus a matching author/byline. Secondary reporting is kept as
+    # a distinct, explicitly attributed content type.
+    query_format_signal = (
+        ctype in {"interview", "podcast", "talk", "keynote", "conversation", "lecture"}
+        or direct_post_signal
+        or reported_statement_signal
+    )
     accepted_by_watch_query = bool(
         query_person_signal
         and query_technology_context
@@ -459,6 +500,8 @@ def classify_leader_signal(title, summary, watch_person="", *, query_context="",
         "accepted": accepted,
         "interview": interview,
         "direct_post": direct_post_signal,
+        "reported_statement": reported_statement_signal,
+        "statement_author_match": author_match,
         "activity": activity,
         "analytical": analytical,
         "context": context,
@@ -495,13 +538,59 @@ def _collect_query(q, cutoff):
         source_title = source_obj.get("title", "Google News") if hasattr(source_obj, "get") else "Google News"
         source_href = source_obj.get("href", "") if hasattr(source_obj, "get") else ""
         if is_excluded_source_url(link) or is_excluded_source_text(source_title) or is_excluded_source_text(title): continue
-        effective_tier = resolve_google_news_tier(source_title, source_href or link)
         source_domain = urllib.parse.urlsplit(source_href).netloc.lower() if source_href else ""
+        author = str(entry.get("author") or "").strip()
+        author_detail = entry.get("author_detail") or {}
+        if isinstance(author_detail, dict):
+            author = author or str(author_detail.get("name") or "").strip()
+        authors = entry.get("authors") or []
+        if not author and isinstance(authors, list):
+            author = ", ".join(
+                str(row.get("name") or "").strip()
+                for row in authors if isinstance(row, dict) and row.get("name")
+            )
         watch_person = str(q.get("watch_person", "") or "").strip(); is_leader_watch = bool(watch_person)
-        classification = classify_leader_signal(title, summary, watch_person, query_context=query_text, content_type=q.get("content_type", "news")) if q.get("leader_discovery") else None
+        classification = classify_leader_signal(
+            title, summary, watch_person, query_context=query_text,
+            content_type=q.get("content_type", "news"),
+            source_domain=source_domain, source_author=author,
+        ) if q.get("leader_discovery") else None
         if q.get("leader_discovery") and not classification["accepted"]:
             print(f"[Leader Discovery Filter] dropped weak signal title={str(title)[:100]}", flush=True); continue
-        results.append({"title": title, "link": link, "summary": summary, "source": f"Google News ({source_title})", "source_name": source_title, "source_domain": source_domain, "category": q["category"], "published": published_str, "is_trending_query": True, "source_tier": effective_tier, "discovery_query_tier": q.get("tier", 3), "source_type": "news_aggregator", "content_type": q.get("content_type", "news"), "official": False, "preferred_source": str(q.get("preferred_source") or "").strip(), "curated_discovery": _is_strong_curated_query(q), "discovery_query": query_text, "watch_person": watch_person, "leader": watch_person, "is_leader_watch": is_leader_watch, "leader_watch_protected": is_leader_watch, "leader_signal_classification": classification, "leader_format": str(q.get("leader_format") or ""), "leader_activity_signal": bool(classification and classification.get("accepted") and (classification.get("activity") or classification.get("interview") or classification.get("direct_post") or classification.get("analytical"))), "_ai_link": True if is_leader_watch else None})
+        direct_post_verified = bool(classification and classification.get("direct_post"))
+        reported_statement_verified = bool(classification and classification.get("reported_statement"))
+        statement_origin = "direct" if direct_post_verified else ("reported" if reported_statement_verified else "")
+        effective_tier = 1 if direct_post_verified else resolve_google_news_tier(source_title, source_href or link)
+        content_type = str(q.get("content_type", "news") or "news")
+        if str(q.get("leader_format") or "").casefold() == "social_post":
+            if reported_statement_verified:
+                content_type = "reported_statement"
+            elif not direct_post_verified:
+                content_type = "leader_signal"
+        results.append({
+            "title": title, "link": link, "summary": summary,
+            "source": f"Google News ({source_title})", "source_name": source_title,
+            "source_domain": source_domain, "source_author": author,
+            "category": q["category"], "published": published_str,
+            "is_trending_query": True, "source_tier": effective_tier,
+            "discovery_query_tier": q.get("tier", 3), "source_type": "news_aggregator",
+            "content_type": content_type, "official": False,
+            "preferred_source": str(q.get("preferred_source") or "").strip(),
+            "curated_discovery": _is_strong_curated_query(q), "discovery_query": query_text,
+            "watch_person": watch_person, "leader": watch_person,
+            "is_leader_watch": is_leader_watch, "leader_watch_protected": is_leader_watch,
+            "leader_signal_classification": classification,
+            "leader_format": str(q.get("leader_format") or ""),
+            "direct_post_verified": direct_post_verified,
+            "reported_statement_verified": reported_statement_verified,
+            "statement_origin": statement_origin,
+            "leader_activity_signal": bool(classification and classification.get("accepted") and (
+                classification.get("activity") or classification.get("interview")
+                or classification.get("direct_post") or classification.get("reported_statement")
+                or classification.get("analytical")
+            )),
+            "_ai_link": True if is_leader_watch else None,
+        })
     return q, results, None
 
 _SERIAL_FETCH_BUDGET_SECONDS = 90

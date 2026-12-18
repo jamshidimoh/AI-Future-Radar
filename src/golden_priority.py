@@ -24,6 +24,30 @@ PERSON_ALIASES = {
     "yann lecun": ("yann le cun", "yann le-cun"),
     "fei-fei li": ("fei fei li",),
 }
+_REPORTED_ATTRIBUTION_MARKERS = (
+    "said", "says", "wrote", "writes", "posted", "tweeted", "argued", "argues",
+    "warned", "warns", "predicted", "predicts", "according to", "stated", "states",
+)
+
+
+def _normalized_person_text(value: Any) -> str:
+    import re
+
+    return re.sub(r"[^a-z0-9]+", " ", str(value or "").casefold()).strip()
+
+
+def _author_matches_person(author: Any, person: str) -> bool:
+    import re
+
+    author_text = _normalized_person_text(author)
+    canonical = _normalized_person_text(person)
+    aliases = tuple(_normalized_person_text(x) for x in PERSON_ALIASES.get(canonical, ()))
+    if not author_text or not canonical:
+        return False
+    return any(
+        re.search(rf"(?<![a-z0-9]){re.escape(candidate)}(?![a-z0-9])", author_text)
+        for candidate in (canonical, *aliases) if candidate
+    )
 
 
 def load_golden_priority_policy(path: str | Path = POLICY_PATH) -> dict[str, Any]:
@@ -63,7 +87,7 @@ def _person_name(item: dict[str, Any], people: set[str]) -> str:
         for alias in (canonical, *variants)
         if canonical in people
     }
-    for key in ("watch_person", "leader", "person_name", "person", "speaker", "interviewee", "guest"):
+    for key in ("watch_person", "leader", "person_name", "person", "speaker", "interviewee", "guest", "author", "byline", "creator"):
         raw = str(item.get(key) or "").strip()
         if raw.casefold() in aliases:
             return aliases[raw.casefold()]
@@ -108,11 +132,37 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
             return True
     statement_markers = (
         "said", "says", "argues", "warns", "predicts", "writes", "wrote",
-        "post", "posts", "posted", "tweet", "statement", "opinion", "essay", "thread", "direct quote",
-        "اظهار کرد", "اظهار داشت", "می‌گوید", "گفت", "دیدگاه", "بیانیه",
+        "posted", "tweeted", "statement", "according to", "opinion", "essay",
+        "thread", "direct quote", "اظهار کرد", "اظهار داشت", "می‌گوید", "گفت",
+        "دیدگاه", "بیانیه",
     )
-    if ctype in statement_types:
-        return bool(str(item.get("key_quote") or "").strip()) or any(marker in text for marker in statement_markers)
+    author = " ".join(str(item.get(key) or "") for key in ("source_author", "author", "byline", "creator"))
+    author_match = bool(person and _author_matches_person(author, person))
+    if ctype in {"social_post", "direct_statement", "tweet", "thread"}:
+        if item.get("direct_post_verified"):
+            return author_match
+        if item.get("reported_statement_verified"):
+            return bool(person and any(marker in text for marker in _REPORTED_ATTRIBUTION_MARKERS))
+        return False
+    if ctype == "reported_statement":
+        return bool(
+            item.get("reported_statement_verified")
+            and person
+            and any(marker in text for marker in _REPORTED_ATTRIBUTION_MARKERS)
+        )
+    if ctype == "opinion":
+        return author_match
+    if ctype == "quote":
+        return bool(str(item.get("key_quote") or "").strip()) and (
+            author_match or bool(person and _normalized_person_text(person) in _normalized_person_text(text))
+        )
+    if ctype == "leader_signal":
+        classification = item.get("leader_signal_classification") or {}
+        return bool(
+            isinstance(classification, dict)
+            and classification.get("accepted")
+            and (classification.get("interview") or item.get("direct_post_verified") or item.get("reported_statement_verified"))
+        )
     return any(marker in text for marker in VOICE_MARKERS) or bool(str(item.get("key_quote") or "").strip())
 
 

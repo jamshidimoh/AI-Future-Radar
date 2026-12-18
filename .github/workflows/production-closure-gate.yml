@@ -77,6 +77,14 @@ jobs:
               with urllib.request.urlopen(req, timeout=30) as response:
                   return json.load(response)
 
+          def reopen_issue_on_block():
+              """Keep the closure issue open whenever current production evidence is incomplete."""
+              try:
+                  issue = patch_json("/issues/69", {"state": "open", "state_reason": "reopened"})
+                  print(f"[Closure Issue] state={issue.get('state')} url={issue.get('html_url')}")
+              except Exception as exc:
+                  print(f"[Closure Issue] reopen_failed={type(exc).__name__}: {exc}")
+
           def put_json(path, payload):
               put_headers = dict(headers)
               put_headers["Content-Type"] = "application/json"
@@ -183,6 +191,7 @@ jobs:
                   "historical successes cannot override the current runtime failure."
               )
               print("CLOSURE: ACCEPTANCE IN PROGRESS")
+              reopen_issue_on_block()
               sys.exit(1)
           # Keep a sufficiently deep evidence window. The production workflow can
           # legitimately create many cancelled/failed runs while recovering from
@@ -214,6 +223,7 @@ jobs:
           if len(attempted) < 3:
               print(f"CLOSURE: BLOCKED — only {len(attempted)} consecutive production attempts observed; 3 required.")
               print("Excluded state-only runs:", excluded[:100])
+              reopen_issue_on_block()
               sys.exit(1)
 
           window = [entry["run"] for entry in attempted]
@@ -225,13 +235,16 @@ jobs:
                       f"run=#{run.get('run_number')} workflow={run.get('conclusion')} "
                       f"run_bot={bot.get('conclusion') if bot else 'missing'}"
                   )
+                  reopen_issue_on_block()
                   sys.exit(1)
               steps = {s.get("name"): s.get("conclusion") for s in bot.get("steps", [])}
               if steps.get("Run bot with ranking audit") != "success":
                   print(f"CLOSURE: BLOCKED — runtime was not reached in run #{run.get('run_number')}")
+                  reopen_issue_on_block()
                   sys.exit(1)
               if steps.get("Enforce runtime production acceptance") != "success":
                   print(f"CLOSURE: BLOCKED — runtime acceptance did not pass in run #{run.get('run_number')}")
+                  reopen_issue_on_block()
                   sys.exit(1)
 
           fingerprints = {run["run_number"]: code_fingerprint(run["head_sha"]) for run in window}
@@ -240,6 +253,7 @@ jobs:
           print("Code fingerprints:", fingerprints)
           if len(distinct_fingerprints) != 1:
               print("CLOSURE: BLOCKED — closure window is not code-pinned; production code changed within the 3-run evidence window")
+              reopen_issue_on_block()
               sys.exit(1)
 
           logs, log_errors = {}, {}
@@ -256,6 +270,7 @@ jobs:
           if log_errors or len(logs) != 3:
               print("CLOSURE: BLOCKED — production evidence logs are incomplete; cannot certify closure")
               print("Log errors:", log_errors)
+              reopen_issue_on_block()
               sys.exit(1)
 
           runtime_source_revision_pinned = all(
@@ -385,6 +400,7 @@ jobs:
           if blocked:
               print("CLOSURE: BLOCKED — unresolved evidence:", ", ".join(blocked))
               print("CLOSURE: ACCEPTANCE IN PROGRESS")
+              reopen_issue_on_block()
               sys.exit(1)
           closed_issue = patch_json("/issues/69", {"state": "closed", "state_reason": "completed"})
           if closed_issue.get("state") != "closed":

@@ -20,7 +20,7 @@ _TIER2_DOMAIN_MARKERS = (
     "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "cnbc.com", "forbes.com",
     "technologyreview.com", "spectrum.ieee.org", "arstechnica.com", "wired.com",
     "scientificamerican.com", "newscientist.com", "businessinsider.com", "economist.com",
-    "interconnects.ai",
+    "interconnects.ai", "theguardian.com", "nytimes.com", "washingtonpost.com", "ft.com",\n    "theatlantic.com", "newyorker.com", "npr.org", "pbs.org", "cbsnews.com",\n    "iai.tv", "worldsciencefestival.com", "bigthink.com", "theconversation.com",\n    "aeon.co", "edge.org",
 )
 _TIER1_NAME_MARKERS = (
     "openai", "anthropic", "google deepmind", "mit csail", "mit news", "stanford hai",
@@ -32,7 +32,7 @@ _TIER1_NAME_MARKERS = (
 _TIER2_NAME_MARKERS = (
     "reuters", "associated press", "bbc", "cnbc", "forbes", "mit technology review",
     "ieee spectrum", "ars technica", "wired", "scientific american", "new scientist",
-    "business insider", "the economist", "economist", "interconnects ai",
+    "business insider", "the economist", "economist", "interconnects ai", "the guardian", "new york times", "washington post",\n    "financial times", "the atlantic", "the new yorker", "npr", "pbs", "cbs news",\n    "institute of art and ideas", "world science festival", "big think",\n    "the conversation", "aeon", "edge.org",
 )
 
 

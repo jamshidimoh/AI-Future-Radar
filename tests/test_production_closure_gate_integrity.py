@@ -134,3 +134,11 @@ def test_closure_gate_requires_runtime_checkout_sha_to_match_event_sha():
     assert r"\[Production Source Revision\]" in helper
     assert '"16_runtime_source_revision_matches_event_sha": runtime_source_revision_pinned' in text
     assert "source_revision_matches_event(logs[run[\"run_number\"]], run.get(\"head_sha\"))" in text
+
+
+
+def test_every_blocked_closure_path_reopens_the_definition_of_done_issue():
+    text = WORKFLOW.read_text(encoding="utf-8")
+    assert "def reopen_issue_on_block():" in text
+    assert 'patch_json("/issues/69", {"state": "open", "state_reason": "reopened"})' in text
+    assert text.count("reopen_issue_on_block()\n") >= text.count("sys.exit(1)")

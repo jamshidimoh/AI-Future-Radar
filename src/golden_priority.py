@@ -134,16 +134,10 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
                 or item.get("reported_statement_verified")
             )
         )
-    statement_markers = (
-        "said", "says", "argues", "warns", "predicts", "writes", "wrote",
-        "posted", "tweeted", "statement", "according to", "opinion", "essay",
-        "thread", "direct quote", "اظهار کرد", "اظهار داشت", "می‌گوید", "گفت",
-        "دیدگاه", "بیانیه",
-    )
     author = " ".join(str(item.get(key) or "") for key in ("source_author", "author", "byline", "creator"))
     author_match = bool(person and _author_matches_person(author, person))
     if ctype in {"social_post", "direct_statement", "tweet", "thread"}:
-        if item.get("direct_post_verified"):
+        if item.get("direct_post_verified") or item.get("primary_statement_verified"):
             return author_match
         if item.get("reported_statement_verified"):
             return bool(person and any(marker in text for marker in _REPORTED_ATTRIBUTION_MARKERS))
@@ -159,13 +153,6 @@ def _is_voice_or_statement(item: dict[str, Any], policy: dict[str, Any], person:
     if ctype == "quote":
         return bool(str(item.get("key_quote") or "").strip()) and (
             author_match or bool(person and _normalized_person_text(person) in _normalized_person_text(text))
-        )
-    if ctype == "leader_signal":
-        classification = item.get("leader_signal_classification") or {}
-        return bool(
-            isinstance(classification, dict)
-            and classification.get("accepted")
-            and (classification.get("interview") or item.get("direct_post_verified") or item.get("reported_statement_verified"))
         )
     return any(marker in text for marker in VOICE_MARKERS) or bool(str(item.get("key_quote") or "").strip())
 

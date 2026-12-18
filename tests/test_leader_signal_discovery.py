@@ -117,6 +117,7 @@ def test_google_news_social_query_preserves_statement_origin_and_byline(monkeypa
     assert items[0]["statement_origin"] == "reported"
     assert items[0]["reported_statement_verified"] is True
     assert items[0]["direct_post_verified"] is False
+    assert items[0]["primary_statement_verified"] is False
     assert items[0]["source_author"] == "The Verge"
     assert items[0]["source_domain"] == "www.theverge.com"
 
@@ -244,3 +245,18 @@ def test_named_watch_query_does_not_rescue_non_ai_query():
         content_type="interview",
     )
     assert result["accepted"] is False
+
+
+
+def test_byline_matching_the_watched_person_is_primary_authorship_on_a_publisher_site():
+    query = '"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)'
+    result = classify_leader_signal(
+        "An essay by Sam Altman on the future of AI",
+        "The essay discusses artificial intelligence and economic productivity.",
+        "Sam Altman", query_context=query, content_type="social_post",
+        source_domain="www.theverge.com", source_author="Sam Altman",
+    )
+    assert result["accepted"] is True
+    assert result["direct_post"] is False
+    assert result["primary_authored_statement"] is True
+    assert result["reported_statement"] is False

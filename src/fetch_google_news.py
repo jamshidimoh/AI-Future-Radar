@@ -475,11 +475,12 @@ def classify_leader_signal(
     domain = str(source_domain or "").casefold().split(":", 1)[0].removeprefix("www.")
     author_match = _author_matches_watch_person(source_author, watch_person)
     direct_post_signal = bool(social_query and domain in _PRIMARY_SOCIAL_DOMAINS and author_match)
+    primary_authored_statement = bool(social_query and domain and author_match)
     reported_statement_signal = bool(
         social_query
         and any(marker in text for marker in _REPORTED_STATEMENT_MARKERS)
         and (person_signal or author_match)
-        and not direct_post_signal
+        and not (direct_post_signal or primary_authored_statement)
     )
     # A query may identify a likely interview format, but it cannot prove that
     # a post was authored by the watched person. Direct posts require a primary
@@ -489,6 +490,7 @@ def classify_leader_signal(
         ctype in {"interview", "podcast", "talk", "keynote", "conversation", "lecture"}
         or direct_post_signal
         or reported_statement_signal
+        or primary_authored_statement
     )
     accepted_by_watch_query = bool(
         query_person_signal
@@ -501,6 +503,7 @@ def classify_leader_signal(
         "interview": interview,
         "direct_post": direct_post_signal,
         "reported_statement": reported_statement_signal,
+        "primary_authored_statement": primary_authored_statement,
         "statement_author_match": author_match,
         "activity": activity,
         "analytical": analytical,
@@ -558,13 +561,16 @@ def _collect_query(q, cutoff):
         if q.get("leader_discovery") and not classification["accepted"]:
             print(f"[Leader Discovery Filter] dropped weak signal title={str(title)[:100]}", flush=True); continue
         direct_post_verified = bool(classification and classification.get("direct_post"))
+        primary_statement_verified = bool(classification and classification.get("primary_authored_statement"))
         reported_statement_verified = bool(classification and classification.get("reported_statement"))
-        statement_origin = "direct" if direct_post_verified else ("reported" if reported_statement_verified else "")
+        statement_origin = "direct" if (direct_post_verified or primary_statement_verified) else ("reported" if reported_statement_verified else "")
         effective_tier = 1 if direct_post_verified else resolve_google_news_tier(source_title, source_href or link)
         content_type = str(q.get("content_type", "news") or "news")
         if str(q.get("leader_format") or "").casefold() == "social_post":
             if reported_statement_verified:
                 content_type = "reported_statement"
+            elif primary_statement_verified:
+                content_type = "direct_statement"
             elif not direct_post_verified:
                 content_type = "leader_signal"
         results.append({
@@ -582,6 +588,7 @@ def _collect_query(q, cutoff):
             "leader_signal_classification": classification,
             "leader_format": str(q.get("leader_format") or ""),
             "direct_post_verified": direct_post_verified,
+            "primary_statement_verified": primary_statement_verified,
             "reported_statement_verified": reported_statement_verified,
             "statement_origin": statement_origin,
             "leader_activity_signal": bool(classification and classification.get("accepted") and (

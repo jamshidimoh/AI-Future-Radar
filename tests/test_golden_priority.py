@@ -414,3 +414,23 @@ def test_unverified_analytical_leader_signal_is_not_promoted_to_golden_priority(
     }
     result = apply_golden_priority([item], policy)
     assert "golden_priority" not in result[0]
+
+
+
+def test_primary_authored_op_ed_is_not_mislabeled_as_secondary_reporting():
+    policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
+    item = {
+        "title": "An essay by Sam Altman on the future of AI",
+        "summary": "The essay discusses artificial intelligence and economic productivity.",
+        "watch_person": "Sam Altman",
+        "content_type": "direct_statement",
+        "primary_statement_verified": True,
+        "statement_origin": "direct",
+        "source_author": "Sam Altman",
+        "source_domain": "www.theverge.com",
+        "source_tier": 2,
+        "published": "2026-12-18T10:00:00Z",
+    }
+    result = apply_golden_priority([item], policy)
+    assert result[0]["golden_priority"] is True
+    assert result[0]["statement_origin"] == "direct"

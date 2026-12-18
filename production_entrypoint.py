@@ -136,6 +136,29 @@ def _portfolio_diversity_block_reason(
     return None
 
 
+def _golden_priority_run_limit() -> int:
+    """Return a conservative per-run Golden cap; malformed config fails closed to two."""
+    try:
+        from src.golden_priority import load_golden_priority_policy
+
+        value = load_golden_priority_policy().get("per_run_limit", 2)
+        return 2 if value is None else max(0, int(value))
+    except (OSError, ValueError, TypeError):
+        return 2
+
+
+def _golden_priority_candidates_for_run(candidates, limit: int | None = None):
+    """Choose the newest Golden items for this run without reclassifying deferred items."""
+    if limit is None:
+        limit = _golden_priority_run_limit()
+    golden = [item for item in (candidates or []) if item.get("golden_priority")]
+    golden.sort(
+        key=lambda item: (item_timestamp(item), int(item.get("leader_source_authority", 0) or 0)),
+        reverse=True,
+    )
+    return golden[:max(0, int(limit))]
+
+
 def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=False):
     """Arbitrate all editorial roles into one final portfolio and replacement buffer."""
     from src.dedup import load_seen, load_source_history
@@ -150,10 +173,13 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
             f"[People Lane Eligibility] non_interview_reclassified={reclassified_people}",
             flush=True,
         )
-    golden_selected = sorted(
-        [x for x in all_candidates if x.get("golden_priority")],
-        key=lambda x: (item_timestamp(x), int(x.get("leader_source_authority", 0) or 0)),
-        reverse=True,
+    golden_candidates = [x for x in all_candidates if x.get("golden_priority")]
+    golden_selected = _golden_priority_candidates_for_run(golden_candidates)
+    deferred_golden = len(golden_candidates) - len(golden_selected)
+    print(
+        f"[Golden Priority Selection] candidates={len(golden_candidates)} selected={len(golden_selected)} "
+        f"deferred_for_next_run={deferred_golden} per_run_limit={_golden_priority_run_limit()}",
+        flush=True,
     )
     selected: list[dict[str, Any]] = list(golden_selected)
 
@@ -162,7 +188,11 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
     if bootstrap_mode and people_bootstrap:
         selected.extend(people_bootstrap[:MAX_PEOPLE_BOOTSTRAP_PER_PERIOD])
 
-    pool = [x for x in all_candidates if id(x) not in {id(v) for v in selected}]
+    pool = [
+        x for x in all_candidates
+        if id(x) not in {id(v) for v in selected}
+        and not x.get("golden_priority")
+    ]
 
     people_regular = []
     if not bootstrap_mode:

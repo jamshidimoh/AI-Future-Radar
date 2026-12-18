@@ -13,9 +13,11 @@ jobs:
   test:
     runs-on: ubuntu-latest
     steps:
+      # This job validates source/config/tests and does not inspect Git history.
+      # A shallow snapshot avoids fetching every branch and tag for routine CI.
       - uses: actions/checkout@v6
         with:
-          fetch-depth: 0
+          fetch-depth: 1
 
       - uses: actions/setup-python@v6
         with:

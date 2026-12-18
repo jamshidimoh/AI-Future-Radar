@@ -1,51 +1,50 @@
 # AI Future Radar — Production Closure Status
 
-Status date: 2026-12-04
+Status date: 2026-12-18
+Current main: c6029f73abf7be576e36c9ab141fe838bd78c9df
 
-## وضعیت نهایی
+## وضعیت رسمی
 
-**وضعیت: CLOSED / PRODUCTION BASELINE**
+**وضعیت: NOT CLOSED / PRODUCTION ACCEPTANCE IN PROGRESS**
 
-این وضعیت فقط پس از سه اجرای متوالی موفق روی اثرانگشت یکسان کد برنامه، شواهد انتشار واقعی، کنترل عدم انتشار تکراری و عبور همه معیارهای پذیرش ثبت شده است.
+این سند جایگزین گواهی تاریخی 2026-12-04 می‌شود. اجرای موفق #1717 تا #1719 صرفاً baseline تاریخی را تأیید می‌کند و پس از بازگشایی Issue #69 و شکست اجرای‌های بعدی، گواهی وضعیت جاری محسوب نمی‌شود.
 
-## پنجره شواهد نهایی
+Issue رسمی پذیرش نهایی همچنان باز است:
+https://github.com/jamshidimoh/AI-Future-Radar/issues/69
 
-- Run #1719 — SHA ca55fa67db22d06373db1349d3c64795f5dc1dd5 — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
-- Run #1718 — SHA 574a9c11a338113cf0c735e401ab5e450fe8077a — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
-- Run #1717 — SHA f7dc97e048d1a2a6189b68f1e632c5acaecfe10c — workflow success — fingerprint 392acfe6a7afbe118b0b1bc942d97aafe1c1e54240dffe1fecdaa735a5c4dd5f
+## تغییرات کد ادغام‌شده
 
-## معیارهای پذیرش
+- PR #322: طبقه‌بندی پیام واقعی اتمام سهمیه روزانه 10,000 Neurons در Cloudflare به‌عنوان محدودیت سطح حساب/ارائه‌دهنده اصلاح شد.
+- PR #323: Golden Priority محدود برای 21 چهره منتخب با سقف دو محتوای واجد شرایط در هر اجرا به main ادغام شد.
+- منشأ اظهارنظرها تفکیک شد: پست مستقیم، نوشتهٔ منتشرشده با byline خود فرد و گزارش رسانه‌ای از گفتهٔ شخص.
+- جست‌وجوی اجتماعی بدون شواهد نویسندگی می‌تواند برای بررسی عادی باقی بماند، اما مجوز ورود به Golden Priority نمی‌گیرد.
+- هیچ API، حساب، اعتبارنامه، اشتراک یا ارائه‌دهندهٔ پولی جدیدی اضافه نشده است.
 
-- 01_three_successful_runs: PASS
-- 02_code_pinned: PASS
-- 03_publish_and_fail_closed_per_run: PASS
-- 04_no_duplicate_publication: PASS
-- 05_image_preserves_full_text: PASS
-- 06_rank_within_window_no_bypass: PASS
-- 07_replacement_after_qa: PASS
-- 08_leader_watch_eligible: PASS
-- 09_provider_failure_isolated: PASS
-- 10_state_after_confirmed_delivery: PASS
-- 11_mission_portfolio_not_generic: PASS
-- 12_tier0_quality_floor: PASS
-- 13_education_cadence_contract: PASS
-- 14_people_bootstrap_30_deliveries: PASS
-- 15_llm_health_fresh_for_latest_run: PASS
-- 16_runtime_source_revision_matches_event_sha: PASS
+## شواهد CI
 
-## شواهد انتشار
+- PR #322: هفت کنترل CI موفق.
+- PR #323: هفت کنترل CI روی آخرین commit آن موفق، شامل 1,191 آزمون Regression، شش آزمون Acceptance و 28 آزمون قرارداد پذیرش.
+- موفقیت CI به‌تنهایی اثبات‌کنندهٔ عملکرد Production یا بسته‌شدن Issue #69 نیست.
 
-PUBLISH_PER_RUN: {1719: True, 1718: True, 1717: True}
+## شواهد Production اخیر
 
-PROVIDER_EVIDENCE: deterministic regression True
+- Run #1755: شکست؛ محدودیت سهمیهٔ روزانه/دقیقه‌ای Groq.
+- Run #1756: شکست؛ اتمام سهمیه رایگان روزانه Cloudflare و ناکامی در پوشش مأموریتی.
+- Run #1757: از نظر workflow موفق، اما تنها 1 پیام از 14 مورد بررسی‌شده منتشر شد؛ بنابراین موفقیت فنی آن اثبات‌کنندهٔ پوشش مأموریتی Golden/Mind نیست.
+- Run #1758: اجرای Production روی baseline قبل از ادغام Golden؛ هنگام ثبت این سند در حال اجرا بود.
+- Run #1759: اجرای push-triggered روی merge commit جدید c6029f73abf7be576e36c9ab141fe838bd78c9df; هنگام ثبت این سند در صف اجرا بود.
 
-EDUCATION_EVIDENCE: published False, recovery False, not due all True, contract not due True
+## شروط باقی‌مانده برای بستن
 
-## مرز پذیرش
+پروژه فقط زمانی CLOSED می‌شود که Production Closure Gate به‌طور خودکار سه اجرای متوالی موفق روی یک اثرانگشت کد برنامه را با شواهد معتبر تأیید کند و همه شروط Issue #69 برقرار باشند؛ از جمله:
 
-- اجرای تولید روی یک baseline ثابت تأیید شده است.
-- اجرای ناموفق یا شواهد ناقص به‌عنوان پذیرش موفق محسوب نشده است.
-- کیفیت فارسی، اعتبار منبع، جلوگیری از تکرار، رتبه‌بندی و قرارداد تحویل همچنان الزامی‌اند.
-- این گواهی جایگزین پایش اجرای‌های بعدی نیست.
+1. انتشار واقعی و قابل تأیید تلگرام، نه صرفاً آماده‌شدن candidate.
+2. پوشش مأموریتی متوازن، از جمله Mind/Cognition و Golden Priority در صورت وجود محتوای واجد شرایط.
+3. نبود خطای پنهان provider/quota و بازیابی صحیح پس از محدودیت سهمیه.
+4. کنترل provenance، انتساب نقل‌قول و عدم انتشار محتوای تکراری.
+5. سازگاری state و سلامت مدل‌ها با اجرای واقعی.
+6. تأیید People Bootstrap و سایر قراردادهای الزامی.
 
-ثبت نهایی خودکار توسط Production Closure Gate انجام شده است.
+تا تحقق همه موارد، وضعیت رسمی همین **NOT CLOSED / PRODUCTION ACCEPTANCE IN PROGRESS** باقی می‌ماند. هیچ اجرای ناموفق یا CI سبز نباید این وضعیت را override کند.
+
+این سند فقط وضعیت را گزارش می‌کند؛ تنها Production Closure Gate مجاز است پس از عبور تمام معیارها گواهی نهایی CLOSED را تولید کند.

@@ -13,7 +13,7 @@ This document summarizes the executable contract. The canonical settings are `co
 
 - **Normal news:** must clear the absolute normal quality floor (currently 55), pass the final importance/evidence gate and remain inside the normal rank window.
 - **People:** only substantive, topical expert interviews/voice items may use the People role. One regular People publication is allowed per run; bootstrap delivery is a separate, bounded process. A person already published in the same run cannot re-enter through lazy refill. Historical person rotation remains active.
-- **Tier-0 / protected leader material:** must clear the independent protected quality floor (currently 60) and pass attribution, freshness, source and language checks. It is not a blanket exemption from quality.
+- **Tier-0 / protected leader material:** must clear the independent protected quality floor (currently 55) and pass attribution, freshness, source and language checks. It is not a blanket exemption from quality.
 - **Mind / Ideas / Voices:** must clear its independent score floor (50). The current candidate-role ceiling is 2 items per run, but both still compete within the shared 8-post capacity.
 - **Technical Trend:** bounded to 2 candidate roles per run and competes in the shared portfolio; technical depth and AI/frontier relevance are required.
 - **Voices / Perspectives:** bounded to 3 candidate roles per run and competes in the shared portfolio; identifiable expert voice, substantive topic relevance and source quality are required.

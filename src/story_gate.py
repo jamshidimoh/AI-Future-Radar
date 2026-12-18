@@ -44,6 +44,9 @@ def _technology_relevant(item):
     if item.get("golden_priority"):
         mind_science_terms = (
             "consciousness", "machine consciousness", "philosophy of mind",
+            "subjective experience", "phenomenal consciousness", "phenomenal experience",
+            "first-person experience", "first-person perspective", "phenomenology",
+            "mind-body problem", "embodied cognition", "enactivism", "intentionality",
             "cognitive science", "cognition", "qualia", "sentience",
             "self-awareness", "awareness", "predictive processing",
             "integrated information theory", "global workspace",

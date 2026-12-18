@@ -18,7 +18,7 @@ from src.event_identity import compare_events
 from src.logging_setup import configure_logging
 from src.model_release_priority import model_release_bonus
 from src.priority_people import priority_people_features
-from src.protected_editorial_lane import choose_additive_candidate
+from src.protected_editorial_lane import choose_additive_candidates
 from src.protected_story_identity import probable_same_story
 from src.publication_guard import LEDGER_PATH, _canonical_url, _load_records, _normalized_title, _semantic_conflict
 from src.publication_index import cached_publication_index
@@ -405,15 +405,16 @@ def _global_ranked_selection(items, max_posts, max_per_source, max_per_type, pol
         and not x.get("people_lane")
     ]
     used_special_ids: set[int] = set()
-    mind_candidate = choose_additive_candidate(
+    mind_candidates = choose_additive_candidates(
         special_pool,
         existing_ids=used_special_ids,
         max_rank=12,
+        max_items=2,
     )
-    if mind_candidate is not None:
-        used_special_ids.add(id(mind_candidate))
-        mind_candidate["_portfolio_selection_score"] = float(mind_candidate.get("mind_editorial_score", 0) or 0)
-        mind_candidate["final_editorial_score"] = mind_candidate["_portfolio_selection_score"]
+    for candidate in mind_candidates:
+        used_special_ids.add(id(candidate))
+        candidate["_portfolio_selection_score"] = float(candidate.get("mind_editorial_score", 0) or 0)
+        candidate["final_editorial_score"] = candidate["_portfolio_selection_score"]
     technical_candidates = choose_technical_trend_candidate(
         special_pool,
         existing_ids=used_special_ids,
@@ -433,7 +434,7 @@ def _global_ranked_selection(items, max_posts, max_per_source, max_per_type, pol
         candidate["_portfolio_selection_score"] = float(candidate.get("voices_perspectives_score", 0) or 0)
         candidate["final_editorial_score"] = candidate["_portfolio_selection_score"]
     print(
-        f"[Special Lane Annotation] mind={1 if mind_candidate else 0} "
+        f"[Special Lane Annotation] mind={len(mind_candidates)} "
         f"technical={len(technical_candidates)} voices={len(voice_candidates)} "
         "roles_are_candidate_annotations=true",
         flush=True,

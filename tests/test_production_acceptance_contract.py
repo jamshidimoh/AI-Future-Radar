@@ -6,6 +6,7 @@ import production_entrypoint
 from production_entrypoint import (
     _bound_runtime_candidates,
     _global_news_capacity_reached,
+    _people_regular_capacity_reached,
     _is_tier0_publication_candidate,
     _portfolio_diversity_block_reason,
 )
@@ -407,3 +408,11 @@ def test_runtime_candidate_queue_does_not_promote_low_rank_voice_over_better_nor
     ]
     assert bounded[3]["title"] == "Lower ranked expert interview"
 
+
+
+
+def test_regular_people_lane_has_one_shared_slot_and_bootstrap_is_separate():
+    state = {"people_regular_delivered_count": 1}
+    assert _people_regular_capacity_reached(state, {"people_lane": True})
+    assert not _people_regular_capacity_reached(state, {"people_lane": True, "people_bootstrap": True})
+    assert not _people_regular_capacity_reached(state, {"people_lane": False})

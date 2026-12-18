@@ -107,6 +107,22 @@ def _global_news_capacity_reached(
     return published >= final_capacity
 
 
+def _people_regular_capacity_reached(
+    render_state: dict[str, Any],
+    story: dict[str, Any],
+    capacity: int = MAX_PEOPLE_REGULAR_PER_PERIOD,
+) -> bool:
+    """Apply the one-regular-People-slot contract; bootstrap is separate."""
+    if not story.get("people_lane") or story.get("people_bootstrap"):
+        return False
+    try:
+        delivered = max(0, int(render_state.get("people_regular_delivered_count", 0) or 0))
+        limit = max(0, int(capacity))
+    except (TypeError, ValueError):
+        return True
+    return delivered >= limit
+
+
 def _portfolio_diversity_block_reason(
     render_state: dict[str, Any],
     story: dict[str, Any],
@@ -904,10 +920,7 @@ def main(*, skip_education: bool = False) -> int:
         priority_person = _is_tier0_publication_candidate(story)
         strategic_analytical = _is_strategic_analytical_signal(story)
         if is_people:
-            if (
-                not story.get("people_bootstrap")
-                and render_state["people_regular_delivered_count"] >= MAX_PEOPLE_REGULAR_PER_PERIOD
-            ):
+            if _people_regular_capacity_reached(render_state, story):
                 return policy_blocked("people_regular_slot_exhausted")
             if story.get("people_bootstrap") and not _people_bootstrap_quality_allowed(story):
                 return policy_blocked("people_bootstrap_quality_gate")

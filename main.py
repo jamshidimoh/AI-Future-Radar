@@ -1042,7 +1042,13 @@ def main(hooks=None):
         people_publication_candidates,
         bootstrap_mode=people_bootstrap_mode,
     )
-    protected_candidates = [] if people_bootstrap_mode else [x for x in editorial_pool if x.get("protected_content")]
+    protected_candidates = (
+        []
+        if people_bootstrap_mode
+        else _non_golden_recovery_candidates(
+            [x for x in editorial_pool if x.get("protected_content")]
+        )
+    )
     protected_selected = (
         []
         if people_bootstrap_mode

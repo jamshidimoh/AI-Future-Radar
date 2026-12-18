@@ -13,11 +13,23 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def test_golden_policy_is_exactly_twenty_and_starts_on_requested_date():
     policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
-    assert len(policy["people"]) == 20
+    assert len(policy["people"]) == 21
     assert policy["effective_from"] == "2026-12-10"
     assert policy["score_independent"] is True
     assert policy["quota_exempt"] is True
-    assert policy["per_run_limit"] is None
+    assert policy["per_run_limit"] == 2
+
+
+def test_golden_run_selection_is_bounded_and_prefers_newest_candidates():
+    import production_entrypoint as production
+
+    candidates = [
+        {"golden_priority": True, "title": f"candidate-{i}", "published": f"2026-12-1{i}T00:00:00Z"}
+        for i in range(1, 5)
+    ]
+    selected = production._golden_priority_candidates_for_run(candidates, limit=2)
+    assert len(selected) == 2
+    assert [item["title"] for item in selected] == ["candidate-4", "candidate-3"]
 
 
 def test_golden_priority_tags_only_dated_voice_signals_on_or_after_cutoff():
@@ -206,6 +218,9 @@ def test_golden_queries_cover_public_statement_formats_and_mind_science_topics()
         assert "philosophy of mind" in by_format["voice"]
         assert "cognitive science" in by_format["social_post"]
         assert "quantum" in by_format["activity"]
+        assert "subjective experience" in by_format["voice"]
+        assert "hard problem of consciousness" in by_format["voice"]
+        assert "singularity" in by_format["activity"]
 
 
 def test_golden_lane_includes_additional_existing_public_youtube_channels():
@@ -268,7 +283,7 @@ def test_golden_coverage_report_counts_people_sources_and_query_formats(tmp_path
         run_id="unit-test",
         generated_at="2026-12-10T12:00:00+00:00",
     )
-    assert report["people_total"] == 20
+    assert report["people_total"] == 21
     assert report["people_with_qualifying_candidates"] == 1
     assert report["people_observed_coverage_percent"] == 5.0
     sam = next(row for row in report["people"] if row["person"] == "Sam Altman")

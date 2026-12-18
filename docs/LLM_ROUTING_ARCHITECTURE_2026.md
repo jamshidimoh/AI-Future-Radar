@@ -70,6 +70,12 @@ The persistent health updater parses ordered success/failure/quota events from t
 
 Provider calls use bounded concurrency, request timeouts and retry budgets. This protects free-tier RPM/TPM/TPD limits and reduces avoidable 429 cascades. The production workflow refreshes mutable state separately from the pinned application-code checkout.
 
+## Latest production evidence — run #1756 (2026-12-18)
+
+The latest completed production attempt published 3 of 12 selected items and failed runtime acceptance because the `mind_cognition` target remained unmet. The LLM route exhausted Cloudflare Workers AI's daily 10,000-Neuron free allocation. The raw provider response used the wording "daily free allocation of 10,000 neurons"; the previous quota classifier did not recognize that exact form and persisted a model-scoped cooldown. The audit branch now classifies that response as account-scoped and includes a regression test, but the fix is not yet CI-verified.
+
+OmniRoute also received HTTP 401 while synchronizing Groq and OpenRouter model catalogs, even though their credential variables were present. It reported an empty model catalog and used the direct Radar fallback. Earlier successful inference in run #1754 is historical evidence only; current provider health requires a fresh authenticated smoke test. Until that is available, the production route must not count Groq or OpenRouter as usable fallback capacity.
+
 ## What a successful workflow means
 
 A green CI run proves code and deterministic policy tests passed; it does not prove that the production LLM route or Telegram delivery worked. Runtime evidence must distinguish provider validation, successful model calls, editorial rejection, publication policy and confirmed Telegram delivery. A zero-publication run is acceptable only when no valid candidate existed; selected candidates lost to provider or QA failures must not be relabelled as “no candidate”.

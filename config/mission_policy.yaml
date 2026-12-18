@@ -43,6 +43,10 @@ areas:
       - "qualia"
       - "self-awareness"
       - "awareness"
+      - "subjective experience"
+      - "phenomenal consciousness"
+      - "تجربه ذهنی"
+      - "تجربه پدیداری"
       - "cognitive science"
       - "cognition"
       - "cognitive"
@@ -109,7 +113,7 @@ areas:
       - "ابطال‌پذیری"
   future_governance:
     label: "آینده‌پژوهی، جامعه و حکمرانی فناوری"
-    keywords: ["future of ai", "foresight", "governance", "policy", "jobs", "economy", "geopolitics", "existential risk", "alignment", "regulation", "future of work", "society"]
+    keywords: ["technological singularity", "singularity", "superintelligence", "intelligence explosion", "recursive self-improvement", "human-ai coevolution", "future of intelligence", "future of mind", "transhumanism", "posthumanism", "تکینگی فناورانه", "ابرهوش", "آینده هوش", "future of ai", "foresight", "governance", "policy", "jobs", "economy", "geopolitics", "existential risk", "alignment", "regulation", "future of work", "society"]
 
 frontier_signals: ["breakthrough", "new capability", "state of the art", "frontier", "first", "new model", "new architecture", "autonomous", "scaling", "reasoning", "agentic", "world model", "scientific discovery", "clinical", "deployment", "commercialized"]
 trend_signals: ["roadmap", "benchmark", "adoption", "infrastructure", "investment", "standard", "platform", "ecosystem", "policy", "regulation", "research direction", "trend"]

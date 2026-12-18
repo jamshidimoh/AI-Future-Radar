@@ -876,6 +876,17 @@ def test_cloudflare_daily_neuron_quota_is_account_scoped(monkeypatch):
     assert router._provider_quota_is_family_scoped(
         "cloudflare-ai", "quota", "Cloudflare Workers AI HTTP 429 free Neurons daily quota exceeded"
     )
+    # Exact provider payload observed in production. It does not contain the
+    # "Cloudflare Workers AI" prefix, so the quota classifier must recognize
+    # the daily free-neuron allocation wording independently.
+    production_error = (
+        "RateLimitError: OpenAIException - Error code: 429 - "
+        "AiError: you have used up your daily free allocation of 10,000 neurons"
+    )
+    assert policy._is_provider_quota(production_error)
+    reason = router._failure_class(production_error)
+    assert reason == "quota"
+    assert router._provider_quota_is_family_scoped("cloudflare-ai", reason, production_error)
     assert router._failure_class(
         "Cloudflare Workers AI HTTP 403 permission denied"
     ) == "auth"

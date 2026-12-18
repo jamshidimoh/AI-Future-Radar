@@ -1,0 +1,51 @@
+# Golden Priority: Global AI, Technology, Mind and Consciousness Voices
+enabled: true
+policy_id: golden_priority_global_thought_leaders
+effective_from: "2026-12-10"
+priority_tier: 0
+score_independent: true
+quota_exempt: true
+cooldown_exempt: true
+per_run_limit: 2
+require_publication_date: true
+people:
+  - Sam Altman
+  - Dario Amodei
+  - Demis Hassabis
+  - Elon Musk
+  - Jensen Huang
+  - Yann LeCun
+  - Geoffrey Hinton
+  - Yoshua Bengio
+  - Ilya Sutskever
+  - Fei-Fei Li
+  - Andrew Ng
+  - Stuart Russell
+  - Anil Seth
+  - David Chalmers
+  - Christof Koch
+  - Giulio Tononi
+  - Max Tegmark
+  - Nick Bostrom
+  - Yuval Noah Harari
+  - Ray Kurzweil
+  - Noam Chomsky
+content_types:
+  - interview
+  - podcast
+  - talk
+  - lecture
+  - keynote
+  - conversation
+  - discussion
+  - fireside
+  - social_post
+  - direct_statement
+  - tweet
+  - thread
+  - opinion
+  - quote
+discovery:
+  voice_terms: [interview, podcast, keynote, speech, lecture, "in conversation", transcript, fireside, "Q&A"]
+  statement_terms: [tweet, post, statement, thread, opinion, essay, argues, predicts, warns, says, said]
+  topical_terms: [AI, AGI, "artificial intelligence", technology, science, consciousness, cognition, "subjective experience", qualia, sentience, "hard problem of consciousness", "philosophy of mind", "philosophy of science", "cognitive science", neuroscience, singularity, superintelligence, "human agency", creativity, "human-machine", quantum, biotechnology, "existential risk"]

@@ -143,7 +143,8 @@ def _golden_priority_run_limit() -> int:
 
         value = load_golden_priority_policy().get("per_run_limit", 2)
         return 2 if value is None else max(0, int(value))
-    except (OSError, ValueError, TypeError):
+    except Exception as exc:
+        print(f"[Golden Priority Selection] invalid policy; using fail-safe cap=2: {exc}", flush=True)
         return 2
 
 

@@ -285,7 +285,7 @@ def test_golden_coverage_report_counts_people_sources_and_query_formats(tmp_path
     )
     assert report["people_total"] == 21
     assert report["people_with_qualifying_candidates"] == 1
-    assert report["people_observed_coverage_percent"] == 5.0
+    assert report["people_observed_coverage_percent"] == 4.8
     sam = next(row for row in report["people"] if row["person"] == "Sam Altman")
     assert sam["planned_queries"] == 2
     assert sam["raw_mentions"] == 1

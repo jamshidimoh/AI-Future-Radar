@@ -6,8 +6,7 @@ priority_tier: 0
 score_independent: true
 quota_exempt: true
 cooldown_exempt: true
-per_run_limit: null
-source_age_hours: 87600
+per_run_limit: 2
 require_publication_date: true
 people:
   - Sam Altman
@@ -30,6 +29,7 @@ people:
   - Nick Bostrom
   - Yuval Noah Harari
   - Ray Kurzweil
+  - Noam Chomsky
 content_types:
   - interview
   - podcast
@@ -48,4 +48,4 @@ content_types:
 discovery:
   voice_terms: [interview, podcast, keynote, speech, lecture, "in conversation", transcript, fireside, "Q&A"]
   statement_terms: [tweet, post, statement, thread, opinion, essay, argues, predicts, warns, says, said]
-  topical_terms: [AI, AGI, "artificial intelligence", technology, science, consciousness, cognition, "philosophy of mind", "philosophy of science"]
+  topical_terms: [AI, AGI, "artificial intelligence", technology, science, consciousness, cognition, "subjective experience", qualia, sentience, "hard problem of consciousness", "philosophy of mind", "philosophy of science", "cognitive science", neuroscience, singularity, superintelligence, "human agency", creativity, "human-machine", quantum, biotechnology, "existential risk"]

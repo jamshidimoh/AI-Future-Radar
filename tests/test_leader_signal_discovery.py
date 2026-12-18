@@ -1,4 +1,10 @@
-from src.fetch_google_news import _collect_query, _expand_leader_signal_queries, _has_leader_signal_evidence, _load_watchlist_people_queries, classify_leader_signal
+from src.fetch_google_news import (
+    _collect_query,
+    _expand_leader_signal_queries,
+    _has_leader_signal_evidence,
+    _load_watchlist_people_queries,
+    classify_leader_signal,
+)
 
 
 def test_leader_signal_expansion_is_person_agnostic():
@@ -260,3 +266,32 @@ def test_byline_matching_the_watched_person_is_primary_authorship_on_a_publisher
     assert result["direct_post"] is False
     assert result["primary_authored_statement"] is True
     assert result["reported_statement"] is False
+
+
+
+def test_google_news_byline_authorship_is_published_as_direct_statement(monkeypatch):
+    import time
+
+    class Feed:
+        entries = [{
+            "title": "An essay by Sam Altman on the future of AI",
+            "summary": "The essay discusses artificial intelligence and economic productivity.",
+            "link": "https://news.google.com/rss/articles/example",
+            "published_parsed": time.gmtime(1797500000),
+            "author": "Sam Altman",
+            "source": {"title": "The Verge", "href": "https://www.theverge.com/"},
+        }]
+
+    monkeypatch.setattr("src.fetch_google_news._parse_feed", lambda _url: Feed())
+    query = {
+        "query": '"Sam Altman" (tweet OR post OR statement) (AI OR AGI OR technology OR future)',
+        "watch_person": "Sam Altman", "category": "ai", "tier": 1,
+        "content_type": "social_post", "leader_format": "social_post", "leader_discovery": True,
+    }
+    _, items, error = _collect_query(query, 0)
+    assert error is None
+    assert len(items) == 1
+    assert items[0]["content_type"] == "direct_statement"
+    assert items[0]["statement_origin"] == "direct"
+    assert items[0]["primary_statement_verified"] is True
+    assert items[0]["reported_statement_verified"] is False

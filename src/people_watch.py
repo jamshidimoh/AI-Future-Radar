@@ -401,8 +401,14 @@ def filter_people_person_cooldown(
     source_history: list[dict[str, Any]] | None = None,
     *,
     window: int = 8,
+    exclude_people: set[str] | None = None,
 ) -> tuple[list[dict[str, Any]], int]:
-    """Rotate People publications without sacrificing the only eligible signal."""
+    """Rotate People publications across runs and prevent same-run repeats.
+
+    Same-run exclusions are hard: a delivered person cannot be reintroduced by
+    lazy refill. Historical cooldown remains fail-open only when it would
+    otherwise erase the entire eligible People pool.
+    """
     recent = [
         row for row in list(source_history or [])[-max(0, int(window)):]
         if isinstance(row, dict)
@@ -410,57 +416,53 @@ def filter_people_person_cooldown(
         in {"interview", "podcast", "talk", "conversation", "leader_signal", "people"}
     ] if window else []
     recent_people = {
-        str(row.get("leader") or "").strip().casefold()
+        str(row.get("leader") or row.get("person_name") or row.get("watch_person") or "").strip().casefold()
         for row in recent
-        if str(row.get("leader") or "").strip()
+        if str(row.get("leader") or row.get("person_name") or row.get("watch_person") or "").strip()
     }
+    already_this_run = {str(name).strip().casefold() for name in (exclude_people or set()) if str(name).strip()}
 
     kept: list[dict[str, Any]] = []
-    blocked_items: list[dict[str, Any]] = []
+    historical_blocked: list[dict[str, Any]] = []
     blocked = 0
     for item in items:
-        person = str(
-            item.get("person_name")
-            or item.get("watch_person")
-            or item.get("leader")
-            or ""
-        ).strip()
-        protected = bool(
-            item.get("protected_content")
-            or item.get("_named_leader_interview")
-            or item.get("leader_watch_protected")
-        )
-        if person and person.casefold() in recent_people and not protected:
-            blocked_items.append(item)
+        person = str(item.get("person_name") or item.get("watch_person") or item.get("leader") or "").strip()
+        key = person.casefold()
+        if key and key in already_this_run:
             blocked += 1
             print(
-                f"[People Cooldown] blocked person={person} window={len(recent)} "
+                f"[People Cooldown] blocked_same_run person={person} "
+                f"title={str(item.get('title') or '')[:120]}",
+                flush=True,
+            )
+            continue
+        if key and key in recent_people:
+            historical_blocked.append(item)
+            blocked += 1
+            print(
+                f"[People Cooldown] blocked_recent person={person} window={len(recent)} "
                 f"title={str(item.get('title') or '')[:120]}",
                 flush=True,
             )
             continue
         kept.append(item)
 
-    # Fail open when cooldown would otherwise erase the whole People lane.
-    if not kept and blocked_items:
+    # Historical cooldown may fail open if no other person is eligible. A
+    # same-run exclusion never fails open because it would duplicate coverage.
+    if not kept and historical_blocked:
         fallback = max(
-            blocked_items,
-            key=lambda item: float(
-                item.get("people_score")
-                or item.get("leader_score")
-                or item.get("score")
-                or 0
-            ),
+            historical_blocked,
+            key=lambda item: float(item.get("people_score") or item.get("leader_score") or item.get("score") or 0),
         )
         kept.append(fallback)
         blocked -= 1
         print(
-            f"[People Cooldown] fail_open=true person="
+            f"[People Cooldown] historical_fail_open=true person="
             f"{str(fallback.get('person_name') or fallback.get('watch_person') or fallback.get('leader') or '').strip()}",
             flush=True,
         )
-
     return kept, max(0, blocked)
+
 
 def build_bootstrap_state(
     *,

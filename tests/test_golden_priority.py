@@ -11,7 +11,7 @@ from src.summarize import _CONTENT_DEPTH, _DEFAULT_CONTENT_DEPTH, _summary_depth
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def test_golden_policy_is_exactly_twenty_and_starts_on_requested_date():
+def test_golden_policy_contains_approximately_twenty_one_and_starts_on_requested_date():
     policy = load_golden_priority_policy(ROOT / "config" / "golden_priority.yaml")
     assert len(policy["people"]) == 21
     assert policy["effective_from"] == "2026-12-10"

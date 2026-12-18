@@ -317,3 +317,13 @@ def test_deferred_golden_candidates_cannot_reenter_recovery_paths():
     assert [item["title"] for item in _non_golden_recovery_candidates(candidates)] == [
         "ordinary expert interview"
     ]
+
+def test_golden_priority_preserves_subjective_experience_without_ai_or_consciousness_keyword():
+    story = {
+        "golden_priority": True,
+        "content_type": "interview",
+        "category": "mind",
+        "title": "Anil Seth on subjective experience",
+        "summary": "A discussion of phenomenology, first-person experience and embodied cognition.",
+    }
+    assert _technology_relevant(story) is True

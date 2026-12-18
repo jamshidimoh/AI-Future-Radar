@@ -123,3 +123,22 @@ def test_cross_vendor_agent_connectivity_story_from_production_discovery_is_elig
         "category": "ai",
     }
     assert is_technical_trend_candidate(item)
+
+
+
+def test_technical_lane_breaks_equal_score_ties_in_favor_of_newer_content():
+    older = {
+        "title": "AI agent inference architecture and runtime",
+        "summary": "A technical report on AI inference architecture and runtime efficiency.",
+        "source_type": "technical",
+        "source_tier": 1,
+        "category": "ai",
+        "published": "2026-09-01T10:00:00Z",
+    }
+    newer = {
+        **older,
+        "title": "AI agent inference architecture and runtime — newer report",
+        "published": "2026-09-20T10:00:00Z",
+    }
+    selected = choose_technical_trend_candidate([older, newer], max_items=1)
+    assert selected and selected[0]["title"] == newer["title"]

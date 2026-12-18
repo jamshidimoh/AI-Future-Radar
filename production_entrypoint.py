@@ -178,7 +178,7 @@ def _unified_portfolio_select(candidates, max_posts, policy, bootstrap_mode=Fals
     deferred_golden = len(golden_candidates) - len(golden_selected)
     print(
         f"[Golden Priority Selection] candidates={len(golden_candidates)} selected={len(golden_selected)} "
-        f"deferred_for_next_run={deferred_golden} per_run_limit={_golden_priority_run_limit()}",
+        f"not_selected_this_run={deferred_golden} per_run_limit={_golden_priority_run_limit()}",
         flush=True,
     )
     selected: list[dict[str, Any]] = list(golden_selected)

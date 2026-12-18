@@ -35,3 +35,10 @@ def test_new_first_party_research_and_engineering_publishers_resolve_to_tier1():
 
 def test_interconnects_is_specialist_analysis_not_primary_research():
     assert resolve_source_tier(source_name="Interconnects AI", source_url="https://www.interconnects.ai/feed", configured_tier=2) == 2
+
+
+
+def test_curated_philosophy_and_science_talk_publishers_resolve_to_tier2():
+    assert resolve_source_tier(source_name="Institute of Art and Ideas", source_url="https://iai.tv/", configured_tier=3) == 2
+    assert resolve_source_tier(source_name="World Science Festival", source_url="https://www.worldsciencefestival.com/", configured_tier=3) == 2
+    assert resolve_source_tier(source_name="Big Think", source_url="https://bigthink.com/", configured_tier=3) == 2

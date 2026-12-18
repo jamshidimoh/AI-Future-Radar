@@ -1,15 +1,29 @@
 # Production publication contract
 
-1. Every eligible news candidate enters one global editorial ranking after deduplication and quality gating.
-2. `period_rank` is the global rank for the period; it is assigned before summarization/publication.
-3. Tier-0 substantive interviews, podcasts, Q&A/keynotes and attributable quotes from the configured top AI voices are retained outside the normal-news quota.
-4. Tier-0 content may publish regardless of global `period_rank`, subject to freshness, deduplication, attribution, language and editorial-quality gates.
-5. `normal_period_rank` is assigned independently to non-Tier-0 news so a high number of Tier-0 items cannot suppress normal-news coverage.
-6. Normal-news rank 1 is the primary candidate. Normal-score eligibility uses the current adaptive normal-news floor; the last published normal score is diagnostic, not a hard publication threshold.
-7. At most two normal-news extras may be published; `normal_news_count <= 3` per period. Tier-0 publications do not consume this quota.
-8. Mind/Ideas/Voices is independent from the normal-news score floor, but its own independent quality score must be at least `50.0`; low-quality special-lane candidates are rejected rather than published merely to satisfy coverage.
-9. Major AI model releases/updates from the configured major labs receive the highest priority within the normal-news stream and must pass substantive model-release detection.
-10. Duplicate and blocked candidates cannot publish. A skipped or failed candidate must not advance the normal-news baseline.
-11. Every successful Telegram news delivery updates the publication ledger. The ledger records the score of the last published news item, while `last_published_normal_news_score` is the baseline used by the normal-news comparative policy.
-12. Education remains on its independent 12-hour cadence and does not consume the news quota.
-13. Telegram photo captions are a compact rendering only; the canonical full Persian message remains the source of truth. Photo caption generation must always stay within the Telegram-safe limit and must never shorten the canonical message.
+This document summarizes the executable contract. The canonical settings are `config/production_contract.yaml`, `config/selection_policy.yaml` and `config/mission_policy.yaml`; code and tests enforce the final behavior.
+
+## One shared publication capacity
+
+1. All news roles compete for one final news capacity: at most 8 successful news publications per run. People, Tier-0, Mind/Ideas/Voices, Technical Trend and Voices/Perspectives are selection roles, not extra publication quotas.
+2. Education remains on its independent cadence and does not consume the news capacity.
+3. `period_rank` is the global final-portfolio order. `normal_period_rank` is maintained separately for ordinary news; special-lane membership must not create an unbounded bypass.
+4. The selector uses a bounded candidate window and replacement buffer. A candidate rejected by source, language, quality, duplicate or Telegram delivery gates must not advance publication state.
+
+## Independent editorial roles and floors
+
+- **Normal news:** must clear the absolute normal quality floor (currently 55), pass the final importance/evidence gate and remain inside the normal rank window.
+- **People:** only substantive, topical expert interviews/voice items may use the People role. One regular People publication is allowed per run; bootstrap delivery is a separate, bounded process. A person already published in the same run cannot re-enter through lazy refill. Historical person rotation remains active.
+- **Tier-0 / protected leader material:** must clear the independent protected quality floor (currently 60) and pass attribution, freshness, source and language checks. It is not a blanket exemption from quality.
+- **Mind / Ideas / Voices:** must clear its independent score floor (50). The current candidate-role ceiling is 2 items per run, but both still compete within the shared 8-post capacity.
+- **Technical Trend:** bounded to 2 candidate roles per run and competes in the shared portfolio; technical depth and AI/frontier relevance are required.
+- **Voices / Perspectives:** bounded to 3 candidate roles per run and competes in the shared portfolio; identifiable expert voice, substantive topic relevance and source quality are required.
+
+## Evidence, provenance and final delivery
+
+1. Source identity, publisher, canonical URL and source tier must be traceable. An aggregator is a discovery transport, not the publisher; the underlying publisher must be verified before an aggregator result can enter a protected editorial lane.
+2. The source text/evidence must support the published summary and “why it matters” section. Unsupported claims, generic filler and inaccurate attribution are rejected.
+3. Persian language/naturalness, headline quality, source grounding and final importance are checked before publication.
+4. Exact and semantic duplicate checks run against current candidates and publication history. Different coverage of the same person is not automatically a duplicate, but the same person cannot dominate a single run.
+5. Telegram delivery must be confirmed before state advances. Transport failure stops further publication attempts for that run.
+6. Photo-caption constraints must never truncate the canonical full-text message; the current single-message contract is authoritative.
+7. No API/provider subscription or paid model may be added merely to improve editorial coverage. Free-plan confirmation, quotas, provider reset windows and fail-closed routing remain mandatory.

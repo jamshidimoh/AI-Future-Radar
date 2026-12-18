@@ -18,7 +18,7 @@ from src.future_significance import build_future_features
 
 ROOT = Path(__file__).resolve().parents[1]
 PEOPLE_PATH = ROOT / "config" / "pioneers.yaml"
-SPECIAL_MAX_PER_PERIOD = 2
+SPECIAL_MAX_PER_PERIOD = 3
 SPECIAL_RANK_WINDOW = 12
 MIND_IDEAS_VOICES_SCORE_FLOOR = 50.0
 
@@ -33,6 +33,12 @@ SPECIAL_SIGNAL_PATTERNS = (
     r"\bphilosophy of mind\b", r"\bphilosophy of science\b", r"\bphilosophy of technology\b",
     r"\bphilosophy of ai\b", r"\bepistemology of ai\b", r"\bawareness\b", r"\bcognition\b",
     r"\bhard problem of consciousness\b", r"\bmind[- ]body problem\b",
+    r"\bsubjective experience\b", r"\bphenomenal consciousness\b",
+    r"\btechnological singularity\b", r"\bsingularity\b", r"\bsuperintelligence\b",
+    r"\bintelligence explosion\b", r"\brecursive self-improvement\b",
+    r"\bhuman[- ]ai coevolution\b", r"\bfuture of intelligence\b", r"\bfuture of mind\b",
+    r"\bposthuman(?:ism)?\b", r"\btranshumanism\b", r"\bmachine agency\b",
+    r"\bintelligence beyond human\b",
     r"\bphilosophy of consciousness\b", r"\bfunctionalism\b", r"\bcomputationalism\b",
     r"\bembodied cognition\b", r"\bextended mind\b", r"\bglobal neuronal workspace\b",
     r"\bglobal workspace theory\b", r"\bintegrated information theory\b",
@@ -47,7 +53,11 @@ SPECIAL_SIGNAL_PATTERNS = (
     r"آگاهی", r"خودآگاهی", r"هوشیاری", r"شناخت", r"علوم شناختی",
     r"فلسفه(?:ٔ|‌)? ذهن", r"فلسفه(?:ٔ|‌)? علم", r"فلسفه(?:ٔ|‌)? فناوری",
     r"مغز", r"رابط مغز و رایانه", r"هوش مصنوعی و ذهن",
-    r"مسئله دشوار آگاهی", r"مسئله ذهن و بدن", r"کارکردگرایی", r"محاسبات‌گرایی",
+    r"مسئله دشوار آگاهی", r"مسئله ذهن و بدن",
+    r"تجربه ذهنی", r"تجربه پدیداری", r"آگاهی پدیداری",
+    r"تکینگی فناورانه", r"سینگولاریتی", r"ابرهوش", r"انفجار هوش",
+    r"خودبهبودی بازگشتی", r"هم‌تکاملی انسان و هوش مصنوعی",
+    r"آینده هوش", r"آینده ذهن", r"فراانسان‌گرایی", r"پساانسان‌گرایی", r"کارکردگرایی", r"محاسبات‌گرایی",
     r"شناخت بدن‌مند", r"ذهن گسترش‌یافته", r"فضای کار جهانی", r"نظریه فضای کار جهانی",
     r"نظریه اطلاعات یکپارچه", r"علیت ذهنی", r"اراده آزاد", r"قصدیت", r"معرفت‌شناسی علم",
     r"عاملیت معرفتی", r"واقع‌گرایی علمی", r"فلسفه تبیین علمی", r"فلسفه کشف علمی",
@@ -142,6 +152,8 @@ def _ai_relevant(item: dict[str, Any]) -> bool:
     ai_terms = (
         "artificial intelligence", "machine learning", "llm", "foundation model",
         "agentic", "reasoning", "frontier model", "ai safety", "ai governance",
+        "superintelligence", "technological singularity", "intelligence explosion",
+        "recursive self-improvement", "human-ai coevolution", "artificial general intelligence",
         "robotics", "physical ai", "computer use", "neurotechnology", "bci",
         "genomics", "synthetic biology", "quantum computing", "هوش مصنوعی",
         "یادگیری ماشین", "مدل بنیادی", "عامل هوشمند", "ربات",

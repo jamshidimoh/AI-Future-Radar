@@ -291,16 +291,17 @@ def test_people_person_cooldown_rotates_recently_published_people():
 
 
 
-def test_people_person_cooldown_does_not_block_protected_leader():
+def test_people_person_cooldown_applies_to_protected_leader_when_an_alternative_exists():
     item = _item("Sam Altman", "2026-09-27 09:00", "protected")
     item["protected_content"] = True
+    alternative = _item("Dario Amodei", "2026-09-27 08:00", "alternative")
     kept, blocked = filter_people_person_cooldown(
-        [item],
+        [item, alternative],
         [{"leader": "Sam Altman", "content_type": "interview", "ts": 1}],
         window=8,
     )
-    assert kept == [item]
-    assert blocked == 0
+    assert kept == [alternative]
+    assert blocked == 1
 
 
 def test_people_person_cooldown_fails_open_when_all_candidates_are_same_recent_person():
@@ -395,3 +396,26 @@ def test_relevant_people_item_accepts_high_signal_george_church_biology_methods(
         "link": "https://example.com/genetic-engineering-proteins",
     }
     assert relevant_people_item(item, "George Church") is True
+
+
+
+def test_people_person_cooldown_same_run_exclusion_is_hard_and_never_fails_open():
+    sam = _item("Sam Altman", "2026-09-27 09:00", "same-run-sam")
+    dario = _item("Dario Amodei", "2026-09-27 08:00", "same-run-dario")
+    kept, blocked = filter_people_person_cooldown(
+        [sam, dario],
+        [],
+        window=8,
+        exclude_people={"Sam Altman"},
+    )
+    assert kept == [dario]
+    assert blocked == 1
+
+    kept, blocked = filter_people_person_cooldown(
+        [sam],
+        [],
+        window=8,
+        exclude_people={"Sam Altman"},
+    )
+    assert kept == []
+    assert blocked == 1

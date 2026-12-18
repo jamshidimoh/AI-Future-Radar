@@ -162,6 +162,6 @@ def apply_golden_priority(items: list[dict[str, Any]], policy: dict[str, Any] | 
         item["priority_story_people"] = [person]
         output.append(item)
     if dropped_old:
-        print(f"[Golden Priority Date Gate] rejected_old_or_undated={dropped_old} since={cutoff.isoformat()}", flush=True)
+        print(f"[Golden Priority Date Gate] not_promoted_old_or_undated={dropped_old} since={cutoff.isoformat()}", flush=True)
     print(f"[Golden Priority] enabled=true people={len(people)} tagged={sum(bool(x.get('golden_priority')) for x in output)} score_independent=true quota_exempt=true", flush=True)
     return output

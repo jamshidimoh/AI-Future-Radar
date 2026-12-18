@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797629828,
+  "updated_at": 1797636353,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30135,6 +30135,33 @@
       "source_published_at": "2026-12-18 00:00",
       "canonical_url": "https://www.nature.com/articles/s41598-026-81348-6",
       "posted_at": 1797622892
+    },
+    "-1004482051328:2664": {
+      "chat_id": -1004482051328,
+      "message_id": 2664,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Times Tech",
+      "content_type": "interviews_podcasts",
+      "category": "technology_leaders",
+      "leader": "Dario Amodei",
+      "watch_person": "Dario Amodei",
+      "person_name": "Dario Amodei",
+      "people_lane": true,
+      "title": "دولت‌ها برای مقابله با حادثهٔ خطرناک هوش مصنوعی آماده نیستند",
+      "summary": "در اجلاس G20، نخست‌وزیر بریتانیا Andy Burnham هشدار داد که یک حادثهٔ خطرناک هوش مصنوعی ممکن است در چند هفته آینده رخ دهد و احتمالاً بانک‌های کشور را از کار بیندازد. او اشاره کرد که هیچ‌دولت برنامهٔ مشخصی برای جلوگیری از چنین حملهٔ سایبری ندارد. در پادکست Times Tech، Katie Prescott و Danny Fortson به اضطراب سیاسی پیرامون انتشار مدل‌های قدرتمند AI و نیاز به تنظیمات جهانی پرداختند. مهمان برنامه، Dario Amodei از Anthropic، که به تازگی توسط TIME «شخص سال» شد، گفت در تصمیم‌گیری‌های بزرگ، مشاور غیرمنتظره‌ای به نام اسب «Calypso» دارد.",
+      "why_it_matters": "عدم وجود برنامهٔ دولتی برای مقابله با حادثهٔ AI، خطر حملهٔ سایبری بر زیرساخت‌های بانکی را افزایش می‌دهد و می‌تواند به اختلالات اقتصادی و امنیتی منجر شود. این وضعیت فشار بر کشورهای جهان برای تدوین چارچوب‌های قانونی و سازوکارهای پیشگیرانه را بالا می‌برد. اگر بدون اقدام، مدل‌های AI آزاد می‌توانند به سرعت در دسترس قرار گیرند، احتمال سوءاستفاده و آسیب‌های گسترده‌تر افزایش می‌یابد. بنابراین، ایجاد سیاست‌های مشترک و نظارت بر انتشار مدل‌های قدرتمند ضروری است.",
+      "link": "https://shows.acast.com/dannyinthevalley/episodes/are-governments-ready-for-a-dangerous-ai-incident",
+      "source_name": "Times Tech",
+      "source_domain": "shows.acast.com",
+      "source_tier": 2,
+      "source_type": "expert_interviews",
+      "source_published_at": "2026-12-18 00:00",
+      "canonical_url": "https://shows.acast.com/dannyinthevalley/episodes/are-governments-ready-for-a-dangerous-ai-incident",
+      "posted_at": 1797636255
     }
   }
 }

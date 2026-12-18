@@ -181,6 +181,18 @@ def technical_trend_score(item: dict[str, Any]) -> float:
     return round(min(100.0, score), 2)
 
 
+def _published_timestamp(item: dict[str, Any]) -> float:
+    raw = str(item.get("published") or item.get("published_at") or item.get("date") or "").strip()
+    if not raw:
+        return 0.0
+    try:
+        dt = datetime.fromisoformat(raw.replace("Z", "+00:00"))
+        dt = dt if dt.tzinfo else dt.replace(tzinfo=timezone.utc)
+        return dt.timestamp()
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def choose_technical_trend_candidate(
     candidates: Iterable[dict[str, Any]],
     *,
@@ -195,7 +207,12 @@ def choose_technical_trend_candidate(
         item = raw
         item["technical_trend_score"] = technical_trend_score(item)
         eligible.append(item)
-    eligible.sort(key=lambda item: (-float(item.get("technical_trend_score", 0.0) or 0.0), str(item.get("published") or "")))
+    eligible.sort(
+        key=lambda item: (
+            -float(item.get("technical_trend_score", 0.0) or 0.0),
+            -_published_timestamp(item),
+        )
+    )
     selected = eligible[:max(0, int(max_items))]
     for index, item in enumerate(selected, start=1):
         item["technical_trend_lane_selected"] = True

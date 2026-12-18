@@ -308,7 +308,13 @@ def _exclude_published_candidates(items):
                         continue
                     semantic_comparisons += 1
                     index.note_comparison()
-                    if probable_same_story(item, record):
+                    same_protected_story = probable_same_story(item, record)
+                    if item.get("golden_priority") and not same_protected_story:
+                        same_protected_story = (
+                            _semantic_conflict(title, summary, record)
+                            >= REGULAR_SAME_STORY_THRESHOLD
+                        )
+                    if same_protected_story:
                         conflict, conflict_record = "semantic", record
                         protected_same_story_blocked += 1
                         break
@@ -457,7 +463,19 @@ def _global_ranked_selection(items, max_posts, max_per_source, max_per_type, pol
     ), reverse=True)
     priority_candidates = [x for x in eligible if x.get("_rank_is_tier0")]
     normal = [x for x in eligible if not x.get("_rank_is_tier0")]
-    priority = _priority_story_diversified(priority_candidates)
+    # Golden Priority must retain every independent qualifying event from a
+    # watched person; the ordinary Tier-0 lane keeps its legacy one-per-person
+    # diversity rule. Event-level deduplication has already run upstream.
+    golden_priority_candidates = [x for x in priority_candidates if x.get("golden_priority")]
+    ordinary_priority_candidates = [x for x in priority_candidates if not x.get("golden_priority")]
+    golden_priority_candidates.sort(
+        key=lambda x: (
+            freshness_score(x, 36.0),
+            str(x.get("published") or x.get("published_at") or ""),
+        ),
+        reverse=True,
+    )
+    priority = golden_priority_candidates + _priority_story_diversified(ordinary_priority_candidates)
     priority_ids = {id(x) for x in priority}
     normal = [x for x in normal if id(x) not in priority_ids]
     contract = load_editorial_contract()
@@ -509,10 +527,16 @@ def _eligibility_split(items, max_protected=2):
     candidates, regular = [], []
     for raw in items:
         item = dict(raw)
+        is_golden = bool(item.get("golden_priority"))
         is_interview = _pipeline._is_protected_leader_interview(item)
         is_activity = not is_interview and _pipeline._is_protected_leader_activity(item)
-        if is_interview or is_activity:
-            if (is_activity and not _substantive_protected_activity(item)) or not _technology_relevant(item):
+        if is_golden or is_interview or is_activity:
+            authority = _pipeline._leader_source_authority(item)
+            if is_golden and authority < 2:
+                print(f"[Golden Priority Source Gate] rejected non-authoritative source: {str(item.get('source') or '')[:100]}", flush=True)
+                continue
+            if ((is_activity and not _substantive_protected_activity(item) and not is_golden)
+                    or not _technology_relevant(item)):
                 item["protected_content"] = False
                 item["leader_watch_protected"] = False
                 item["protected_slot"] = False
@@ -522,21 +546,22 @@ def _eligibility_split(items, max_protected=2):
                 print(f"[Leader Protection Gate] demoted weak activity: {str(item.get('title', ''))[:120]}", flush=True)
                 continue
             item["protected_content"] = True
-            item["protected_reason"] = "leader_interview" if is_interview else "leader_activity"
+            item["protected_reason"] = "golden_priority_global_thought_leader" if is_golden else ("leader_interview" if is_interview else "leader_activity")
             item["_ai_link"] = True
             item["leader_watch_protected"] = True
             item["leader_source_authority"] = _pipeline._leader_source_authority(item)
+            item["_rank_is_tier0"] = True
             leader = str(item.get("leader") or item.get("watch_person") or "").strip()
             if leader:
                 item["priority_story_people"] = [leader]
             candidates.append(item)
         else:
             regular.append(item)
-    # Across watched people, freshness is the first ordering dimension.
-    # Priority/authority are eligibility and tie-break signals, not reasons for
-    # publishing older material over a newer substantive item.
+    # Freshness is primary. Golden candidates are never capped by the normal
+    # protected reservation; the legacy cap continues to apply to other leaders.
     candidates.sort(
         key=lambda x: (
+            1 if x.get("golden_priority") else 0,
             freshness_score(x, 36.0),
             str(x.get("published") or x.get("published_at") or ""),
             1 if _pipeline._direct_interview_signal(x) else 0,
@@ -545,21 +570,23 @@ def _eligibility_split(items, max_protected=2):
         ),
         reverse=True,
     )
+    golden = [x for x in candidates if x.get("golden_priority")]
+    ordinary = [x for x in candidates if not x.get("golden_priority")]
     limit = max(0, int(max_protected))
-    selected = candidates[:limit]
+    selected = golden + ordinary[:limit]
     for item in selected:
         item["protected_slot"] = True
         item["protected_content"] = True
         item["leader_watch_protected"] = True
         item["_rank_is_tier0"] = True
-    for item in candidates[limit:]:
+    for item in ordinary[limit:]:
         item["protected_slot"] = False
         item["protected_content"] = False
         item["leader_watch_protected"] = False
         item["_rank_is_tier0"] = False
         item["priority_person_interview"] = False
-    regular.extend(candidates[limit:])
-    print(f"[Protected Leader Eligibility] candidates={len(candidates)} slots_reserved={len(selected)}", flush=True)
+    regular.extend(ordinary[limit:])
+    print(f"[Protected Leader Eligibility] candidates={len(candidates)} golden={len(golden)} ordinary_slots={min(len(ordinary), limit)} golden_cap_exempt=true", flush=True)
     return selected, regular
 
 

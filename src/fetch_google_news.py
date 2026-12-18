@@ -186,6 +186,10 @@ def _load_watchlist_people_queries():
     except (OSError, UnicodeDecodeError, yaml.YAMLError):
         golden_policy = {}
     golden_people = {str(name).strip().casefold() for name in golden_policy.get("people", [])}
+    discovery_policy = golden_policy.get("discovery", {}) if isinstance(golden_policy, dict) else {}
+    topical_terms = discovery_policy.get("topical_terms", []) if isinstance(discovery_policy, dict) else []
+    topical_terms = [str(term).strip() for term in topical_terms if str(term).strip()]
+    golden_topic_query = " OR ".join(f'"{term}"' for term in topical_terms)
     try:
         golden_cutoff = datetime.strptime(str(golden_policy.get("effective_from") or "2026-12-10"), "%Y-%m-%d").date()
         golden_after = (golden_cutoff - timedelta(days=1)).isoformat()
@@ -226,6 +230,12 @@ def _load_watchlist_people_queries():
                     f'(launch OR announces OR announced OR acquisition OR research OR policy OR regulation OR '
                     f'forecast OR prediction OR investment OR product OR model OR platform OR partnership OR electricity OR "power demand" OR "data center" OR infrastructure)'
                 )
+                if name.casefold() in golden_people and golden_topic_query:
+                    topic_clause = f"({golden_topic_query})"
+                    voice_query = voice_query.rsplit(" (", 1)[0] + f" {topic_clause}"
+                    social_query = social_query.rsplit(" (", 1)[0] + f" {topic_clause}"
+                    activity_tail = activity_query.split(") ", 1)[1]
+                    activity_query = f'"{name}" {topic_clause} {activity_tail}'
                 if name.casefold() in golden_people:
                     date_filter = f" after:{golden_after}"
                     voice_query += date_filter

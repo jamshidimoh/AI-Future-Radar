@@ -14,6 +14,19 @@ This project must not silently move to a paid inference tier. The production rou
 
 The exact model list and priority are not duplicated in this document. The version-controlled source of truth is `config/free_model_registry.yaml`; runtime capability and health checks may disable entries but must not silently promote an unverified paid model.
 
+## Latest production evidence — 2026-12-18
+
+Production run #1756 did not meet the publication contract: 3 of 12 selected items were sent, and acceptance failed because the `mind_cognition` mission target remained unmet after three recovery attempts.
+
+The run's provider evidence changes the operational status above:
+
+- Cloudflare Workers AI initially returned successful inference responses, then returned HTTP 429 with the exact message that the daily free allocation of 10,000 Neurons had been used. Treat the Cloudflare account as exhausted until its UTC reset; do not retry sibling models or interpret a model-specific cooldown as available account quota.
+- The production log showed the Cloudflare quota event being recorded with `scope=model`. The editorial-audit branch now expands quota classification to recognize the exact daily-neuron-allocation wording and adds a regression test for provider-wide cooldown. This code change is pending automated test verification.
+- During the same run, OmniRoute's Groq and OpenRouter model-catalog synchronization returned HTTP 401 despite credential variables being present. The catalog was empty and OmniRoute fell back to the direct Radar route. These integrations must not be counted as healthy fallback capacity until an authenticated model-list/inference smoke test succeeds.
+- No evidence from run #1756 demonstrates a successful Groq or OpenRouter inference call. Earlier success in run #1754 is historical evidence, not proof of current availability.
+
+Do not solve this incident by enabling a paid tier, adding a new account, or creating a new API key. First verify the existing credentials and free-plan confirmation variables. If they cannot be verified, keep those providers disabled and reduce model-call volume rather than weakening editorial quality gates.
+
 ## Fail-closed rules
 
 - No model may be used unless the registry marks it free and its provider family is enabled.

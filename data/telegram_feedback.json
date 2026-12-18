@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797608898,
+  "updated_at": 1797623105,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30110,6 +30110,31 @@
       "source_published_at": "2026-11-27 08:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNdEZXLUNxVUhrRXlPcHpZZW1fUlVNVmFoYk5jektoQVJ0eUZxM2s1cld0b0w0dlFncmNDdzdLZGFYcXJpaTJsd0dDaUMxZndRNW4wSUJkM293cXNIckZOWkRCODBaMVdkcXp4VzRQVDFWc3B6TmFOMTZMUmJsakE0MVpwT0JnZXVLM09CTnBmSmhsZ0xJdlo0MktJN2JDNzJPeWI3VmhqLW1nMmtIMnlxbTkzdGNmMV9LNW9Z?oc=5",
       "posted_at": 1797608897
+    },
+    "-1004482051328:2663": {
+      "chat_id": -1004482051328,
+      "message_id": 2663,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Neuroscience",
+      "content_type": "research",
+      "category": "neuroscience_neuroai_bci",
+      "leader": "",
+      "title": "روش پیش‌بینی هوشمند مبتنی بر هندسه برای اتصال عملکردی پویا مغز با میانگین‌گیری مدل‌های ریمانی",
+      "summary": "داده‌های اتصال عملکردی پویا مغز به‌صورت توالی‌ای از ماتریس‌های مثبت معین متقارن (SPD) نمایش داده می‌شوند که ساختار هندسی غیر‑یورپی دارند. روش پیشنهادی ابتدا این ماتریس‌ها را به فضای مماس ریمانی نگاشت می‌کند، سپس ویژگی‌های دینامیک را با تحلیل مؤلفه‌های اصلی تابعی (FPCA) استخراج می‌کند. در ادامه، مدل رگرسیون خطی جزئی تابعی ریمانی را با متغیرهای بالینی ترکیب کرده و از میانگین‌گیری مدل بر اساس چندین انتخاب برش استفاده می‌کند. در آزمایش‌های کنترل‌شده با مسیرهای شبیه‌سازی شده SPD، این روش نسبت به مدل ریمانی تک‑برش، رگرسیون هسته‌ای RBF، شبکه چندلایه پرسپترون (MLP) و سایر مقایسه‌ها کمترین خطای پیش‌بینی را نشان داد. محدودیت اصلی مطالعه، عدم اعتبارسنجی روی داده‌های واقعی مغزی است.",
+      "why_it_matters": "حفظ ساختار ریمانی داده‌های اتصال مغزی باعث افزایش پایداری و دقت پیش‌بینی شاخص‌های بالینی می‌شود که برای تشخیص دقیق اختلالات نورولوژیک اهمیت دارد. میانگین‌گیری بر اساس چندین برش، عدم قطعیت ناشی از انتخاب تعداد مؤلفه‌های اصلی را کاهش می‌دهد، که در شرایط داده‌های نویزی و نمونه‌گیری محدود مفید است. نتایج شبیه‌سازی‌شده نشان می‌دهد که این رویکرد می‌تواند ارتباط بین داده‌های تصویربرداری مغزی و شاخص‌های پزشکی را به‌صورت پایدارتر توصیف کند. با این حال، برای ارزیابی عملی‌پذیری و مقیاس‌پذیری، نیاز به آزمایش‌های گسترده بر روی داده‌های واقعی وجود دارد.",
+      "link": "https://www.nature.com/articles/s41598-026-81348-6",
+      "source_name": "Nature - Neuroscience",
+      "source_domain": "www.nature.com",
+      "source_tier": 1,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-18 00:00",
+      "canonical_url": "https://www.nature.com/articles/s41598-026-81348-6",
+      "posted_at": 1797622892
     }
   }
 }

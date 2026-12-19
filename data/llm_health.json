@@ -2,72 +2,65 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797667919.028,
+      "disabled_until": 1797680736.699,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "openrouter:~z-ai/glm-latest:free": {
-      "failures": 1,
-      "disabled_until": 1797671470.13,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:z-ai/glm-5.3:free": {
-      "failures": 1,
-      "disabled_until": 1797671470.13,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797671470.13,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
-      "failures": 1,
-      "disabled_until": 1797671470.13,
-      "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1797668068.088,
+      "disabled_until": 1797683901.344,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "kiraai:kira-auto": {
+      "failures": 1,
+      "disabled_until": 1797683901.344,
+      "last_error": "quota",
       "last_success": 0
     },
     "openrouter:prime-intellect/intellect-4:free": {
       "failures": 1,
-      "disabled_until": 1797671470.13,
-      "last_error": "rate_limit",
+      "disabled_until": 1797683901.344,
+      "last_error": "invalid_response",
       "last_success": 0
     },
-    "groq:openai/gpt-oss-20b": {
+    "openrouter:liquid/lfm-3-1.7b:free": {
       "failures": 1,
-      "disabled_until": 1797671470.13,
+      "disabled_until": 1797683901.344,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "failures": 1,
-      "disabled_until": 1797671470.13,
+      "disabled_until": 1797683901.344,
       "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1797683901.344,
+      "last_error": "quota",
       "last_success": 0
     }
   },
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1797669122.98,
+      "disabled_until": 1797766701.344,
       "last_error": "wallet"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1797701901.344,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1797667870.1297252,
+  "updated_at": 1797680301.3443127,
   "version": 1,
   "telemetry": {
-    "observed_failures": 121,
-    "observed_events": 220,
-    "updated_at": 1797667870.1297252
+    "observed_failures": 68,
+    "observed_events": 182,
+    "updated_at": 1797680301.3443127
   },
   "observed_failures": 0,
   "observed_events": 0

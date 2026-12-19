@@ -2,14 +2,14 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797688705.116,
-      "last_error": "quota",
+      "disabled_until": 1797711506.183,
+      "last_error": "rate_limit",
       "last_success": 0
     },
-    "groq:openai/gpt-oss-20b": {
+    "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1797692270.936,
-      "last_error": "rate_limit",
+      "disabled_until": 1797711506.183,
+      "last_error": "quota",
       "last_success": 0
     }
   },
@@ -19,23 +19,23 @@
       "disabled_until": 1797766701.344,
       "last_error": "wallet"
     },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1797701901.344,
-      "last_error": "quota"
-    },
     "cloudflare-ai": {
       "failures": 1,
       "disabled_until": 1797724800.0,
       "last_error": "quota"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1797729506.183,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1797688670.9362829,
+  "updated_at": 1797707906.1834624,
   "version": 1,
   "telemetry": {
-    "observed_failures": 18,
-    "observed_events": 33,
-    "updated_at": 1797688670.9362829
+    "observed_failures": 24,
+    "observed_events": 39,
+    "updated_at": 1797707906.1834624
   },
   "observed_failures": 0,
   "observed_events": 0

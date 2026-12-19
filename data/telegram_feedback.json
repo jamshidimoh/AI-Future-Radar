@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797688670,
+  "updated_at": 1797707905,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30509,6 +30509,55 @@
       "source_published_at": "2026-12-18 00:00",
       "canonical_url": "https://www.nature.com/articles/d41586-026-04106-8",
       "posted_at": 1797684062
+    },
+    "-1004482051328:2679": {
+      "chat_id": -1004482051328,
+      "message_id": 2679,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Institute of Art and Ideas",
+      "content_type": "talk",
+      "category": "ai",
+      "leader": "Demis Hassabis",
+      "watch_person": "Demis Hassabis",
+      "person_name": "Demis Hassabis",
+      "people_lane": true,
+      "title": "بحث درباره تسلط فناوری‌های بزرگ بر استقلال دولت‌ها",
+      "summary": "در این مناظره، Silkie Carlo، Leo Varadkar، Sebastian Mallaby و Michael Gove به این سؤال می‌پردازند که آیا شرکت‌های فناوری بزرگ از دولت‌ها قدرتمندتر شده‌اند. آن‌ها اشاره می‌کنند که Amazon و Microsoft بیش از ۶۰٪ داده‌های ابری دولتی جهان را میزبانی می‌کنند و Alphabet و Meta به‌صورت خودکار گفت‌وگوی سیاسی برای حدود سه میلیارد کاربر را فیلتر می‌سازند. همچنین SpaceX با سرویس Starlink می‌تواند ارتباطات نظامی را به‌صورت یک‌طرفه تغییر دهد و Anthropic استفاده نظامی ایالات متحده از نرم‌افزار خود را مسدود کرده است. این ترکیب از تسلط بر زیرساخت‌های کلیدی و توانایی‌های محتوا‑کنترلی، استقلال دولت‌ها را به‌چالش می‌کشد.",
+      "why_it_matters": "کنترل زیرساخت‌های ابری توسط Amazon و Microsoft مانع از توانایی دولت‌ها برای اعمال مالیات سنگین یا اعمال جریمه‌های مؤثر می‌شود. فیلتر خودکار محتوا توسط Alphabet و Meta می‌تواند نتایج انتخابات را بدون نظارت تغییر دهد، که خطر تضعیف حاکمیت دموکراتیک را به‌وجود می‌آورد. توانایی Starlink در تغییر ارتباطات نظامی و veto Anthropic بر استفاده نظامی از هوش مصنوعی، ریسک‌های امنیتی جدیدی ایجاد می‌کند که دولت‌ها برای مقابله با آن نیاز به ابزارهای قانونی و فنی جدید دارند.",
+      "link": "https://www.youtube.com/watch?v=VG5RQtS3jug",
+      "source_tier": 1,
+      "source_type": "ideas_forum",
+      "source_published_at": "2026-12-19 16:30",
+      "canonical_url": "https://www.youtube.com/watch?v=VG5RQtS3jug",
+      "posted_at": 1797707748
+    },
+    "-1004482051328:2680": {
+      "chat_id": -1004482051328,
+      "message_id": 2680,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "چه می‌شود وقتی هوش مصنوعی 99٪ کار شما را انجام می‌دهد",
+      "summary": "در این ویدیو، Dwarkesh Patel به بررسی پیامدهای استفاده از هوش مصنوعی برای انجام 99٪ کارهای شغلی می‌پردازد. او با مثال‌های مختلف نشان می‌دهد که چه تغییراتی ممکن است در محیط کار رخ دهد. این برنامه در کانال YouTube او منتشر شده و می‌توانید آن را به‌صورت کامل از لینک ارائه‌شده مشاهده کنید.",
+      "description": "Full episode: https://www.youtube.com/watch?v=Em6tbhj9o6A\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "درک تأثیر هوش مصنوعی بر وظایف کاری برای کارمندان و کارفرمایان حیاتی است؛ ممکن است نیاز به بازآموزی مهارت‌ها و بازنگری در ساختارهای سازمانی ایجاد شود. اگر 99٪ کارها توسط ماشین‌ها انجام شود، نقش انسان‌ها به سمت نظارت، خلاقیت و تصمیم‌گیری‌های استراتژیک تغییر می‌کند. این تحول می‌تواند فرصت‌های جدید شغلی ایجاد کند، اما همزمان خطرات بیکاری و نابرابری را نیز به همراه دارد.",
+      "link": "https://www.youtube.com/watch?v=iQrmU_iZ2yo",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "editorial_lane": "voices_perspectives",
+      "source_published_at": "2026-12-16 19:10",
+      "canonical_url": "https://www.youtube.com/watch?v=iQrmU_iZ2yo",
+      "posted_at": 1797707904
     }
   }
 }

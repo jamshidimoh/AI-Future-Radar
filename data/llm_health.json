@@ -2,14 +2,14 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797711506.183,
-      "last_error": "rate_limit",
+      "disabled_until": 1797721557.568,
+      "last_error": "quota",
       "last_success": 0
     },
-    "openrouter:google/gemma-4-31b-it:free": {
+    "groq:openai/gpt-oss-20b": {
       "failures": 1,
-      "disabled_until": 1797711506.183,
-      "last_error": "quota",
+      "disabled_until": 1797724657.289,
+      "last_error": "rate_limit",
       "last_success": 0
     }
   },
@@ -30,12 +30,12 @@
       "last_error": "quota"
     }
   },
-  "updated_at": 1797707906.1834624,
+  "updated_at": 1797721057.2892523,
   "version": 1,
   "telemetry": {
-    "observed_failures": 24,
-    "observed_events": 39,
-    "updated_at": 1797707906.1834624
+    "observed_failures": 35,
+    "observed_events": 64,
+    "updated_at": 1797721057.2892523
   },
   "observed_failures": 0,
   "observed_events": 0

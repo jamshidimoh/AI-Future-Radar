@@ -103,16 +103,19 @@ def _resolve_handle_to_channel_id(handle: str) -> str | None:
     }
     channel_id = None
     session = requests.Session()
-    for url in urls:
-        try:
-            response = session.get(url, timeout=12, headers=headers, allow_redirects=True)
-            if response.status_code >= 400:
+    try:
+        for url in urls:
+            try:
+                response = session.get(url, timeout=12, headers=headers, allow_redirects=True)
+                if response.status_code >= 400:
+                    continue
+                channel_id = _extract_channel_id(response.text)
+                if channel_id:
+                    break
+            except requests.RequestException:
                 continue
-            channel_id = _extract_channel_id(response.text)
-            if channel_id:
-                break
-        except requests.RequestException:
-            continue
+    finally:
+        session.close()
     _handle_to_id_cache[cache_key] = channel_id
     return channel_id
 

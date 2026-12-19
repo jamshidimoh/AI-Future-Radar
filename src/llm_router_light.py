@@ -419,7 +419,6 @@ def _call_litellm(system_prompt,user_content):
     return None,None
 
 def call_llm_with_fallback(system_prompt,user_content,providers=None):
-    global _PRODUCTION_CIRCUIT_OPEN
     canonical_chain = providers is None or isinstance(providers,ProductionQualityChain)
     production_mode = os.getenv("RADAR_PRODUCTION_MODE", "0").strip().lower() in {"1", "true", "yes"}
     with _STATE_LOCK:
@@ -477,7 +476,7 @@ def call_llm_with_fallback(system_prompt,user_content,providers=None):
                 exc_info=True,
             )
         finally:
-            if future.done(): future.cancel()
+            if not future.done(): future.cancel()
     if last_error is not None: raise last_error
     return None,None
 

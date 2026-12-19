@@ -239,11 +239,11 @@ def _source_text(item, max_chars=3500):
         item.get("summary", ""),
         item.get("description", ""),
     ):
-        value = str(value or "").strip()
-        if not value or value in seen:
+        raw_value = str(value or "").strip()
+        if not raw_value or raw_value in seen:
             continue
-        seen.add(value)
-        parts.append(value)
+        seen.add(raw_value)
+        parts.append(raw_value)
     return "\n\n".join(parts)[:max_chars]
 
 
@@ -566,11 +566,11 @@ def _editorial_review(data, *, providers=None):
 def _telemetry_event(item, *, stage, decision, reason_code, details=None, attempt=None):
     try:
         identity = str(item.get("canonical_url") or item.get("link") or item.get("url") or item.get("title") or id(item))
-        trace_id = hashlib.sha1(identity.encode("utf-8", errors="ignore")).hexdigest()[:16]
+        trace_id = hashlib.sha1(identity.encode("utf-8", errors="ignore"), usedforsecurity=False).hexdigest()[:16]
         run_id = str(os.getenv("GITHUB_RUN_ID") or os.getenv("RADAR_RUN_ID") or "local")
-        run_number = os.getenv("GITHUB_RUN_NUMBER") or os.getenv("RADAR_RUN_NUMBER")
+        raw_run_number = os.getenv("GITHUB_RUN_NUMBER") or os.getenv("RADAR_RUN_NUMBER")
         try:
-            run_number = int(run_number) if run_number is not None else None
+            run_number: int | None = int(raw_run_number) if raw_run_number is not None else None
         except (TypeError, ValueError):
             run_number = None
         path = Path(os.getenv("RADAR_REJECTION_TRACE_PATH", "artifacts/rejection_trace/rejection_trace.jsonl"))

@@ -705,7 +705,21 @@ def _install_production_circuit_breaker() -> None:
             if omni_result[0]:
                 return omni_result
 
-        for deployment in model_list:
+        def _invalid_response_penalty(dep: dict) -> int:
+            dep_id = str((dep.get("model_info") or {}).get("id") or "").strip().casefold()
+            if not dep_id:
+                return 0
+            health = _load_health()
+            models = health.get("models") or {}
+            if not isinstance(models, dict):
+                return 0
+            row = next((val for key, val in models.items() if str(key).strip().casefold() == dep_id and isinstance(val, dict)), None)
+            if row and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
+                return 1
+            return 0
+
+        ordered_deployments = sorted(model_list, key=_invalid_response_penalty)
+        for deployment in ordered_deployments:
             result = _try_deployment(deployment)
             if result:
                 return result

@@ -85,6 +85,8 @@ def register_post(store: dict[str, Any], delivery: dict[str, Any], item: dict[st
     ):
         if item.get(key) is not None:
             record[key] = item.get(key)
+    if not record.get("why_it_matters") and item.get("why_important"):
+        record["why_it_matters"] = item.get("why_important")
     source_published_at = item.get("published") or item.get("published_at")
     if source_published_at is not None:
         record["source_published_at"] = source_published_at

@@ -1,27 +1,57 @@
 {
   "models": {
-    "cloudflare-ai:@cf/meta/llama-3.3-70b-instruct-fp8-fast": {
-      "failures": 1,
-      "disabled_until": 1797638400.0,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "cloudflare-ai:@cf/meta/llama-3.1-8b-instruct-fast": {
-      "failures": 1,
-      "disabled_until": 1797638400.0,
-      "last_error": "quota",
-      "last_success": 0
-    },
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797636835.159,
+      "disabled_until": 1797667919.028,
       "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:~z-ai/glm-latest:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:z-ai/glm-5.3:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "failures": 1,
+      "disabled_until": 1797668068.088,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:prime-intellect/intellect-4:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "rate_limit",
       "last_success": 0
     },
     "groq:openai/gpt-oss-20b": {
       "failures": 1,
-      "disabled_until": 1797636358.238,
-      "last_error": "rate_limit",
+      "disabled_until": 1797671470.13,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
+      "failures": 1,
+      "disabled_until": 1797671470.13,
+      "last_error": "invalid_response",
       "last_success": 0
     }
   },
@@ -30,19 +60,14 @@
       "failures": 1,
       "disabled_until": 1797669122.98,
       "last_error": "wallet"
-    },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1797651429.385,
-      "last_error": "quota"
     }
   },
-  "updated_at": 1797636354.1790159,
+  "updated_at": 1797667870.1297252,
   "version": 1,
   "telemetry": {
-    "observed_failures": 24,
-    "observed_events": 38,
-    "updated_at": 1797636354.1790159
+    "observed_failures": 121,
+    "observed_events": 220,
+    "updated_at": 1797667870.1297252
   },
   "observed_failures": 0,
   "observed_events": 0

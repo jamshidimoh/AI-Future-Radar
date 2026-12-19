@@ -238,6 +238,18 @@ def check_before_publish(text: str, source_link: str = "", records: list[dict] |
     if not index.records and not runtime_records:
         return True, "ledger_empty"
 
+    if candidate_url and index.has_url(candidate_url):
+        return False, "canonical_url_already_published"
+    if title_key and index.has_title(title_key):
+        return False, "exact_story_title_already_published"
+    for record in runtime_records:
+        record_url = _canonical_url(record.get("link", ""))
+        if candidate_url and record_url and candidate_url == record_url:
+            return False, "canonical_url_already_published"
+        stored_title = _normalized_title(record.get("title", ""))
+        if title_key and stored_title and title_key == stored_title:
+            return False, "exact_story_title_already_published"
+
     if candidate_people_bootstrap and candidate_person:
         if index.has_people_person(candidate_person):
             return False, "people_bootstrap_person_already_published"
@@ -250,18 +262,6 @@ def check_before_publish(text: str, source_link: str = "", records: list[dict] |
             if stored_person and stored_person.casefold() == candidate_person.casefold():
                 return False, "people_bootstrap_person_already_published"
         return True, "people_bootstrap_baseline"
-
-    if candidate_url and index.has_url(candidate_url):
-        return False, "canonical_url_already_published"
-    if title_key and index.has_title(title_key):
-        return False, "exact_story_title_already_published"
-    for record in runtime_records:
-        record_url = _canonical_url(record.get("link", ""))
-        if candidate_url and record_url and candidate_url == record_url:
-            return False, "canonical_url_already_published"
-        stored_title = _normalized_title(record.get("title", ""))
-        if title_key and stored_title and title_key == stored_title:
-            return False, "exact_story_title_already_published"
 
     semantic_candidate = {"title": candidate_title, "summary": candidate_summary}
     candidates = index.semantic_candidates(semantic_candidate, extra_records=runtime_records, limit=10)

@@ -569,6 +569,15 @@ def _collect_query(q, cutoff):
         statement_origin = "direct" if (direct_post_verified or primary_statement_verified) else ("reported" if reported_statement_verified else "")
         effective_tier = 1 if direct_post_verified else resolve_google_news_tier(source_title, source_href or link)
         content_type = str(q.get("content_type", "news") or "news")
+        # Secondary Google News articles must not inherit an "interview" label
+        # solely from the discovery query metadata.
+        if content_type.casefold() == "interview":
+            if reported_statement_verified:
+                content_type = "reported_statement"
+            elif is_leader_watch:
+                content_type = "leader_signal"
+            else:
+                content_type = "news"
         if str(q.get("leader_format") or "").casefold() == "social_post":
             if direct_post_verified:
                 content_type = "social_post"

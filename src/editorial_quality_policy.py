@@ -22,6 +22,21 @@ LATIN_TOKEN_MAX_CHARS = 64
 # Reject accidental Latin fragments embedded inside Persian words, such as
 # "قابلAttentionی". Official product/model names remain allowed when separated.
 _EMBEDDED_LATIN_RE = re.compile(r"[\u0600-\u06FF][A-Za-z]{4,}[\u0600-\u06FF]")
+# Reject accidental non-Persian/non-Latin script leakage (e.g., Hangul "ر이터ز",
+# CJK, Japanese kana, Cyrillic, Thai, or Devanagari) emitted by multilingual LLMs.
+_DISALLOWED_FOREIGN_SCRIPT_RE = re.compile(
+    r"[\uAC00-\uD7AF\u1100-\u11FF\u3130-\u318F"
+    r"\u4E00-\u9FFF\u3400-\u4DBF"
+    r"\u3040-\u30FF"
+    r"\u0400-\u04FF"
+    r"\u0E00-\u0E7F"
+    r"\u0900-\u097F]"
+)
+_MISTRANSLATED_SCIENTIFIC_UNITS = (
+    "شتاب یک گرامی",
+    "شتاب ۱ گرامی",
+    "شتاب 1 گرامی",
+)
 _BIDI_CONTROLS = "\u202A\u202B\u202C\u202D\u202E\u2066\u2067\u2069\u200E\u200F"
 _LTR_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z0-9._+/#:&'’()\-]*")
 _URL_RE = re.compile(r"https?://[^\s<>\"]+")
@@ -84,6 +99,12 @@ def persian_editorial_naturalness_issues(title: str, summary: str, why_it_matter
         return ["missing_editorial_field"]
 
     issues: list[str] = []
+    combined = " ".join(fields)
+    if has_disallowed_foreign_script(combined):
+        issues.append("disallowed_foreign_script")
+    bad_units = [unit for unit in _MISTRANSLATED_SCIENTIFIC_UNITS if unit in combined]
+    if bad_units:
+        issues.append("mistranslated_scientific_unit:" + "|".join(bad_units[:2]))
     translationese = [pattern for pattern in _TRANSLATIONESE_PATTERNS if pattern in body]
     if sum(body.count(pattern) for pattern in _TRANSLATIONESE_PATTERNS) >= 2:
         issues.append("repeated_translationese:" + "|".join(translationese[:4]))
@@ -262,9 +283,24 @@ def headline_quality_ok(title: str) -> bool:
     return not re.search(r"(.)\1\1\1", value)
 
 
+def has_disallowed_foreign_script(text: str) -> bool:
+    """Return True when text contains unexpected Hangul/CJK/kana/Cyrillic/Thai/Devanagari characters."""
+    return bool(_DISALLOWED_FOREIGN_SCRIPT_RE.search(str(text or "")))
+
+
+def has_mistranslated_scientific_unit(text: str) -> bool:
+    """Return True when text contains a known catastrophic scientific-unit mistranslation."""
+    value = str(text or "")
+    return any(unit in value for unit in _MISTRANSLATED_SCIENTIFIC_UNITS)
+
+
 def terminology_safety_ok(text: str) -> bool:
     value = str(text or "")
     if any(ch in value for ch in _BIDI_CONTROLS):
+        return False
+    if has_disallowed_foreign_script(value):
+        return False
+    if has_mistranslated_scientific_unit(value):
         return False
     if _EMBEDDED_LATIN_RE.search(value):
         return False

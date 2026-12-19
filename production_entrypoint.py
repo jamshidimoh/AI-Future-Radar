@@ -728,6 +728,13 @@ def main(*, skip_education: bool = False) -> int:
     run_number = cadence["run_number"] + 1
     now_tehran = _tehran_now()
     education_due, education_slot = _education_is_due(now_tehran, cadence.get("last_education_slot", ""))
+    last_edu_run = int(cadence.get("last_education_run", 0) or 0)
+    education_lag = max(0, run_number - last_edu_run) if last_edu_run > 0 else 0
+    if education_lag >= 9 and not skip_education:
+        print(f"[WARN] [Education Lag] runs_since_last_education={education_lag} last_education_run={last_edu_run}; forcing education_due=True", flush=True)
+        education_due = True
+        if not education_slot:
+            education_slot = f"recovery:{run_number}"
     if skip_education:
         education_due = False
         education_slot = None

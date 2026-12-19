@@ -1,6 +1,7 @@
 """Generic priority-person and high-value ideas detection for substantive radar signals."""
 from __future__ import annotations
 
+import logging
 import re
 from pathlib import Path
 
@@ -13,6 +14,7 @@ PERSON_ALIASES={"elon musk":("elon musk","musk"),"sam altman":("sam altman","alt
 INTERVIEW_TYPES={"interview","podcast","talk","lecture","fireside","conversation","discussion","q&a"}
 INTERVIEW_TERMS=("interview","podcast","fireside chat","conversation","q&a","keynote q&a","question and answer","speaks with","talks with","in conversation","sit-down","سخنرانی","مصاحبه","پادکست","گفتگو","گفت‌وگو","پرسش و پاسخ")
 MAX_FIELD_CHARS={"title":1200,"summary":4000,"description":4000,"source":600,"content_type":200,"speakers":1200,"speaker":600,"watch_person":600,"leader":600,"key_quote":1600}
+logger = logging.getLogger(__name__)
 ROOT = Path(__file__).resolve().parents[1]
 IDEAS_PATH = ROOT / "config" / "leader_watchlist.yaml"
 PIONEERS_PATH = ROOT / "config" / "pioneers.yaml"
@@ -96,8 +98,8 @@ def matched_priority_people(item, *, text: str | None = None):
                     registry_aliases.append(f"{parts[0]} {parts[-1]}")
                 if any(alias in explicit for alias in registry_aliases) or any(_normalize(alias) in text for alias in registry_aliases):
                     matches.append(normalized_name)
-        except Exception:
-            pass
+        except Exception as exc:
+            logger.debug("Expert registry lookup failed: %s", exc)
     return sorted(set(matches))
 
 def _load_ideas() -> list[dict[str, object]]:

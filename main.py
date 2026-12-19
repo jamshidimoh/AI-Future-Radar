@@ -889,7 +889,7 @@ def main(hooks=None):
     # candidates and cannot bypass source-evidence, Persian QA, editorial, ranking,
     # duplicate or Telegram delivery gates.
     if people_bootstrap_mode:
-        delivered_people = {
+        already_delivered_people = {
             str(name).strip().casefold()
             for name in (people_state.get("delivered_people", []) if isinstance(people_state, dict) else [])
             if str(name).strip()
@@ -898,7 +898,7 @@ def main(hooks=None):
             name
             for name in people_watchlist
             if name.strip().casefold() in TARGETED_AUTHOR_QUERIES
-            and name.strip().casefold() not in delivered_people
+            and name.strip().casefold() not in already_delivered_people
         ]
         if pending_targeted_people:
             targeted_items = fetch_targeted_people_items(pending_targeted_people)

@@ -140,7 +140,7 @@ def _legacy_event_history(signatures):
 
 def _event_payload(item):
     from src.event_identity import event_features
-    data=dict(event_features(item)); data["time"]=data.get("time").isoformat() if data.get("time") else None
+    data=dict(event_features(item)); event_time=data.get("time"); data["time"]=event_time.isoformat() if event_time is not None else None
     for key in ("entities","events","tokens","material"): data[key]=sorted(data.get(key) or [])
     return data
 

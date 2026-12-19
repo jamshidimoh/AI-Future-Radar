@@ -122,7 +122,7 @@ def _contains_any_phrase(text: str, terms: tuple[str, ...]) -> bool:
 
 
 def _parse_feed(url):
-    last_error = None
+    last_error: BaseException | None = None
     for attempt in range(_MAX_RETRIES + 1):
         try:
             response = requests.get(url, timeout=_FEED_TIMEOUT_SECONDS, headers={"User-Agent": "Mozilla/5.0 (compatible; AI-Future-Radar/1.0; +https://github.com/jamshidimoh/AI-Future-Radar)", "Accept": "application/rss+xml, application/xml, text/xml, */*", "Cache-Control": "no-cache"})
@@ -136,7 +136,9 @@ def _parse_feed(url):
             logger.warning("Google News feed parse failed for %s: %s", url, exc, exc_info=True)
             if attempt < _MAX_RETRIES:
                 time.sleep(1.0 + random.uniform(0.1, 0.4))
-    raise last_error
+    if last_error is not None:
+        raise last_error
+    raise RuntimeError(f"Google News feed fetch failed without error details for {url}")
 
 
 def _load_supplemental_queries():
@@ -559,7 +561,7 @@ def _collect_query(q, cutoff):
             content_type=q.get("content_type", "news"),
             source_domain=source_domain, source_author=author,
         ) if q.get("leader_discovery") else None
-        if q.get("leader_discovery") and not classification["accepted"]:
+        if q.get("leader_discovery") and not (classification and classification.get("accepted")):
             print(f"[Leader Discovery Filter] dropped weak signal title={str(title)[:100]}", flush=True); continue
         direct_post_verified = bool(classification and classification.get("direct_post"))
         primary_statement_verified = bool(classification and classification.get("primary_authored_statement"))
@@ -623,9 +625,9 @@ def fetch_google_news_items(queries, max_age_hours=36, max_workers=None, inter_q
         consecutive_failures = 0; deadline = time.monotonic() + budget_seconds
         for q in queries:
             if time.monotonic() >= deadline: break
-            q, items, error = _collect_query(q, cutoff)
+            collected_q, items, error = _collect_query(q, cutoff)
             if error:
-                consecutive_failures += 1; print(f"[WARN] خطا در خواندن Google News برای «{q.get('query','') }»: {error}", flush=True)
+                consecutive_failures += 1; print(f"[WARN] خطا در خواندن Google News برای «{collected_q.get('query','') }»: {error}", flush=True)
                 if consecutive_failures >= _CIRCUIT_BREAK_AFTER: break
             else:
                 consecutive_failures = 0; results.extend(items)

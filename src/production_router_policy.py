@@ -714,7 +714,13 @@ def _install_production_circuit_breaker() -> None:
 
         emergency_fallbacks = []
         if os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER", "0").strip().lower() in {"1", "true", "yes"} and os.getenv("OPENROUTER_API_KEY"):
-            emergency_fallbacks.append(("OpenRouterFreeRouter", router._openrouter_free_router))
+            openrouter_free_fn = getattr(router, "_openrouter_free_router", None)
+            if callable(openrouter_free_fn):
+                emergency_fallbacks.append(("OpenRouterFreeRouter", openrouter_free_fn))
+            else:
+                emergency_fallbacks.append(
+                    ("OpenRouterFreeRouter", lambda sys_prompt, usr_content: router._openrouter(sys_prompt, usr_content, "openrouter/free"))
+                )
         if os.getenv("RADAR_ENABLE_HF_FALLBACK", "0").strip().lower() in {"1", "true", "yes"} and os.getenv("HF_TOKEN"):
             emergency_fallbacks.append(("HuggingFace", router._huggingface))
 

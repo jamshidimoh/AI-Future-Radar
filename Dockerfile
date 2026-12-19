@@ -26,6 +26,6 @@ USER radar
 VOLUME ["/app/data"]
 
 HEALTHCHECK --interval=30m --timeout=10s --start-period=60s \
-    CMD python -c "import pathlib; exit(0 if pathlib.Path('data/publication_state.json').exists() else 0)"
+    CMD python -c "import pathlib; exit(0 if pathlib.Path('data/publication_state.json').exists() else 1)"
 
 CMD ["python", "-u", "scripts/production_with_ranking_audit.py"]

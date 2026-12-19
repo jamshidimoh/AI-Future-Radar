@@ -890,3 +890,27 @@ def test_cloudflare_daily_neuron_quota_is_account_scoped(monkeypatch):
     assert router._failure_class(
         "Cloudflare Workers AI HTTP 403 permission denied"
     ) == "auth"
+
+
+def test_openrouter_free_router_fallback_uses_openrouter_when_helper_absent(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER", "1")
+    monkeypatch.setenv("OPENROUTER_API_KEY", "test-key")
+    monkeypatch.delenv("RADAR_ENABLE_HF_FALLBACK", raising=False)
+    monkeypatch.delattr(router, "_openrouter_free_router", raising=False)
+
+    calls = []
+
+    def fake_openrouter(system_prompt, user_content, model, *, output_mode="native"):
+        calls.append((system_prompt, user_content, model, output_mode))
+        return '{"title":"openrouter-free"}'
+
+    monkeypatch.setattr(router, "_openrouter", fake_openrouter)
+    monkeypatch.setattr(router, "_get_litellm_router", lambda: object())
+    monkeypatch.setattr(router, "_litellm_model_list", lambda: [])
+
+    result, provider = router._call_litellm("system", "user")
+
+    assert result == '{"title":"openrouter-free"}'
+    assert provider == "OpenRouterFreeRouter"
+    assert calls == [("system", "user", "openrouter/free", "native")]

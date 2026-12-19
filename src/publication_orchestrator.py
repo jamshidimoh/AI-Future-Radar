@@ -39,7 +39,7 @@ def _telemetry_event(story: Mapping[str, Any], *, decision: str, reason_code: st
     try:
         identity = str(story.get("canonical_url") or story.get("link") or story.get("url") or story.get("title") or id(story))
         import hashlib
-        trace_id = hashlib.sha1(identity.encode("utf-8", errors="ignore")).hexdigest()[:16]
+        trace_id = hashlib.sha1(identity.encode("utf-8", errors="ignore"), usedforsecurity=False).hexdigest()[:16]
         raw_run_number = os.getenv("GITHUB_RUN_NUMBER") or os.getenv("RADAR_RUN_NUMBER")
         try:
             run_number = int(raw_run_number) if raw_run_number is not None else None

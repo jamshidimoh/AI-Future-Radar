@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797756094,
+  "updated_at": 1797758892,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30738,6 +30738,33 @@
       "source_published_at": "2026-12-14 17:00",
       "canonical_url": "https://www.youtube.com/watch?v=hKb32JAqZwc",
       "posted_at": 1797756093
+    },
+    "-1004482051328:2688": {
+      "chat_id": -1004482051328,
+      "message_id": 2688,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (TIKR.com)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Sam Altman",
+      "watch_person": "Sam Altman",
+      "person_name": "Sam Altman",
+      "people_lane": true,
+      "title": "سام آلتمن: هوش مصنوعی می‌تواند RAM ارزان تولید کند؛ میکرون باید زمان‌بندی را مدنظر داشته باشد",
+      "summary": "سام آلتمن، مدیرعامل OpenAI، در بیانیه‌ای اعلام کرد که پیشرفت‌های هوش مصنوعی می‌توانند تقاضا برای حافظه‌های RAM با ظرفیت بالا و هزینه کم را افزایش دهند و منجر به تولید انبوه RAM ارزان شوند. این اظهارات برای سرمایه‌گذاران میکرون (Micron) مهم است، زیرا تغییرات قیمت و تقاضای حافظه می‌تواند بر ارزش سهام این شرکت تأثیر بگذارد. مقاله TIKR.com این گفت‌وگو را به‌عنوان گزارش خبری منتشر کرد.",
+      "why_it_matters": "اگر هوش مصنوعی بتواند RAM ارزان و در مقیاس بزرگ فراهم کند، هزینه‌های آموزش مدل‌های بزرگ کاهش می‌یابد و دسترسی به فناوری‌های پیشرفته برای شرکت‌ها و پژوهشگران آسان‌تر می‌شود. این تحول می‌تواند تقاضای حافظه را به‌طور قابل‌توجهی افزایش دهد و بازار میکرون را تحت فشار قیمت یا فرصت‌های رشد جدید قرار دهد؛ بنابراین زمان‌بندی تحقق این پیش‌بینی برای تحلیل‌گران مالی و فنی اهمیت دارد.",
+      "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWmxjTGxwbFZfNm9LREJITUdDaERhY2k1SGo4aHJvY3VxQkdhenljS1I3WU9RdGtieWo0OTZTV2xBSldBX1JFSDV3czVzQklHc2tXYVlWNGVfUDcwZGhXNWs4SG1BNjkwaU44ZkpVTkh4MC1kb21xenl5UkczSl9YWkFzZDE5OUx4V0IzR1ZoQkh0NDFmV1BYazNiamlvZFpJYk9VelBEc2ttc1J2OERERFdGTQ?oc=5",
+      "source_name": "TIKR.com",
+      "source_domain": "www.tikr.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-18 23:56",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWmxjTGxwbFZfNm9LREJITUdDaERhY2k1SGo4aHJvY3VxQkdhenljS1I3WU9RdGtieWo0OTZTV2xBSldBX1JFSDV3czVzQklHc2tXYVlWNGVfUDcwZGhXNWs4SG1BNjkwaU44ZkpVTkh4MC1kb21xenl5UkczSl9YWkFzZDE5OUx4V0IzR1ZoQkh0NDFmV1BYazNiamlvZFpJYk9VelBEc2ttc1J2OERERFdGTQ?oc=5",
+      "posted_at": 1797758844
     }
   }
 }

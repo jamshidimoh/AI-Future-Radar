@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797760832,
+  "updated_at": 1797774891,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30792,6 +30792,59 @@
       "source_published_at": "2026-12-20 09:29",
       "discovery_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd2xxUkpGNkVrX1U2YnRiRUw3dlBndWpmdkFBaFRzcDF1Mzl5UXJpdWk3UVdTbm1PNlFkUFZRRXdsQmUzckNXOVpyWG8tNVVURFk3OWlZeWFYTTl0bUNEaHRxbzRvbzRfaXlwdy1WWTBPZ3JPWi1nNV8tRTU1UTdRU1Bya0RHZlJKWjJQVElmV0c?oc=5",
       "posted_at": 1797760764
+    },
+    "-1004482051328:2690": {
+      "chat_id": -1004482051328,
+      "message_id": 2690,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Bitcoin Foundation)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Dario Amodei",
+      "watch_person": "Dario Amodei",
+      "person_name": "Dario Amodei",
+      "people_lane": true,
+      "title": "Dario Amodei پیش‌بینی می‌کند AGI و سامانه‌های هوش مصنوعی خودمختار تا سال ۲۰۲۷",
+      "summary": "Dario Amodei، پژوهشگر برجستهٔ هوش مصنوعی، اعلام کرد که هوش عمومی مصنوعی (AGI) و سامانه‌های کاملاً خودمختار هوش مصنوعی تا سال ۲۰۲۷ به‌وجود خواهند آمد. این پیش‌بینی توسط Bitcoin Foundation در خبرهای Google News منتشر شد. این اظهارنظر یک چارچوب زمانی مشخص برای توسعهٔ پیشرفتهٔ هوش مصنوعی ارائه می‌دهد.",
+      "why_it_matters": "تعیین یک زمان‌سقف نزدیک برای رسیدن به AGI می‌تواند برنامه‌ریزی‌های پژوهشی، سرمایه‌گذاری‌ها و سیاست‌گذاری‌های مرتبط با هوش مصنوعی را تحت تأثیر قرار دهد. اگر این پیش‌بینی صحیح باشد، صنایع مختلف ممکن است به سرعت با سامانه‌های خودمختار جدید سازگار شوند. همچنین، این موضوع بحث‌های اخلاقی و امنیتی پیرامون هوش عمومی را تشدید می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQnUtdGFEeld3TXd5YVpscTBPenJqb2ZoZU51V1ZpNVlBR1ZKVDVVVWJmTjJaa3R0RXNWTG9PWVVTdU0wbFB3QWxzcUFOektFMmpVc0xndE1IMG5xakJZeGN5NFAwaHZ2ODRKcVVOQmFJSFgxREZxNW5yZVRXTWxHXzZOYVRNSS1CUnlFbnRvT3BMX1pDTHFjdHU0cVpKblk?oc=5",
+      "source_name": "Bitcoin Foundation",
+      "source_domain": "bitcoinfoundation.org",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-17 13:20",
+      "discovery_url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOQnUtdGFEeld3TXd5YVpscTBPenJqb2ZoZU51V1ZpNVlBR1ZKVDVVVWJmTjJaa3R0RXNWTG9PWVVTdU0wbFB3QWxzcUFOektFMmpVc0xndE1IMG5xakJZeGN5NFAwaHZ2ODRKcVVOQmFJSFgxREZxNW5yZVRXTWxHXzZOYVRNSS1CUnlFbnRvT3BMX1pDTHFjdHU0cVpKblk?oc=5",
+      "posted_at": 1797774819
+    },
+    "-1004482051328:2691": {
+      "chat_id": -1004482051328,
+      "message_id": 2691,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (WIRED)",
+      "content_type": "leader_signal",
+      "category": "future",
+      "leader": "Timnit Gebru",
+      "watch_person": "Timnit Gebru",
+      "title": "تیم‌نیت گِبرو: همهٔ سخنان ترس‌انگیز دربارهٔ هوش مصنوعی برای حواس‌پرتی است",
+      "summary": "در مقاله WIRED، تیم‌نیت گِبرو، یکی از منتقدان برجستهٔ هوش مصنوعی، اظهار می‌کند که تمام سخنان ترس‌انگیز دربارهٔ هوش مصنوعی صرفاً برای حواس‌پرتی عمومی طراحی شده‌اند. او معتقد است که این گفتارهای ترس‌ناک به جای تمرکز بر مسائل واقعی، توجه را از چالش‌های واقعی دور می‌کند. این دیدگاه او در میان منتقدان AI مطرح شده است.",
+      "why_it_matters": "اگر تصمیم‌گیرندگان بر روی این حواس‌پرتی تمرکز کنند، ممکن است منابع به مسائل غیر واقعی اختصاص یابد. این می‌تواند توسعه فناوری‌های مفید را کند کند. درک این استراتژی کمک می‌کند تا سیاستگذاران بر پایه شواهد تصمیم بگیرند.",
+      "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSjdTVG8yWDJoeFUwSkhCRGZLU3hNWWpiVzFEQWFWWTF4MUViSHlGTTBuNllZaGdGQ3ZVQWVSSmhua3dRS3U2M3Rsc0V1WEVSWUVFX2VObUlXMlV1MXAyaHNiSG9SdW1vUC1vX0JaVjBla1dIaDU4dFBPa29lMVN3WjFYZ1pJNkpDb3ZsODIxQ0h3b2pCeG5EY1d2LVFURGMxTzU3ZVJn?oc=5",
+      "source_name": "WIRED",
+      "source_domain": "www.wired.com",
+      "source_tier": 2,
+      "source_type": "news_aggregator",
+      "editorial_lane": "voices_perspectives",
+      "source_published_at": "2026-09-11 07:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOSjdTVG8yWDJoeFUwSkhCRGZLU3hNWWpiVzFEQWFWWTF4MUViSHlGTTBuNllZaGdGQ3ZVQWVSSmhua3dRS3U2M3Rsc0V1WEVSWUVFX2VObUlXMlV1MXAyaHNiSG9SdW1vUC1vX0JaVjBla1dIaDU4dFBPa29lMVN3WjFYZ1pJNkpDb3ZsODIxQ0h3b2pCeG5EY1d2LVFURGMxTzU3ZVJn?oc=5",
+      "posted_at": 1797774890
     }
   }
 }

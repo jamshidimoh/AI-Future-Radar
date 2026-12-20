@@ -32,14 +32,14 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 90.41
-      verified_at: '2026-12-19T09:12:47.901884+00:00'
+      catalog_score: 90.37
+      verified_at: '2026-12-20T09:22:20.775377+00:00'
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 95
-      task_fit: 96
+      base_quality: 95.0
+      task_fit: 96.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 4
       tier: frontier
@@ -49,14 +49,14 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 91
-      task_fit: 93
+      base_quality: 91.0
+      task_fit: 93.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 8
       health: healthy
       health_score: 100
-      catalog_score: 84.988
-      verified_at: '2026-12-19T09:12:47.901762+00:00'
+      catalog_score: 84.948
+      verified_at: '2026-12-20T09:22:20.775303+00:00'
       tier: strong
       notes: 1M ctx, tools, verified Dec 2026
     - id: minimax/minimax-m3.1-flash:free
@@ -129,28 +129,28 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 90
-      task_fit: 92
+      base_quality: 90.0
+      task_fit: 92.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 9
       health: healthy
       health_score: 100
-      catalog_score: 80.129
-      verified_at: '2026-12-19T09:12:47.901918+00:00'
+      catalog_score: 80.089
+      verified_at: '2026-12-20T09:22:20.775398+00:00'
       tier: strong
     - id: z-ai/glm-5.3:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 97
-      task_fit: 98
+      base_quality: 97.0
+      task_fit: 98.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 2
       health: healthy
       health_score: 100
-      catalog_score: 80.1
-      verified_at: '2026-12-19T09:12:47.901936+00:00'
+      catalog_score: 80.059
+      verified_at: '2026-12-20T09:22:20.775408+00:00'
       tier: frontier
       notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
     - id: qwen/qwen3.8-27b:free
@@ -193,32 +193,6 @@ registry:
       health_score: 100
       catalog_score: 67.531
       verified_at: '2026-10-13T10:35:48.944770+00:00'
-    - id: ~recursive/flint-latest:free
-      free: true
-      chat_capable: true
-      json_capable: true
-      response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
-      health: healthy
-      health_score: 100
-      catalog_score: 67.343
-      verified_at: '2026-12-19T09:12:47.901810+00:00'
-    - id: recursive/flint-v1.1:free
-      free: true
-      chat_capable: true
-      json_capable: true
-      response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
-      health: healthy
-      health_score: 100
-      catalog_score: 67.341
-      verified_at: '2026-12-19T09:12:47.901829+00:00'
     - id: nex-agi/nex-n2.5-mini:free
       free: true
       chat_capable: true
@@ -245,6 +219,32 @@ registry:
       health_score: 100
       catalog_score: 67.335
       verified_at: '2026-09-25T08:49:26.651142+00:00'
+    - id: ~recursive/flint-latest:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 55.0
+      task_fit: 60.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 67.303
+      verified_at: '2026-12-20T09:22:20.775332+00:00'
+    - id: recursive/flint-v1.1:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 55.0
+      task_fit: 60.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 67.301
+      verified_at: '2026-12-20T09:22:20.775343+00:00'
     - id: xingchen-agi/xing4.0-29b-a4b:free
       free: true
       chat_capable: true
@@ -291,12 +291,12 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 88
-      task_fit: 95
+      base_quality: 88.0
+      task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 62.209
-      verified_at: '2026-12-19T09:12:47.901984+00:00'
+      catalog_score: 62.169
+      verified_at: '2026-12-20T09:22:20.775435+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Fast MoE multilingual model, 262K ctx
@@ -306,26 +306,26 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 91
-      task_fit: 98
+      base_quality: 91.0
+      task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 62.173
-      verified_at: '2026-12-19T09:12:47.902000+00:00'
+      catalog_score: 62.132
+      verified_at: '2026-12-20T09:22:20.775444+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Strong multilingual/Persian instruction following, 262K ctx
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 61.705
-      verified_at: '2026-12-19T09:12:47.901863+00:00'
+      catalog_score: 61.664
+      verified_at: '2026-12-20T09:22:20.775364+00:00'
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55
-      task_fit: 50
+      base_quality: 55.0
+      task_fit: 50.0
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
       tier: compact
@@ -618,4 +618,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-20T08:15:00+00:00'
+  last_refresh: '2026-12-20T09:22:20.775481+00:00'

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797758892,
+  "updated_at": 1797760832,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -30765,6 +30765,33 @@
       "source_published_at": "2026-12-18 23:56",
       "discovery_url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxNWmxjTGxwbFZfNm9LREJITUdDaERhY2k1SGo4aHJvY3VxQkdhenljS1I3WU9RdGtieWo0OTZTV2xBSldBX1JFSDV3czVzQklHc2tXYVlWNGVfUDcwZGhXNWs4SG1BNjkwaU44ZkpVTkh4MC1kb21xenl5UkczSl9YWkFzZDE5OUx4V0IzR1ZoQkh0NDFmV1BYazNiamlvZFpJYk9VelBEc2ttc1J2OERERFdGTQ?oc=5",
       "posted_at": 1797758844
+    },
+    "-1004482051328:2689": {
+      "chat_id": -1004482051328,
+      "message_id": 2689,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Crypto Briefing)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "Elon Musk هشدار می‌دهد: بدهی AI به 4.8 trillion دلار می‌رسد و تعهدات سه‌گانه می‌شوند",
+      "summary": "Elon Musk هشدار داد که بدهی‌های مرتبط با هوش مصنوعی ممکن است به 4.8 تریلیون دلار برسد و تعهدات در حال سه‌گانه شدن هستند. او این نکته را در گزارش Crypto Briefing مطرح کرد. این آمار نشان می‌دهد که حجم بدهی در حوزه AI به سرعت در حال افزایش است.",
+      "why_it_matters": "اگر بدهی‌های AI به 4.8 تریلیون دلار برسد، فشار بر بازارهای مالی افزایش می‌یابد و سرمایه‌گذاری در پروژه‌های جدید AI محدود می‌شود. سه‌گانه شدن تعهدات نشان می‌دهد که مدل‌های مالی فعلی پایدار نیستند. این وضعیت نیازمند نظارت دقیق‌تر و مدیریت ریسک در بخش AI است.",
+      "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd2xxUkpGNkVrX1U2YnRiRUw3dlBndWpmdkFBaFRzcDF1Mzl5UXJpdWk3UVdTbm1PNlFkUFZRRXdsQmUzckNXOVpyWG8tNVVURFk3OWlZeWFYTTl0bUNEaHRxbzRvbzRfaXlwdy1WWTBPZ3JPWi1nNV8tRTU1UTdRU1Bya0RHZlJKWjJQVElmV0c?oc=5",
+      "source_name": "Crypto Briefing",
+      "source_domain": "cryptobriefing.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-20 09:29",
+      "discovery_url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxNd2xxUkpGNkVrX1U2YnRiRUw3dlBndWpmdkFBaFRzcDF1Mzl5UXJpdWk3UVdTbm1PNlFkUFZRRXdsQmUzckNXOVpyWG8tNVVURFk3OWlZeWFYTTl0bUNEaHRxbzRvbzRfaXlwdy1WWTBPZ3JPWi1nNV8tRTU1UTdRU1Bya0RHZlJKWjJQVElmV0c?oc=5",
+      "posted_at": 1797760764
     }
   }
 }

@@ -58,6 +58,10 @@ PRIMARY_DOMAINS = {
     "nist.gov", "csrc.nist.gov", "airc.nist.gov", "developers.google.com", "ai.google.dev",
     "hai.stanford.edu", "oecd.org", "iso.org", "ieee.org", "anthropic.com", "alignment.anthropic.com", "openai.com",
     "deepmind.google", "research.google", "microsoft.com", "ibm.com", "nvidia.com",
+    # Reviewed official university course domains already listed in MAINTAINED_CURRENT_DOMAINS
+    # and VERIFIED_SOURCE_YEAR_OVERRIDES so university-backed lessons (e.g. Lesson 2) pass
+    # the authoritative current source check.
+    "unibo.it", "fau.tv", "rl.uni-freiburg.de", "math.lmu.de", "algo.cs.ox.ac.uk", "uni-mannheim.de",
 }
 
 # Explicitly reviewed against current official documentation on 2026-10-13.

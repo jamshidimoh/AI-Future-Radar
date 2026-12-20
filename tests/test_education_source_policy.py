@@ -170,3 +170,25 @@ def test_vibe_coding_reference_has_explicit_reviewed_year_override():
     )
     assert result["current"] is True
     assert result["year"] == 2025
+
+
+def test_reviewed_university_sources_pass_authoritative_current_gate():
+    sources = [
+        {
+            "name": "FAU Artificial Intelligence I WS26/27",
+            "url": "https://www.fau.tv/series/artificial-intelligence-i-ws2627-w26",
+            "current_verified": True,
+            "current_status": "dated_current",
+            "year": 2026,
+        },
+        {
+            "name": "University of Bologna Fundamentals of AI 2026/27",
+            "url": "https://www.unibo.it/en/study/course-units-transferable-skills-moocs/course-unit-catalogue/course-unit/2026/542775",
+            "current_verified": True,
+            "current_status": "dated_current",
+            "year": 2026,
+        },
+    ]
+    ok, valid, reason = validate_current_sources(sources)
+    assert ok is True, reason
+    assert len(valid) == 2

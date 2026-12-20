@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "config" / "free_model_registry.yaml"
 RUNTIME_REGISTRY_PATH = ROOT / "artifacts" / "free_model_registry.runtime.yaml"
 
-_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "nararouter": 2, "openrouter": 3, "kiraai": 4, "huggingface": 5}
+_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "cerebras": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
 _BLOCKED_OPENROUTER_IDS = {
     "openrouter/free",
     "openrouter/auto",
@@ -61,8 +61,18 @@ def _provider_runtime_available(provider: dict) -> bool:
     return provider.get("credential_valid") is not False
 
 
+def is_explicitly_free_openrouter_model(model_id: str) -> bool:
+    """Strict $0 guard: OpenRouter models must carry an explicit ':free' suffix."""
+    return str(model_id or "").strip().casefold().endswith(":free")
+
+
 def _blocked_model_id(family: str, model_id: str) -> bool:
-    return family == "openrouter" and model_id.strip().casefold() in _BLOCKED_OPENROUTER_IDS
+    if family != "openrouter":
+        return False
+    normalized = model_id.strip().casefold()
+    if normalized in _BLOCKED_OPENROUTER_IDS:
+        return True
+    return not is_explicitly_free_openrouter_model(normalized)
 
 
 def _quality_score(model: dict) -> float:
@@ -95,9 +105,11 @@ def canonical_entries() -> list[dict]:
         family = str(provider.get("family", "")).strip().lower()
         credential_env = provider.get("credential_env")
         account_id_env = provider.get("account_id_env")
+        free_tier_confirm_env = provider.get("free_tier_confirm_env")
         if (
             not _credential_available(credential_env)
             or (account_id_env and not _credential_available(account_id_env))
+            or (free_tier_confirm_env and os.getenv(str(free_tier_confirm_env).strip(), "0").strip() != "1")
             or not _provider_runtime_available(provider)
         ):
             continue
@@ -142,7 +154,7 @@ def canonical_entries() -> list[dict]:
         score = _quality_score(candidate)
         if score < 50:
             continue
-        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
+        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "cerebras": "CEREBRAS_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
         if not _credential_available(env_name):
             continue
         row = dict(candidate)
@@ -219,7 +231,7 @@ def _litellm_model_name(entry: dict) -> str:
         return f"openrouter/{model_id}"
     if family == "groq":
         return f"groq/{model_id}"
-    if family in {"kiraai", "cloudflare-ai"}:
+    if family in {"kiraai", "cloudflare-ai", "cerebras"}:
         return f"openai/{model_id}"
     raise ValueError(f"Unsupported LiteLLM provider family: {family}")
 
@@ -253,6 +265,11 @@ def build_litellm_model_list() -> list[dict]:
                 f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
             )
             params["timeout"] = 12
+        elif entry.get("family") == "cerebras":
+            if os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
+                continue
+            params["api_base"] = "https://api.cerebras.ai/v1"
+            params["timeout"] = 10
         rows.append({
             "model_name": "",
             "litellm_params": params,
@@ -290,6 +307,8 @@ def build_production_chain(router):
             fn = lambda sp, uc, m=model_id: _kiraai_call(router, sp, uc, m)
         elif family == "cloudflare-ai":
             fn = lambda sp, uc, m=model_id: router._cloudflare_ai(sp, uc, m)
+        elif family == "cerebras":
+            fn = lambda sp, uc, m=model_id: router._cerebras(sp, uc, m)
         else:
             continue
         display_family = {
@@ -297,6 +316,7 @@ def build_production_chain(router):
             "kiraai": "KiraAI",
             "groq": "Groq",
             "cloudflare-ai": "Cloudflare-AI",
+            "cerebras": "Cerebras",
         }.get(family, family.title())
         chain.append((f"{display_family}:{model_id}", fn))
 

@@ -1,6 +1,6 @@
 registry:
   schema_version: 5
-  policy_version: '2026-09-09'
+  policy_version: '2026-12-19'
   refresh_hours: 12
   stale_after_hours: 48
   max_runtime_candidates: 18
@@ -38,23 +38,27 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
+      base_quality: 95
+      task_fit: 96
+      quality_evidence: openrouter-free-catalog-dec-2026
+      priority: 4
+      tier: frontier
+      notes: 120B total / 12B active MoE, 1M ctx, JSON/tools
     - id: prime-intellect/intellect-4:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
+      base_quality: 91
+      task_fit: 93
+      quality_evidence: openrouter-free-catalog-dec-2026
+      priority: 8
       health: healthy
       health_score: 100
       catalog_score: 84.988
       verified_at: '2026-12-19T09:12:47.901762+00:00'
+      tier: strong
+      notes: 1M ctx, tools, verified Dec 2026
     - id: minimax/minimax-m3.1-flash:free
       free: true
       chat_capable: true
@@ -125,32 +129,44 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
+      base_quality: 90
+      task_fit: 92
+      quality_evidence: openrouter-free-catalog-dec-2026
+      priority: 9
       health: healthy
       health_score: 100
       catalog_score: 80.129
       verified_at: '2026-12-19T09:12:47.901918+00:00'
+      tier: strong
     - id: z-ai/glm-5.3:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
+      base_quality: 97
+      task_fit: 98
+      quality_evidence: openrouter-free-catalog-dec-2026
+      priority: 2
       health: healthy
       health_score: 100
       catalog_score: 80.1
       verified_at: '2026-12-19T09:12:47.901936+00:00'
+      tier: frontier
+      notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
     - id: qwen/qwen3.8-27b:free
       health: healthy
       health_score: 100
       catalog_score: 73.929
       verified_at: '2026-10-05T10:27:02.197452+00:00'
+      priority: 10
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: false
+      base_quality: 89
+      task_fit: 95
+      quality_evidence: openrouter-free-catalog-dec-2026
+      tier: strong
     - id: dots-studio/dots-3-note-preview:free
       health: healthy
       health_score: 100
@@ -242,7 +258,7 @@ registry:
       health_score: 100
       catalog_score: 67.013
       verified_at: '2026-11-10T11:11:55.152688+00:00'
-    - priority: 2
+    - priority: 3
       id: nvidia/nemotron-3-super-120b-a12b:free
       free: true
       chat_capable: true
@@ -254,6 +270,8 @@ registry:
       health_score: 100
       catalog_score: 66.812
       verified_at: '2026-10-27T08:59:39.807805+00:00'
+      quality_evidence: openrouter-free-catalog-capability
+      tier: frontier
     - id: recursive/flint-v1.0:free
       health: healthy
       health_score: 100
@@ -267,32 +285,36 @@ registry:
       task_fit: 60.0
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
-    - priority: 8
+    - priority: 11
       id: google/gemma-4-26b-a4b-it:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 88.0
-      task_fit: 95.0
+      base_quality: 88
+      task_fit: 95
       health: healthy
       health_score: 100
       catalog_score: 62.209
       verified_at: '2026-12-19T09:12:47.901984+00:00'
-      quality_evidence: openrouter-free-catalog-capability
-    - priority: 6
+      quality_evidence: openrouter-free-catalog-dec-2026
+      tier: strong
+      notes: Fast MoE multilingual model, 262K ctx
+    - priority: 7
       id: google/gemma-4-31b-it:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 91.0
-      task_fit: 98.0
+      base_quality: 91
+      task_fit: 98
       health: healthy
       health_score: 100
       catalog_score: 62.173
       verified_at: '2026-12-19T09:12:47.902000+00:00'
-      quality_evidence: openrouter-free-catalog-capability
+      quality_evidence: openrouter-free-catalog-dec-2026
+      tier: strong
+      notes: Strong multilingual/Persian instruction following, 262K ctx
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
@@ -302,10 +324,12 @@ registry:
       chat_capable: true
       json_capable: true
       response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
+      base_quality: 55
+      task_fit: 50
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
+      tier: compact
+      notes: Small 1.7B model kept below frontier/strong models to reduce invalid_response
     - id: liquid/lfm-2.5-2.6b:free
       health: healthy
       health_score: 100
@@ -319,6 +343,8 @@ registry:
       response_format: false
       base_quality: 98
       task_fit: 94
+      quality_evidence: openrouter-free-catalog-capability
+      tier: frontier
     - priority: 5
       id: openai/gpt-oss-120b:free
       free: true
@@ -327,7 +353,9 @@ registry:
       response_format: true
       base_quality: 94
       task_fit: 97
-    - priority: 7
+      quality_evidence: openrouter-free-catalog-capability
+      tier: frontier
+    - priority: 6
       id: qwen/qwen3-next-80b-a3b-instruct:free
       free: true
       chat_capable: true
@@ -335,7 +363,9 @@ registry:
       response_format: true
       base_quality: 92
       task_fit: 97
-    - priority: 11
+      quality_evidence: openrouter-free-catalog-capability
+      tier: strong
+    - priority: 12
       id: openai/gpt-oss-20b:free
       free: true
       chat_capable: true
@@ -343,7 +373,9 @@ registry:
       response_format: true
       base_quality: 84
       task_fit: 91
-    - priority: 9
+      quality_evidence: openrouter-free-catalog-capability
+      tier: mid
+    - priority: 13
       id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
       free: true
       chat_capable: true
@@ -351,6 +383,21 @@ registry:
       response_format: false
       base_quality: 82
       task_fit: 90
+      quality_evidence: openrouter-free-catalog-capability
+      tier: mid
+    - id: nvidia/nemotron-3.5-lightning:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 80
+      task_fit: 86
+      quality_evidence: openrouter-free-catalog-dec-2026
+      priority: 14
+      health: healthy
+      health_score: 100
+      tier: mid
+      notes: 30B total / 3B active MoE, 1M ctx, verified Dec 2026
   - family: groq
     credential_env: GROQ_API_KEY
     pricing_mode: free-plan
@@ -493,10 +540,37 @@ registry:
       base_quality: 72
       task_fit: 82
       quality_evidence: independent
+  - family: cerebras
+    credential_env: CEREBRAS_API_KEY
+    free_tier_confirm_env: CEREBRAS_FREE_TIER_CONFIRMED
+    pricing_mode: free-trial-confirmed
+    notes: Optional OpenAI-compatible lane; activates ONLY when CEREBRAS_API_KEY is
+      set and CEREBRAS_FREE_TIER_CONFIRMED=1
+    models:
+    - priority: 1
+      id: qwen-3.8-27b
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 91
+      task_fit: 95
+      quality_evidence: cerebras-free-tier-docs-dec-2026
+      tier: strong
+    - priority: 2
+      id: gpt-oss-120b
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 94
+      task_fit: 97
+      quality_evidence: cerebras-free-tier-docs-dec-2026
+      tier: frontier
   - family: huggingface
     credential_env: HF_TOKEN
     pricing_mode: monthly-credit-only
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-19T09:12:47.902062+00:00'
+  last_refresh: '2026-12-19T23:15:00+00:00'

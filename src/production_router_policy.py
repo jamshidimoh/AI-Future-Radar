@@ -46,6 +46,7 @@ _OPENROUTER_FREE_BLOCKED_UNTIL = 0.0
 _OPENROUTER_DISABLED_NAMESPACES: set[str] = set()
 _OMNIROUTE_CIRCUIT_RETRY_AT = 0.0
 _OMNIROUTE_CIRCUIT_FAILURES = 0
+_LAST_HEALTHY_DEPLOYMENT: str | None = None
 
 _PROVIDER_QUOTA_PATTERNS = re.compile(r"(?:free-models-per-day|daily free allocation.{0,80}neurons?|x-ratelimit-(?:remaining|reset).*?(?:0|quota)|account[_ -]?limit|daily[_ -]?quota|quota.*(?:exhaust|deplet)|(?:requests?|tokens?)/(?:day|daily)|provider.*(?:quota|limit)|\bTPD\b|tokens?\s+per\s+day|requests?\s+per\s+day|insufficient.*(?:credit|balance))", re.IGNORECASE)
 # NaraRouter's telegram_required response is an account-level access block,
@@ -314,6 +315,7 @@ _OMNIROUTE_PROVIDER_LABELS = {
     "anyapi": "AnyAPI",
     "api-airforce": "API Airforce",
     "cloudflare-ai": "Cloudflare AI",
+    "cerebras": "Cerebras",
     "huggingface": "HuggingFace",
     "hf": "HuggingFace",
     "kiraai": "KiraAI",
@@ -462,6 +464,37 @@ def _omniroute_call(system_prompt, user_content):
         return None, None
 
 
+def rank_deployments_for_runtime(
+    model_list: list[dict],
+    *,
+    health: dict | None = None,
+    sticky_id: str | None = None,
+) -> list[dict]:
+    """Order deployments by live health and sticky healthy-model fast path.
+
+    Loads/consumes health once per call (avoiding repeated disk reads inside
+    sort keys), demotes models whose last_error is ``invalid_response``, and
+    tries the last healthy deployment first within a run when it is still clean.
+    """
+    health_data = health if isinstance(health, dict) else _load_health()
+    models = health_data.get("models") if isinstance(health_data, dict) else None
+    invalid_ids: set[str] = set()
+    if isinstance(models, dict):
+        for key, row in models.items():
+            if isinstance(row, dict) and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
+                invalid_ids.add(str(key).strip().casefold())
+    sticky_norm = str(sticky_id or "").strip().casefold()
+
+    def _sort_key(item: tuple[int, dict]) -> tuple[int, int, int]:
+        idx, dep = item
+        dep_id = str((dep.get("model_info") or {}).get("id") or "").strip().casefold()
+        invalid_penalty = 1 if dep_id and dep_id in invalid_ids else 0
+        sticky_penalty = 0 if (sticky_norm and dep_id == sticky_norm and invalid_penalty == 0) else 1
+        return (invalid_penalty, sticky_penalty, idx)
+
+    return [dep for _, dep in sorted(enumerate(model_list or []), key=_sort_key)]
+
+
 def _install_production_circuit_breaker() -> None:
     if getattr(router, "_PRODUCTION_CIRCUIT_BREAKER_INSTALLED", False):
         return
@@ -481,7 +514,7 @@ def _install_production_circuit_breaker() -> None:
 
         def _try_deployment(deployment):
             nonlocal attempts, last_error
-            global _OPENROUTER_FREE_BLOCKED_UNTIL
+            global _OPENROUTER_FREE_BLOCKED_UNTIL, _LAST_HEALTHY_DEPLOYMENT
             deployment_id = deployment["model_info"]["id"]
             family = router._provider_family(deployment_id)
             namespace = _openrouter_namespace(deployment_id)
@@ -533,9 +566,12 @@ def _install_production_circuit_breaker() -> None:
                 if not content:
                     raise ValueError("LLM response has no content")
                 selected = str(getattr(response, "model", deployment_id))
+                _LAST_HEALTHY_DEPLOYMENT = deployment_id
                 print(f"[Production Circuit] success={deployment_id} model={selected} attempts={attempts}", flush=True)
                 return content, deployment_id
             except Exception as exc:
+                if deployment_id == _LAST_HEALTHY_DEPLOYMENT:
+                    _LAST_HEALTHY_DEPLOYMENT = None
                 last_error = exc
                 message = str(exc)
                 reason = router._failure_class(message)
@@ -705,20 +741,10 @@ def _install_production_circuit_breaker() -> None:
             if omni_result[0]:
                 return omni_result
 
-        def _invalid_response_penalty(dep: dict) -> int:
-            dep_id = str((dep.get("model_info") or {}).get("id") or "").strip().casefold()
-            if not dep_id:
-                return 0
-            health = _load_health()
-            models = health.get("models") or {}
-            if not isinstance(models, dict):
-                return 0
-            row = next((val for key, val in models.items() if str(key).strip().casefold() == dep_id and isinstance(val, dict)), None)
-            if row and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
-                return 1
-            return 0
-
-        ordered_deployments = sorted(model_list, key=_invalid_response_penalty)
+        ordered_deployments = rank_deployments_for_runtime(
+            model_list,
+            sticky_id=_LAST_HEALTHY_DEPLOYMENT,
+        )
         for deployment in ordered_deployments:
             result = _try_deployment(deployment)
             if result:
@@ -789,8 +815,10 @@ def _install_production_circuit_breaker() -> None:
 
 
 def apply() -> None:
+    global _LAST_HEALTHY_DEPLOYMENT
     if getattr(router, "_PRODUCTION_POLICY_APPLIED", False):
         return
+    _LAST_HEALTHY_DEPLOYMENT = None
     chain = build_production_chain(router)
     if not chain:
         raise RuntimeError("Production model registry produced an empty provider chain")

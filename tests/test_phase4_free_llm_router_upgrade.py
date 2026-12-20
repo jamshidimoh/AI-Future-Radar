@@ -25,6 +25,7 @@ def _reset(monkeypatch):
     policy._OMNIROUTE_CIRCUIT_FAILURES = 0
     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
+    monkeypatch.delenv("GITHUB_MODELS_TOKEN", raising=False)
     monkeypatch.delenv("CEREBRAS_API_KEY", raising=False)
     monkeypatch.delenv("CEREBRAS_FREE_TIER_CONFIRMED", raising=False)
     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
@@ -151,20 +152,17 @@ def test_sticky_healthy_model_fast_path_reuses_and_clears_on_failure(monkeypatch
     monkeypatch.setattr(router, "_litellm_model_list", lambda: deployments)
     monkeypatch.setattr(policy, "_load_health", lambda: {"models": {}, "providers": {}})
 
-    # First call fails model-a, succeeds model-b -> records sticky model-b.
     res1, prov1 = router._call_litellm("s", "u")
     assert res1 == '{"ok":true}'
     assert prov1 == "groq:model-b"
     assert policy._LAST_HEALTHY_DEPLOYMENT == "groq:model-b"
 
-    # Second call tries sticky model-b FIRST without retrying model-a.
     calls.clear()
     res2, prov2 = router._call_litellm("s", "u")
     assert res2 == '{"ok":true}'
     assert prov2 == "groq:model-b"
     assert calls == ["radar-production-2"]
 
-    # Third call: model-b fails -> clears sticky and falls through to model-c.
     fail_b = True
     calls.clear()
     res3, prov3 = router._call_litellm("s", "u")
@@ -174,28 +172,38 @@ def test_sticky_healthy_model_fast_path_reuses_and_clears_on_failure(monkeypatch
     assert calls[0] == "radar-production-2"
 
 
-def test_cerebras_is_opt_in_and_requires_free_tier_confirmation(monkeypatch):
+def test_cerebras_is_completely_removed_and_not_configured(monkeypatch):
     _reset(monkeypatch)
-    # Without key or confirmation -> absent
-    assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
-
-    # With key ONLY (unconfirmed) -> still blocked
     monkeypatch.setenv("CEREBRAS_API_KEY", "test-cerebras")
+    monkeypatch.setenv("CEREBRAS_FREE_TIER_CONFIRMED", "1")
+    data = yaml.safe_load(registry.REGISTRY_PATH.read_text(encoding="utf-8"))
+    families = {p.get("family") for p in data["registry"]["providers"]}
+    assert "cerebras" not in families
+    assert "cerebras" not in registry._PROVIDER_ORDER
+    assert not hasattr(router, "_cerebras")
     assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
     assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is False
 
-    # With key + free-tier confirmation -> active
-    monkeypatch.setenv("CEREBRAS_FREE_TIER_CONFIRMED", "1")
-    rows = [r for r in registry.canonical_entries() if r["family"] == "cerebras"]
-    assert {r["id"] for r in rows} == {"qwen-3.8-27b", "gpt-oss-120b"}
-    assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is True
+
+def test_github_models_is_opt_in_no_card_provider(monkeypatch):
+    _reset(monkeypatch)
+    assert not any(r["family"] == "github-models" for r in registry.canonical_entries())
+    assert router._provider_credential_available("GitHub-Models:openai/gpt-4o-mini") is False
+
+    monkeypatch.setenv("GITHUB_MODELS_TOKEN", "ghp_test_token")
+    rows = [r for r in registry.canonical_entries() if r["family"] == "github-models"]
+    assert {r["id"] for r in rows} == {
+        "openai/gpt-4o",
+        "meta/Meta-Llama-3.1-70B-Instruct",
+        "openai/gpt-4o-mini",
+    }
+    assert router._provider_credential_available("GitHub-Models:openai/gpt-4o-mini") is True
 
     litellm_rows = registry.build_litellm_model_list()
-    dep = next(r for r in litellm_rows if r["model_info"]["provider_family"] == "cerebras")
-    assert dep["litellm_params"]["api_base"] == "https://api.cerebras.ai/v1"
+    dep = next(r for r in litellm_rows if r["model_info"]["provider_family"] == "github-models")
+    assert dep["litellm_params"]["api_base"] == "https://models.github.ai/inference"
     assert dep["litellm_params"]["model"].startswith("openai/")
 
-    # Direct adapter sends to Cerebras OpenAI-compatible endpoint
     seen = {}
 
     class Response:
@@ -216,6 +224,19 @@ def test_cerebras_is_opt_in_and_requires_free_tier_confirmation(monkeypatch):
         return Response()
 
     monkeypatch.setattr(router.requests, "post", post)
-    assert router._cerebras("sys", "usr", "qwen-3.8-27b") == '{"ok":true}'
-    assert seen["url"] == "https://api.cerebras.ai/v1/chat/completions"
+    assert router._github_models("sys", "usr", "openai/gpt-4o-mini") == '{"ok":true}'
+    assert seen["url"] == "https://models.github.ai/inference/chat/completions"
     assert seen["json"]["response_format"] == {"type": "json_object"}
+
+
+def test_cloudflare_nocard_models_present_and_prioritized(monkeypatch):
+    _reset(monkeypatch)
+    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test-cf-token")
+    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test-cf-account")
+    rows = [r for r in registry.canonical_entries() if r["family"] == "cloudflare-ai"]
+    ids = [r["id"] for r in rows]
+    assert ids[0] == "@cf/meta/llama-4-scout-17b-16e-instruct"
+    assert "@cf/mistralai/mistral-small-3.1-24b-instruct" in ids
+    assert "@cf/qwen/qwq-32b" in ids
+    assert "@cf/meta/llama-3.3-70b-instruct-fp8-fast" in ids
+    assert "@cf/meta/llama-3.1-8b-instruct-fast" in ids

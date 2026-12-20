@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 REGISTRY_PATH = ROOT / "config" / "free_model_registry.yaml"
 RUNTIME_REGISTRY_PATH = ROOT / "artifacts" / "free_model_registry.runtime.yaml"
 
-_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "cerebras": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
+_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "github-models": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
 _BLOCKED_OPENROUTER_IDS = {
     "openrouter/free",
     "openrouter/auto",
@@ -154,7 +154,7 @@ def canonical_entries() -> list[dict]:
         score = _quality_score(candidate)
         if score < 50:
             continue
-        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "cerebras": "CEREBRAS_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
+        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "github-models": "GITHUB_MODELS_TOKEN", "huggingface": "HF_TOKEN"}.get(family)
         if not _credential_available(env_name):
             continue
         row = dict(candidate)
@@ -231,7 +231,7 @@ def _litellm_model_name(entry: dict) -> str:
         return f"openrouter/{model_id}"
     if family == "groq":
         return f"groq/{model_id}"
-    if family in {"kiraai", "cloudflare-ai", "cerebras"}:
+    if family in {"kiraai", "cloudflare-ai", "github-models"}:
         return f"openai/{model_id}"
     raise ValueError(f"Unsupported LiteLLM provider family: {family}")
 
@@ -265,10 +265,8 @@ def build_litellm_model_list() -> list[dict]:
                 f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
             )
             params["timeout"] = 12
-        elif entry.get("family") == "cerebras":
-            if os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
-                continue
-            params["api_base"] = "https://api.cerebras.ai/v1"
+        elif entry.get("family") == "github-models":
+            params["api_base"] = "https://models.github.ai/inference"
             params["timeout"] = 10
         rows.append({
             "model_name": "",
@@ -307,8 +305,8 @@ def build_production_chain(router):
             fn = lambda sp, uc, m=model_id: _kiraai_call(router, sp, uc, m)
         elif family == "cloudflare-ai":
             fn = lambda sp, uc, m=model_id: router._cloudflare_ai(sp, uc, m)
-        elif family == "cerebras":
-            fn = lambda sp, uc, m=model_id: router._cerebras(sp, uc, m)
+        elif family == "github-models":
+            fn = lambda sp, uc, m=model_id: router._github_models(sp, uc, m)
         else:
             continue
         display_family = {
@@ -316,7 +314,7 @@ def build_production_chain(router):
             "kiraai": "KiraAI",
             "groq": "Groq",
             "cloudflare-ai": "Cloudflare-AI",
-            "cerebras": "Cerebras",
+            "github-models": "GitHub-Models",
         }.get(family, family.title())
         chain.append((f"{display_family}:{model_id}", fn))
 

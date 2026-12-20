@@ -315,7 +315,7 @@ _OMNIROUTE_PROVIDER_LABELS = {
     "anyapi": "AnyAPI",
     "api-airforce": "API Airforce",
     "cloudflare-ai": "Cloudflare AI",
-    "cerebras": "Cerebras",
+    "github-models": "GitHub Models",
     "huggingface": "HuggingFace",
     "hf": "HuggingFace",
     "kiraai": "KiraAI",

@@ -179,6 +179,9 @@ def test_cloudflare_workers_ai_requires_token_and_account_id(monkeypatch):
     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test-account")
     rows = [row for row in registry.canonical_entries() if row["family"] == "cloudflare-ai"]
     assert {row["id"] for row in rows} == {
+        "@cf/meta/llama-4-scout-17b-16e-instruct",
+        "@cf/mistralai/mistral-small-3.1-24b-instruct",
+        "@cf/qwen/qwq-32b",
         "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
         "@cf/meta/llama-3.1-8b-instruct-fast",
     }

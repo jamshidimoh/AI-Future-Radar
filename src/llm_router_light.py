@@ -30,7 +30,7 @@ _PRODUCTION_CIRCUIT_BREAKER_INSTALLED = False
 _PRODUCTION_CIRCUIT_OPEN = False
 _LITELLM_ROUTER = None
 _LITELLM_ROUTER_KEY = None
-_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "Cerebras:": 10.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
+_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "GitHub-Models:": 10.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
 _REQUEST_TIMEOUT = 10
 _ROUTER_BUDGET_SECONDS = float(os.getenv("RADAR_ROUTER_BUDGET_SECONDS", "10") or 10)
 _MAX_TRANSIENT_RETRIES = 1
@@ -56,9 +56,7 @@ def _provider_credential_available(name: str) -> bool:
     family = _provider_family(name)
     if family == "cloudflare-ai":
         return bool(os.getenv("CLOUDFLARE_API_TOKEN") and os.getenv("CLOUDFLARE_ACCOUNT_ID"))
-    if family == "cerebras":
-        return bool(os.getenv("CEREBRAS_API_KEY") and os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() == "1")
-    env = {"groq":"GROQ_API_KEY","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
+    env = {"groq":"GROQ_API_KEY","github-models":"GITHUB_MODELS_TOKEN","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
     return bool(os.getenv(env)) if env else False
 
 def _extract_message(payload: dict):
@@ -120,10 +118,10 @@ def _cloudflare_ai(system_prompt, user_content, model, *, output_mode="native"):
     return _extract_message(response.json())
 
 
-def _cerebras(system_prompt, user_content, model, *, output_mode="native"):
-    """Call Cerebras OpenAI-compatible inference API only when free-tier confirmed."""
-    key = os.getenv("CEREBRAS_API_KEY", "").strip()
-    if not key or os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
+def _github_models(system_prompt, user_content, model, *, output_mode="native"):
+    """Call GitHub Models OpenAI-compatible free tier (no card/billing/KYC)."""
+    key = os.getenv("GITHUB_MODELS_TOKEN", "").strip()
+    if not key:
         return None
     payload = {
         "model": model,
@@ -131,20 +129,23 @@ def _cerebras(system_prompt, user_content, model, *, output_mode="native"):
             {"role": "system", "content": system_prompt},
             {"role": "user", "content": user_content},
         ],
-        "max_completion_tokens": 850,
+        "max_tokens": 850,
         "temperature": 0.15,
-        "stream": False,
     }
     if output_mode == "native":
         payload["response_format"] = {"type": "json_object"}
     r = requests.post(
-        "https://api.cerebras.ai/v1/chat/completions",
-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
+        "https://models.github.ai/inference/chat/completions",
+        headers={
+            "Authorization": f"Bearer {key}",
+            "Content-Type": "application/json",
+            "Accept": "application/vnd.github+json",
+        },
         json=payload,
         timeout=_REQUEST_TIMEOUT,
     )
     if r.status_code in (401, 402, 403, 404, 429):
-        raise QuotaExceeded(f"Cerebras {model}: HTTP {r.status_code} {r.text[:400]}")
+        raise QuotaExceeded(f"GitHub-Models {model}: HTTP {r.status_code} {r.text[:400]}")
     r.raise_for_status()
     return _extract_message(r.json())
 
@@ -208,7 +209,7 @@ def _huggingface(system_prompt,user_content):
 def _chain_key():
     return tuple(os.getenv(x,"") for x in (
         "GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID",
-        "CEREBRAS_API_KEY", "CEREBRAS_FREE_TIER_CONFIRMED",
+        "GITHUB_MODELS_TOKEN",
         "NARAROUTER_API_KEY", "OPENROUTER_API_KEY", "KIRAAI_API_KEY", "HF_TOKEN",
     )) + (os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER","0"),os.getenv("RADAR_ENABLE_HF_FALLBACK","0"),os.getenv("NARA_MODEL",NARA_DEFAULT_MODEL))
 
@@ -332,7 +333,7 @@ def _provider_quota_is_family_scoped(family: str, reason: str, message: str) -> 
     # Groq's published RPD/TPD/TPM ceilings are attached to individual model
     # IDs. A full daily allowance for GPT-OSS must not block Qwen (and vice
     # versa), so quota exhaustion is always deployment-scoped for Groq.
-    if family in {"groq", "cerebras"}:
+    if family in {"groq", "github-models"}:
         return False
     if family == "cloudflare-ai":
         # Workers AI free Neurons are account-wide; exhausting the daily

@@ -123,6 +123,16 @@ def main() -> int:
     forced = os.getenv("FORCE_EDUCATION_PUBLICATION", "").strip().lower() in {"1", "true", "yes"}
     now = production_entrypoint._tehran_now()
     due, slot = production_entrypoint._education_is_due(now, cadence.get("last_education_slot", ""))
+    education_lag = max(0, run_number - last_education_run) if last_education_run > 0 else 0
+    lag_threshold = int(os.getenv("EDUCATION_LAG_RECOVERY_THRESHOLD", "9") or 9)
+    if not due and not forced and education_lag >= lag_threshold:
+        due = True
+        slot = slot or f"recovery:{run_number}"
+        print(
+            f"[WARN] [Education Lag] runs_since_last_education={education_lag} "
+            f"last_education_run={last_education_run} threshold={lag_threshold}; forcing education_due=True",
+            flush=True,
+        )
     if forced:
         due = True
         slot = f"manual-validation:{now.date().isoformat()}"

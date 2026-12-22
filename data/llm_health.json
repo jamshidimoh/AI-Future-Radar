@@ -2,79 +2,85 @@
   "models": {
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1797930254.749,
+      "disabled_until": 1797957575.113,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:z-ai/glm-5.3:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
-      "failures": 1,
-      "disabled_until": 1797933850.358,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:liquid/lfm-3-1.7b:free": {
-      "failures": 1,
-      "disabled_until": 1797933850.358,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:~z-ai/glm-latest:free": {
-      "failures": 1,
-      "disabled_until": 1797933850.358,
-      "last_error": "rate_limit",
+      "disabled_until": 1797957575.113,
+      "last_error": "quota",
       "last_success": 0
     },
     "openrouter:prime-intellect/intellect-4:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:google/gemma-4-26b-a4b-it:free": {
+    "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:particle-ai/particle-1:free": {
+      "failures": 1,
+      "disabled_until": 1797957575.113,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:nvidia/nemotron-3.5-super-vl:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3-ultra-550b-a55b:free": {
+      "failures": 1,
+      "disabled_until": 1797957575.113,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:nvidia/nemotron-3.5-lightning:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:recursive/flint-v1.1:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
       "last_error": "invalid_response",
       "last_success": 0
     },
     "openrouter:~recursive/flint-latest:free": {
       "failures": 1,
-      "disabled_until": 1797933850.358,
+      "disabled_until": 1797957575.113,
+      "last_error": "invalid_response",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-26b-a4b-it:free": {
+      "failures": 1,
+      "disabled_until": 1797957575.113,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:liquid/lfm-3-1.7b:free": {
+      "failures": 1,
+      "disabled_until": 1797957575.113,
       "last_error": "invalid_response",
       "last_success": 0
     }
@@ -89,14 +95,19 @@
       "failures": 1,
       "disabled_until": 1797984000.0,
       "last_error": "quota"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1797975575.113,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1797930250.3578386,
+  "updated_at": 1797953975.1126497,
   "version": 1,
   "telemetry": {
-    "observed_failures": 170,
-    "observed_events": 222,
-    "updated_at": 1797930250.3578386
+    "observed_failures": 128,
+    "observed_events": 158,
+    "updated_at": 1797953975.1126497
   },
   "observed_failures": 0,
   "observed_events": 0

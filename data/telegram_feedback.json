@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797930249,
+  "updated_at": 1797953974,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -31204,6 +31204,33 @@
       "source_published_at": "2026-12-10 20:55",
       "canonical_url": "https://www.youtube.com/watch?v=u1dcX788O_Q",
       "posted_at": 1797930248
+    },
+    "-1004482051328:2707": {
+      "chat_id": -1004482051328,
+      "message_id": 2707,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (International Business Times)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Jensen Huang",
+      "watch_person": "Jensen Huang",
+      "person_name": "Jensen Huang",
+      "people_lane": true,
+      "title": "جنسن هوانگ: هوش مصنوعی برای همه؛ OpenAI و Anthropic دسترسی را محدود می‌کنند",
+      "summary": "مدیرعامل Nvidia، جنسین هوانگ، اعلام کرد هوش مصنوعی باید برای همه در دسترس باشد؛ همزمان OpenAI و Anthropic دسترسی به مدل‌های خود را محدودتر می‌سازند. این گزارش توسط International Business Times منتشر شد.",
+      "why_it_matters": "بیان هوانگ نشان می‌دهد Nvidia قصد دارد بازار هوش مصنوعی را گسترش داده و تقاضا برای پردازنده‌های GPU را افزایش دهد. در مقابل، محدودیت‌های OpenAI و Anthropic می‌تواند فرصت‌های توسعه‌دهندگان را کاهش داده و رقابت در حوزه مدل‌های زبانی بزرگ را تحت فشار قرار دهد، که نشانگر تعارض بین دموکراتیک‌سازی فناوری و مدیریت ریسک است.",
+      "link": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JMXZkOG9FMEFGRjA2RTRXd0RQTWhFQWVTd0JPNWE5Y2RFWUJ2U1FwRWRvdUpLMnYtbGZrOUtSeERDcmtPSVhlYWh3Y1FyRm5QLTUzUWJEZldydWF6TjZaVVJpeTV5b1g0Si1GSzN0VHV4M2lMSlE?oc=5",
+      "source_name": "International Business Times",
+      "source_domain": "www.ibtimes.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-22 14:22",
+      "discovery_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JMXZkOG9FMEFGRjA2RTRXd0RQTWhFQWVTd0JPNWE5Y2RFWUJ2U1FwRWRvdUpLMnYtbGZrOUtSeERDcmtPSVhlYWh3Y1FyRm5QLTUzUWJEZldydWF6TjZaVVJpeTV5b1g0Si1GSzN0VHV4M2lMSlE?oc=5",
+      "posted_at": 1797953864
     }
   }
 }

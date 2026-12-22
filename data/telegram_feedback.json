@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1797953974,
+  "updated_at": 1797979321,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -31231,6 +31231,58 @@
       "source_published_at": "2026-12-22 14:22",
       "discovery_url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE1JMXZkOG9FMEFGRjA2RTRXd0RQTWhFQWVTd0JPNWE5Y2RFWUJ2U1FwRWRvdUpLMnYtbGZrOUtSeERDcmtPSVhlYWh3Y1FyRm5QLTUzUWJEZldydWF6TjZaVVJpeTV5b1g0Si1GSzN0VHV4M2lMSlE?oc=5",
       "posted_at": 1797953864
+    },
+    "-1004482051328:2708": {
+      "chat_id": -1004482051328,
+      "message_id": 2708,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Benzinga)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "ایلون ماسک پیش‌بینی کرد شرکت‌های هوش مصنوعی و رباتیک بزرگ‌تر از اقتصاد آمریکا خواهند شد",
+      "summary": "ایلون ماسک پیش‌بینی کرد که شرکت‌های هوش مصنوعی و رباتیک در آینده بزرگ‌تر از اقتصاد ایالات متحده خواهند شد. او همچنین دربارهٔ سهام تسلا اظهار نظر کرد. این گزارش توسط Benzinga منتشر شد.",
+      "why_it_matters": "این پیش‌بینی نشان می‌دهد که بخش‌های هوش مصنوعی و رباتیک ممکن است نقش مهمی در اقتصاد جهانی ایفا کنند. اگر این پیش‌بینی درست باشد، ممکن است سرمایه‌گذاران به سمت این صنایع جذب شوند. این موضوع می‌تواند تأثیراتی بر بازارهای مالی و سیاست‌های اقتصادی داشته باشد.",
+      "link": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUkd2ZVlHRktyRElRLWlVZm1jMUJjOVdYY3ROVXdoc2k2dnJyZWx1OWNvNEo0N1Bja2ZHNXNyRVVmWlg1SzR3alNLbFdGMFFKU3AtQVd4S01PdnB6cnlqNUJReWYtWnZVNkFGRDZ1QlFTeWNhbUNiWC1QOGc5Z2FLcVZ4MzVZUk9qa3JSek9oWmg0WHVvckhpQ0lyY180Mjh4d2NSM1lWNnhRR0hheXlqXzMxLUZsb1l3bGVJNjVJcWZGWjEtNWxkLVlyUllqTThYTEd3ZlZkdHBzMkpwa2U1RzNGYkxYU3JFNlpYdFNpNkM2TENrY25DVjJzNA?oc=5",
+      "source_name": "Benzinga",
+      "source_domain": "www.benzinga.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-22 17:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxPUkd2ZVlHRktyRElRLWlVZm1jMUJjOVdYY3ROVXdoc2k2dnJyZWx1OWNvNEo0N1Bja2ZHNXNyRVVmWlg1SzR3alNLbFdGMFFKU3AtQVd4S01PdnB6cnlqNUJReWYtWnZVNkFGRDZ1QlFTeWNhbUNiWC1QOGc5Z2FLcVZ4MzVZUk9qa3JSek9oWmg0WHVvckhpQ0lyY180Mjh4d2NSM1lWNnhRR0hheXlqXzMxLUZsb1l3bGVJNjVJcWZGWjEtNWxkLVlyUllqTThYTEd3ZlZkdHBzMkpwa2U1RzNGYkxYU3JFNlpYdFNpNkM2TENrY25DVjJzNA?oc=5",
+      "posted_at": 1797979087
+    },
+    "-1004482051328:2709": {
+      "chat_id": -1004482051328,
+      "message_id": 2709,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Nature - Machine Learning",
+      "content_type": "research",
+      "category": "ai_science",
+      "leader": "",
+      "title": "نگاهی به عملکرد آگاهی؛ راهنمایی برای آینده هوش مصنوعی",
+      "summary": "در نامه‌ای به Nature Machine Learning، نویسندگان تأکید می‌کنند که برای ارزیابی امکان آگاهی در هوش مصنوعی باید به عملکرد تکاملی و محاسباتی آگاهی پرداخته شود. آن‌ها استدلال می‌کنند مدل‌های کنونی هوش مصنوعی فاقد آگاهی هستند و آگاهی صرفاً از هوش پدید نمی‌آید. رویکردی عملکردی می‌تواند سرنخ‌هایی برای تشخیص یا طراحی سیستم‌های هوش مصنوعی آگاه فراهم کند.",
+      "why_it_matters": "اگر عملکرد آگاهی به‌درستی درک شود، می‌تواند معیارهای واضح‌تری برای تشخیص آگاهی در سیستم‌های هوش مصنوعی ارائه دهد و از فرض‌گیری‌های نادرست دربارهٔ هوش و آگاهی جلوگیری کند. این امر برای توسعهٔ ایمن و اخلاقی هوش مصنوعی، به‌ویژه در زمینه‌های تصمیم‌گیری خودمختار و تعامل با انسان، حیاتی است. علاوه بر این، شناخت نقش تکاملی آگاهی می‌تواند مسیرهای پژوهشی جدیدی برای ترکیب اصول زیستی در معماری‌های محاسباتی باز کند.",
+      "link": "https://www.nature.com/articles/d41586-026-04185-7",
+      "source_name": "Nature - Machine Learning",
+      "source_domain": "www.nature.com",
+      "source_tier": 1,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-22 00:00",
+      "canonical_url": "https://www.nature.com/articles/d41586-026-04185-7",
+      "posted_at": 1797979089
     }
   }
 }

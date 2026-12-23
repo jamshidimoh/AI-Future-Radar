@@ -1,21 +1,39 @@
 {
   "models": {
+    "groq:openai/gpt-oss-120b": {
+      "failures": 1,
+      "disabled_until": 1798045403.469,
+      "last_error": "quota",
+      "last_success": 0
+    },
     "openrouter:z-ai/glm-5.3:free": {
       "failures": 1,
-      "disabled_until": 1798019085.646,
+      "disabled_until": 1798045403.469,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "failures": 1,
+      "disabled_until": 1798045403.469,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1798019085.646,
+      "disabled_until": 1798045403.469,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:prime-intellect/intellect-4:free": {
       "failures": 1,
-      "disabled_until": 1798019085.646,
+      "disabled_until": 1798045403.469,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:nvidia/nemotron-3.5-super-vl:free": {
+      "failures": 1,
+      "disabled_until": 1798045403.469,
+      "last_error": "invalid_response",
       "last_success": 0
     }
   },
@@ -26,12 +44,12 @@
       "last_error": "wallet"
     }
   },
-  "updated_at": 1798015485.6456404,
+  "updated_at": 1798041803.468876,
   "version": 1,
   "telemetry": {
-    "observed_failures": 52,
-    "observed_events": 180,
-    "updated_at": 1798015485.6456404
+    "observed_failures": 101,
+    "observed_events": 212,
+    "updated_at": 1798041803.468876
   },
   "observed_failures": 0,
   "observed_events": 0

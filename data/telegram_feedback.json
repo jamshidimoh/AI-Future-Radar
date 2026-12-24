@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798101389,
+  "updated_at": 1798126068,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -31613,6 +31613,70 @@
       "source_published_at": "2026-12-16 16:00",
       "canonical_url": "https://www.youtube.com/watch?v=4uED8_Grp3I",
       "posted_at": 1798101389
+    },
+    "-1004482051328:2723": {
+      "chat_id": -1004482051328,
+      "message_id": 2723,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "content_type": "education",
+      "category": "ai",
+      "title": "Education lesson 3",
+      "posted_at": 1798126029
+    },
+    "-1004482051328:2724": {
+      "chat_id": -1004482051328,
+      "message_id": 2724,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (24/7 Wall St.)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "ایلان ماسک Anthropic را نقد کرد؛ ارزش سهام ۲۰۰ میلیارد دلاری و قرارداد ۳ میلیارد دلاری ماهانه با SpaceX",
+      "summary": "ایلان ماسک در یک رویداد عمومی اظهار کرد که به نظر نمی‌رسد انسان‌ها کاملاً کنترل عوامل هوش مصنوعی Anthropic را داشته باشند. پس از این اظهار، ارزش سهام Anthropic حدود ۲۰۰ میلیارد دلار در روز بعد افزایش یافت و شرکت با SpaceX توافق کرد که ماهیانه حدود ۳ میلیارد دلار برای خدمات فضایی پرداخت کند.",
+      "why_it_matters": "این نکته توجه سرمایه‌گذاران و ناظران را به مسئله نظارت انسانی بر هوش مصنوعی جلب می‌کند. افزایش ناگهانی ارزش سهام نشان می‌دهد نظرات افراد مشهور می‌تواند بازار را تحت تأثیر قرار دهد. پرداخت ماهیانه ۳ میلیارد دلار به SpaceX نشان می‌دهد همکاری‌های تجاری بین هوش مصنوعی و فناوری فضایی در حال گسترش است و می‌تواند سرعت استفاده از AI در ماموریت‌های فضایی را بالا ببرد.",
+      "link": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNQjN5b01HN0lRRE9ZNllFbGx6NTVDWm96Rm5nVHhXQWhqNV9LLTV3NENpUGh3SGhsWG9KckQwZDlPRkgwODNrNlg0SGNyRzdvbWxkSzdaZXliRFd2dGlLWEV3VmNTbUpHY1FuU2ltdVBfV3NiTGs2VzZRRFRXMi1sRVBNWGsySFRRaEo2eHRnMVhyRFV4WWlWXzZQNlhuX1J3eFNtb2N0RzRCdWFRaG1uTU5jTmJpUlRFYkpfX09Ud1NhSWJtVHhHd3gwZmRuM25JR2d2RnlqdEhkRTJKT1BRQnZXQmI5bU5HRm0zRGJueGtjOUVsdWhVaXJ2VmE4N1dFcHNmSHZxcmVqUjRaZ3M1YVJkcjRNUUpJZWNsdFhBdlBVVFN1QlFHTmlqZnlOMm84NkFabkItZ1B5bXlFcmhXcVU0RE9reU1QaUVzOWNnNmRjQQ?oc=5",
+      "source_name": "24/7 Wall St.",
+      "source_domain": "247wallst.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-24 10:43",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi0gJBVV95cUxNQjN5b01HN0lRRE9ZNllFbGx6NTVDWm96Rm5nVHhXQWhqNV9LLTV3NENpUGh3SGhsWG9KckQwZDlPRkgwODNrNlg0SGNyRzdvbWxkSzdaZXliRFd2dGlLWEV3VmNTbUpHY1FuU2ltdVBfV3NiTGs2VzZRRFRXMi1sRVBNWGsySFRRaEo2eHRnMVhyRFV4WWlWXzZQNlhuX1J3eFNtb2N0RzRCdWFRaG1uTU5jTmJpUlRFYkpfX09Ud1NhSWJtVHhHd3gwZmRuM25JR2d2RnlqdEhkRTJKT1BRQnZXQmI5bU5HRm0zRGJueGtjOUVsdWhVaXJ2VmE4N1dFcHNmSHZxcmVqUjRaZ3M1YVJkcjRNUUpJZWNsdFhBdlBVVFN1QlFHTmlqZnlOMm84NkFabkItZ1B5bXlFcmhXcVU0RE9reU1QaUVzOWNnNmRjQQ?oc=5",
+      "posted_at": 1798126032
+    },
+    "-1004482051328:2725": {
+      "chat_id": -1004482051328,
+      "message_id": 2725,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "مکالمه دربارهٔ توقف پیشرفت هوش مصنوعی – Daniel Kokotajlo و Ege Erdil در یوتیوب",
+      "summary": "این ویدئو در یوتیوب با عنوان «Why It’s Too Early to Pause AI» است و در آن Daniel Kokotajlo و Ege Erdil در میزبان Dwarkesh Patel دربارهٔ امکان یا عدم امکان توقف توسعه هوش مصنوعی گفتگو می‌کنند.",
+      "description": "Full episode: https://www.youtube.com/watch?v=TbKkN1cesTo\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این گفتگو به بررسی موضوعی مهم در حوزهٔ هوش مصنوعی می‌پردازد که برای پژوهشگران، سیاست‌گذاران و عموم جامعه مرتبط است؛ درک نظرات متخصصان می‌تواند به تصمیم‌گیری‌های آگاهانه‌تر در زمینهٔ توسعه و نظارت بر هوش مصنوعی کمک کند.",
+      "link": "https://www.youtube.com/watch?v=wNmItmBkxpY",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "editorial_lane": "voices_perspectives",
+      "source_published_at": "2026-12-05 18:30",
+      "canonical_url": "https://www.youtube.com/watch?v=wNmItmBkxpY",
+      "posted_at": 1798126068
     }
   }
 }

@@ -32,8 +32,8 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 90.248
-      verified_at: '2026-12-23T09:58:52.160179+00:00'
+      catalog_score: 90.208
+      verified_at: '2026-12-24T10:22:49.523623+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -68,8 +68,8 @@ registry:
       priority: 8
       health: healthy
       health_score: 100
-      catalog_score: 84.827
-      verified_at: '2026-12-23T09:58:52.160068+00:00'
+      catalog_score: 84.786
+      verified_at: '2026-12-24T10:22:49.523492+00:00'
       tier: strong
       notes: 1M ctx, tools, verified Dec 2026
     - id: meta/muse-ember-1.1:free
@@ -122,8 +122,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 82.772
-      verified_at: '2026-12-23T09:58:52.160163+00:00'
+      catalog_score: 82.732
+      verified_at: '2026-12-24T10:22:49.523603+00:00'
     - id: ~z-ai/glm-latest:free
       free: true
       chat_capable: true
@@ -135,8 +135,8 @@ registry:
       priority: 9
       health: healthy
       health_score: 100
-      catalog_score: 79.968
-      verified_at: '2026-12-23T09:58:52.160206+00:00'
+      catalog_score: 79.927
+      verified_at: '2026-12-24T10:22:49.523661+00:00'
       tier: strong
     - id: z-ai/glm-5.3:free
       free: true
@@ -149,8 +149,8 @@ registry:
       priority: 2
       health: healthy
       health_score: 100
-      catalog_score: 79.938
-      verified_at: '2026-12-23T09:58:52.160225+00:00'
+      catalog_score: 79.898
+      verified_at: '2026-12-24T10:22:49.523708+00:00'
       tier: frontier
       notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
     - id: qwen/qwen3.8-27b:free
@@ -230,8 +230,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 67.182
-      verified_at: '2026-12-23T09:58:52.160099+00:00'
+      catalog_score: 67.141
+      verified_at: '2026-12-24T10:22:49.523528+00:00'
     - id: recursive/flint-v1.1:free
       free: true
       chat_capable: true
@@ -243,8 +243,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 67.18
-      verified_at: '2026-12-23T09:58:52.160115+00:00'
+      catalog_score: 67.139
+      verified_at: '2026-12-24T10:22:49.523544+00:00'
     - id: xingchen-agi/xing4.0-29b-a4b:free
       free: true
       chat_capable: true
@@ -295,8 +295,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 62.048
-      verified_at: '2026-12-23T09:58:52.160259+00:00'
+      catalog_score: 62.008
+      verified_at: '2026-12-24T10:22:49.523761+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Fast MoE multilingual model, 262K ctx
@@ -310,16 +310,16 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 62.011
-      verified_at: '2026-12-23T09:58:52.160272+00:00'
+      catalog_score: 61.971
+      verified_at: '2026-12-24T10:22:49.523776+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Strong multilingual/Persian instruction following, 262K ctx
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 61.543
-      verified_at: '2026-12-23T09:58:52.160145+00:00'
+      catalog_score: 61.503
+      verified_at: '2026-12-24T10:22:49.523581+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -618,4 +618,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-23T09:58:52.160324+00:00'
+  last_refresh: '2026-12-24T10:22:49.523882+00:00'

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798296675,
+  "updated_at": 1798313132,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -31996,6 +31996,59 @@
       "source_published_at": "2026-12-24 18:00",
       "canonical_url": "https://www.youtube.com/shorts/LQg9BIJgdZU",
       "posted_at": 1798296674
+    },
+    "-1004482051328:2739": {
+      "chat_id": -1004482051328,
+      "message_id": 2739,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (International Business Times UK)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "ایلون ماسک پیش‌بینی می‌کند هوش فوق‌العاده دیجیتال تا ۲۰۲۷ توانایی‌های انسانی را پشت سر می‌گذارد",
+      "summary": "ایلون ماسک پیش‌بینی کرده است که هوش فوق‌العاده دیجیتال می‌تواند تا سال ۲۰۲۷ تقریباً تمام توانایی‌های انسانی را پشت سر بگذارد. این پیش‌بینی در مقاله‌ای منتشر شده توسط International Business Times UK عنوان شد. عنوان مقاله به‌وضوح بیان می‌کند که ماسک انتظار دارد پیشرفت‌های هوش مصنوعی به سرعت به این سطح برسند.",
+      "why_it_matters": "این پیش‌بینی توجه رسانه‌ها و سیاست‌گذاران را به سرعت پیشرفت هوش مصنوعی جلب می‌کند. همچنین نشان می‌دهد که افراد برجسته فناوری نگرانی‌های جدی درباره توانمندی‌های آینده هوش مصنوعی دارند. این موضوع می‌تواند بحث‌های عمومی درباره ایمنی و چارچوب‌های نظارتی را تشدید کند. پیش‌بینی چنین زمان‌بندی‌ای ممکن است بر برنامه‌ریزی‌های تحقیقاتی و سرمایه‌گذاری‌ها تأثیر بگذارد.",
+      "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kdS1yZHJ0ZkVKS09DVmR3cWU2T29zY292YThVcGVPTWZXWXUxd3pzd3h4bGJPT1NHOTNkZmFSWWRDZDQ5RUpzLUp0Nk9UaW4zZFdwQXhXeVFEdG9NNUJrcVVJTThzdHdGRUFIWFRNdEU4V2VUcDNkRg?oc=5",
+      "source_name": "International Business Times UK",
+      "source_domain": "www.ibtimes.co.uk",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-26 14:23",
+      "discovery_url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE5kdS1yZHJ0ZkVKS09DVmR3cWU2T29zY292YThVcGVPTWZXWXUxd3pzd3h4bGJPT1NHOTNkZmFSWWRDZDQ5RUpzLUp0Nk9UaW4zZFdwQXhXeVFEdG9NNUJrcVVJTThzdHdGRUFIWFRNdEU4V2VUcDNkRg?oc=5",
+      "posted_at": 1798313056
+    },
+    "-1004482051328:2740": {
+      "chat_id": -1004482051328,
+      "message_id": 2740,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "The Cognitive Revolution",
+      "content_type": "interviews_podcasts",
+      "category": "ai_innovators_experts",
+      "leader": "",
+      "title": "کشف GPT‑Ada و خودمختاری پژوهشی Anthropic؛ دعوت به حاکمیت هوش مصنوعی",
+      "summary": "در پادکست «The Cognitive Revolution»، ناتان لابنز و پراکش نارایانن به بررسی GPT‑Ada پرداختند؛ مدلی که به‌عنوان «دستگاه کشف» شناخته می‌شود اما تنها برای مشتریان منتخب در دسترس است. Anthropic اعلام کرد که Claude اکنون حدود نیمی از پژوهش‌های هوش مصنوعی خود را به‌صورت خودمختار هدایت می‌کند. کارینا هونگ از Axiom Math ضرورت تأیید رسمی برای سامانه‌های عامل هوش مصنوعی را مطرح کرد، در حالی که موکوند جه از شرکت Emergent گفت کسب‌وکارهای کوچک می‌توانند بدون چنین دستگاه کشفی، نرم‌افزارهای سفارشی بسازند. کیوان فریزیر، استاد حقوق، مدل Model Governance Observatory را معرفی کرد و میزبانان پیشنهاد قانون شبیه Glass‑Steagall برای هوش مصنوعی را به نماینده لایکاردو ارائه دادند.",
+      "description": "artificial intelligence",
+      "why_it_matters": "دسترسی محدود به مدل‌های پیشرفته مانند GPT‑Ada می‌تواند فاصله فناوری بین شرکت‌های بزرگ و کسب‌وکارهای کوچک را عمیق‌تر کند و خطرات ایمنی را در حوزه‌ای محدود نگه دارد. خودمختاری پژوهشی Anthropic ساختارهای تحقیقاتی را به‌گونه‌ای تغییر می‌دهد که نظارت و شفافیت را دشوارتر می‌سازد. تأیید رسمی برای عوامل هوش مصنوعی پیش‌نیاز اطمینان از رفتار صحیح و جلوگیری از خطاهای بحرانی است، به‌ویژه در کاربردهای تجاری کوچک. پیشنهاد قانون شبیه Glass‑Steagall می‌تواند چارچوب قانونی برای جلوگیری از تمرکز بیش از حد قدرت در دست چندین شرکت بزرگ هوش مصنوعی فراهم آورد.",
+      "link": "https://www.cognitiverevolution.ai/ai-am-gpt-ada-the-discovery-machine-anthropic-s-slide-into-rsi-rep-liccardo-wants-pacing-ideas/",
+      "source_name": "The Cognitive Revolution",
+      "source_domain": "www.cognitiverevolution.ai",
+      "source_tier": 2,
+      "source_type": "expert_interviews",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-24 19:08",
+      "canonical_url": "https://www.cognitiverevolution.ai/ai-am-gpt-ada-the-discovery-machine-anthropic-s-slide-into-rsi-rep-liccardo-wants-pacing-ideas/",
+      "posted_at": 1798313131
     }
   }
 }

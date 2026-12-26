@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798274400,
+  "updated_at": 1798296675,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -31972,6 +31972,30 @@
       "source_published_at": "2026-12-25 23:25",
       "canonical_url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
       "posted_at": 1798274398
+    },
+    "-1004482051328:2738": {
+      "chat_id": -1004482051328,
+      "message_id": 2738,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - TED",
+      "content_type": "talk",
+      "category": "ai",
+      "leader": "",
+      "title": "والدین می‌توانند آینده فرزند را شکل دهند، اما کنترل کامل ندارند",
+      "summary": "در سخنرانی TED، روانشناس Yuko Munakata بیان می‌کند که والدین می‌توانند بر آینده فرزند تأثیر بگذارند، اما کنترل کامل ندارند. او با استناد به پژوهش‌های ژنتیکی، محیطی و اجتماعی نشان می‌دهد که رشد کودک نتیجه ترکیبی از این عوامل است. این دیدگاه نشان می‌دهد که رفتارهای والدین تنها یکی از عوامل متعدد در پیچیدگی توسعه کودکان است.",
+      "description": "Parents, take a deep breath: how your kids turn out isn't fully on you. Of course, parenting plays an important role in shaping who children become, but psychologist Yuko Munakata offers an alternative, research-backed reality that highlights how it's just one of many factors that influence the chaotic complexity of childhood development. A rethink for anyone wondering what made them who they are today and what it means to be a good parent.",
+      "why_it_matters": "آگاهی از این محدودیت می‌تواند فشار روانی والدین را کاهش دهد و آن‌ها را به جستجوی حمایت‌های بیرونی ترغیب کند. سیاست‌گذاران می‌توانند با تمرکز بر بهبود محیط‌های اولیه و برنامه‌های حمایتی، اثرات مثبت غیر‑والدینی را تقویت کنند. در نتیجه، مداخلات آموزشی و بهداشتی می‌توانند به‌جای سرزنش والدین، بر بهبود شرایط کلی زندگی کودک متمرکز شوند.",
+      "link": "https://www.youtube.com/shorts/LQg9BIJgdZU",
+      "source_tier": 1,
+      "source_type": "thought_leadership",
+      "mission_area": "ai_core",
+      "source_published_at": "2026-12-24 18:00",
+      "canonical_url": "https://www.youtube.com/shorts/LQg9BIJgdZU",
+      "posted_at": 1798296674
     }
   }
 }

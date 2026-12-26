@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798313132,
+  "updated_at": 1798328193,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32049,6 +32049,30 @@
       "source_published_at": "2026-12-24 19:08",
       "canonical_url": "https://www.cognitiverevolution.ai/ai-am-gpt-ada-the-discovery-machine-anthropic-s-slide-into-rsi-rep-liccardo-wants-pacing-ideas/",
       "posted_at": 1798313131
+    },
+    "-1004482051328:2741": {
+      "chat_id": -1004482051328,
+      "message_id": 2741,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - 80,000 Hours",
+      "content_type": "podcast",
+      "category": "ai",
+      "leader": "",
+      "title": "مستند «Rotblat’s Story» و هشدار آرک فلوید به کارمندان هوش مصنوعی",
+      "summary": "مستند کوتاه «Rotblat’s Story» توسط آرک فلوید ساخته شده و به زندگی جوزف روت‌بلات، دانشمندی که به دلیل وجدان خود پروژه اتمی را ترک کرد، می‌پردازد. فلوید این روایت را به‌عنوان نامه‌ای باز به کارمندان OpenAI، Anthropic و Google DeepMind تنظیم می‌کند و می‌گوید اگر شواهدی نشان دهد خطر هوش مصنوعی بیش از حد می‌شود، می‌توان مسیر را تغییر داد. او لینک https://80000hours.org/rotblat-video/ را برای راهنمای عملی در اختیار قرار می‌دهد.",
+      "description": "Joseph Rotblat helped invent the atom bomb for one reason: to get there before Hitler. In 1944, he learned the Germans had never been close.\n\nHe left the Manhattan Project shortly after, making him the only scientist known to have left on grounds of conscience. Eight months later, the US dropped two atomic bombs on Japan, killing hundreds of thousands of people.\n\nRotblat spent the rest of his life trying to contain what he had helped create. He united rival scientists from both sides of the Iron Curtain to tackle a question that had stalled a nuclear test ban for years: how could either side know the other wasn’t cheating?\n\nThose scientists laid the groundwork for nuclear arms control agreements. Fifty years after the first bomb dropped, Rotblat stood in Oslo to accept the Nobel Peace Prize.\n\nIn this short documentary, Aric Floyd tells Rotblat’s story as an open letter to the people building today’s most potentially destructive technology at frontier AI companies:\n\nLike Rotblat, you likely have good reasons for the work you’re doing. But if there’s mounting evidence you might be making the world more dangerous, it’s not too late to change your mind. \n\nIf you work at a frontier AI company, here’s what you can do: https://80000hours.org/rotblat-video/\n\n_This is a cross-post from AI In Context, hosted by Aric Floyd. The open letter accompanying it is signed by a Nobel Peace Prize laureate, and leaders of four Nobel Peace Prize–winning organizations:_ *https://whatsyourredline.ai*\n\nChapters:\n00:00 Introduction\n01:50 Chapter 1: The Burden of Proof\n06:34 Chapter 2: Walking Away\n12:26 Chapter 3: The Lucky Dragon\n17:35 Chapter 4: Pugwash\n21:16 Chapter 5: The Abyss\n24:39 Credits\n\nCredits\n\nFilming and Writing Crew\n\nHost / Aric Floyd\nWriters / Gregory Shelby, Phoebe Brooks\nAdditional Writing / Aric Floyd, Chana Messinger\nDirectors / Nott Brothers\nExecutive Producer / Chana Messinger\nCreative Producer / Phoebe Brooks\nProducer / Jenna Brady\nProduction Support / Sage Bergerson\nProduction Crew\n1st Assistant Director / Alex Gilbert\nDirector of Photography / Nick Dolph\n1st Assistant Camera / Ethan Okamoto\nGaffer / Andy Haney\nBest Boy Electric / Ryan Tam\nKey Grips / Hunter Hudson, Nicholas Gomez\nBest Boy Grip / Dom Cirigliano\nAudio Mixer / David Jenkins \nProduction Designer / Heather Amszi\nSet Dresser / Devin Miller\nSet Carpenter / Andrew Poyner\nSet Decorator / Chelsea Woodard\nArt Swings / Cameron Hegedusch, Nate Levine\nProduction Assistants / Isabelle Wilhelm, Ethen Luce\nPre-production Archive Producer / Ella Taylor-Palfrey\n\nPost-production Crew\n\nPost-production Producer / Andrew Griffin\nEditor / Zach Joseph\nColor Grade / Dominic Phipps, Company 3\nSound Mix / 750mph, Matthew Valentine\nGraphics & Animation / Daniel Recinto\nPost-production Archive Producer / Kubra Cengiz\nGraphic Design / Nik Mastroddi, Ailbhe Treacy, Emily Marais, Jakub Misiek, Aryaman Mishra\nPost-production Assistant / Hannah Barrios\n\nAnd additional thanks to Rosie Campbell, Conor Barnes, Elizabet artificial intelligence",
+      "why_it_matters": "این مستند به‌صورت مستقیم به مسئولیت اخلاقی در حوزهٔ هوش مصنوعی اشاره می‌کند و نشان می‌دهد که افراد می‌توانند با توجه به شواهد، تصمیمات مهمی مانند تغییر مسیر یا خروج از پروژه اتخاذ کنند. این پیام می‌تواند به‌عنوان نمونه‌ای از تأثیر اخلاق در تصمیم‌گیری‌های فناورانه عمل کند و به متخصصان حوزهٔ هوش مصنوعی راهنمایی عملی ارائه دهد.",
+      "link": "https://www.youtube.com/watch?v=5TwmuxfwvrQ",
+      "source_tier": 1,
+      "source_type": "longtermism_podcast",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-11 18:38",
+      "canonical_url": "https://www.youtube.com/watch?v=5TwmuxfwvrQ",
+      "posted_at": 1798328192
     }
   }
 }

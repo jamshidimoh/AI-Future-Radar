@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798360869,
+  "updated_at": 1798384782,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32174,6 +32174,32 @@
       "source_published_at": "2023-04-14 07:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMiigFBVV95cUxPSDFnMjNRMWI2dFlkUVNMN1htYV9IUk0taWo3ZUF2N2h5MHhXN0txd1JacWotaGJrYXB4c1hURG9jcTFNZVBEZm1QbWRYTXpTdmtEdE5YVGx2VGxrczVFODF2R3lQZV9uTjVrczU5bjU1bzBrUmNEY1dOVVI0Wk1FSktqZXMyZnlvR2c?oc=5",
       "posted_at": 1798360867
+    },
+    "-1004482051328:2746": {
+      "chat_id": -1004482051328,
+      "message_id": 2746,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Big Technology Podcast",
+      "content_type": "interviews_podcasts",
+      "category": "tech_leaders",
+      "leader": "Jensen Huang",
+      "watch_person": "Jensen Huang",
+      "person_name": "Jensen Huang",
+      "people_lane": true,
+      "title": "پادکست Big Technology: مرور 2026؛ سال تسلط عوامل هوش مصنوعی",
+      "summary": "در قسمت ویژهٔ کریسمس، رنجان روی به مرور مهم‌ترین رویدادهای فناوری سال 2026 می‌پردازد و سال 2026 را سال عوامل هوش مصنوعی می‌نامد. الون ماسک و جنسن هوانگ دربارهٔ تبدیل SpaceX به یک شرکت هوش مصنوعی و سقوط و بازگشت شگفت‌انگیز هوانگ گفتگو می‌کنند. همچنین رشد آزمایشگاه‌های چینی هوش مصنوعی، اثر محدودیت‌های جدید صادراتی ایالات متحده و تغییر جایگاه ChatGPT به‌عنوان نام پیش‌فرض هوش مصنوعی بررسی می‌شود.",
+      "why_it_matters": "این مرور نشان می‌دهد که تمرکز بر عوامل هوش مصنوعی می‌تواند مسیر توسعهٔ فناوری را دگرگون کند و صنایع مختلف را تحت تأثیر قرار دهد. تبدیل SpaceX به یک شرکت هوش مصنوعی گسترش کاربردهای هوش مصنوعی در حوزهٔ فضایی را نشان می‌دهد که می‌تواند نوآوری‌های جدیدی به‌بار آورد. محدودیت‌های صادراتی ایالات متحده و پیشرفت چین در هوش مصنوعی دینامیک رقابت جهانی را بازتعریف می‌کند و برای سیاست‌گذاران و سرمایه‌گذاران اهمیت دارد.",
+      "link": "",
+      "source_name": "Big Technology Podcast",
+      "source_domain": "",
+      "source_tier": 2,
+      "source_type": "expert_interviews",
+      "source_published_at": "2026-12-25 16:00",
+      "posted_at": 1798384284
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798384782,
+  "updated_at": 1798409737,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32200,6 +32200,32 @@
       "source_type": "expert_interviews",
       "source_published_at": "2026-12-25 16:00",
       "posted_at": 1798384284
+    },
+    "-1004482051328:2747": {
+      "chat_id": -1004482051328,
+      "message_id": 2747,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Tech Times)",
+      "content_type": "leader_signal",
+      "category": "mind",
+      "leader": "Giulio Tononi",
+      "watch_person": "Giulio Tononi",
+      "title": "Ghost in the Shell July 7: بازنگری مانگا با علم واقعی هک‌مغزی پس از 12 سال",
+      "summary": "مقاله Tech Times به انتشار بازسازی مانگا «Ghost in the Shell» در ژانویه 2024 اشاره می‌کند. این نسخه جدید بر پایه علم واقعی هک‌مغزی ساخته شده است. مقاله به‌طور واضح زمان انتشار را در 12 سال پس از نسخهٔ اصلی بیان می‌کند.",
+      "why_it_matters": "این بازسازی نشان می‌دهد که ادبیات علمی تخیلی می‌تواند با پیشرفت‌های علمی واقعی هم‌زمان باشد. استفاده از علم هک‌مغزی در داستان امکان بررسی اثرات اخلاقی و اجتماعی این فناوری را فراهم می‌کند. بازگشت 12 ساله به مانگا نشان می‌دهد که علاقهٔ مخاطبان به این ژانر هنوز پابرجاست.",
+      "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM01rWHBnaEZNZUdVNmhOb3ZFWnFzaXQ5czRSWDBoYjJ6TzZocVZtOWljN0pPekZYUnRJY01COWQ3RzVUb0JvRFdyR242aVoySDVHTjZrcVJTeXhlQkd3dG4tbXVPM1pBMkExNV9KcEtlSENwcDl1d3BUazlwNkZ6V0NJNlVMQkJaVllxUUt6TEhBYVIxRElmTkphTFlhcE9RdDktaEs1NVFNY3Q0c2tTV2Q4OWpYZFc5cDRuYkpEeldndnMwZEhNZUh4ZHdvWjBjUmdfVE5WQnhwYlU?oc=5",
+      "source_name": "Tech Times",
+      "source_domain": "www.techtimes.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-07-06 07:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM01rWHBnaEZNZUdVNmhOb3ZFWnFzaXQ5czRSWDBoYjJ6TzZocVZtOWljN0pPekZYUnRJY01COWQ3RzVUb0JvRFdyR242aVoySDVHTjZrcVJTeXhlQkd3dG4tbXVPM1pBMkExNV9KcEtlSENwcDl1d3BUazlwNkZ6V0NJNlVMQkJaVllxUUt6TEhBYVIxRElmTkphTFlhcE9RdDktaEs1NVFNY3Q0c2tTV2Q4OWpYZFc5cDRuYkpEeldndnMwZEhNZUh4ZHdvWjBjUmdfVE5WQnhwYlU?oc=5",
+      "posted_at": 1798409736
     }
   }
 }

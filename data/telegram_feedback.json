@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798452566,
+  "updated_at": 1798481998,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32314,6 +32314,31 @@
       "source_published_at": "2026-12-25 11:09",
       "discovery_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5tMFAwckktLVZEeG5OZlRKdF9idmpvcGxUWXB4U3hXaE1Yb2dLMVJ4OVNPbTBqVi1PZW4tYUFNTUM4Vzh5c0F1VFN0SmxlZTRRcEJtajRtZGo?oc=5",
       "posted_at": 1798452539
+    },
+    "-1004482051328:2752": {
+      "chat_id": -1004482051328,
+      "message_id": 2752,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Techmeme",
+      "content_type": "news",
+      "category": "ai",
+      "leader": "",
+      "title": "چین در حال استفاده از روبات‌های تجاری در نیروی مسلح خود است",
+      "summary": "سابقهٔ خریدهای نظامی چین نشان می‌دهد که نیروهای مسلح این کشور از شرکت‌های تجاری Unitree و Deep Robotics روبات دریافت کرده‌اند. این روبات‌ها در آزمایش‌های مختلفی در حوزه‌های نظامی به کار گرفته می‌شوند. چین با بهره‌گیری از فناوری‌های تجاری، سرعت توسعه و استقرار روباتیک نظامی را افزایش می‌دهد.",
+      "why_it_matters": "این نشان می‌دهد که چین در حال استفاده از فناوری‌های تجاری در حوزه نظامی است. این روند ممکن است تغییراتی در استراتژی‌های نظامی و تأمین تجهیزات ایجاد کند. برای سیاست‌گذاران امنیتی، این موضوع اهمیت دارد.",
+      "link": "https://www.techmeme.com/261228/p16#a261228p16",
+      "source_name": "Techmeme",
+      "source_domain": "www.techmeme.com",
+      "source_tier": 2,
+      "source_type": "curated_tech_media",
+      "mission_area": "convergence",
+      "source_published_at": "2026-12-28 14:50",
+      "canonical_url": "https://www.techmeme.com/261228/p16#a261228p16",
+      "posted_at": 1798481997
     }
   }
 }

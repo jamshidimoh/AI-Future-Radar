@@ -1,6 +1,6 @@
 registry:
   schema_version: 5
-  policy_version: '2026-12-20'
+  policy_version: '2026-12-28'
   refresh_hours: 12
   stale_after_hours: 48
   max_runtime_candidates: 18
@@ -37,13 +37,14 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 95.0
-      task_fit: 96.0
+      response_format: false
+      base_quality: 68
+      task_fit: 65
       quality_evidence: openrouter-free-catalog-dec-2026
-      priority: 4
+      priority: 400
       tier: frontier
-      notes: 120B total / 12B active MoE, 1M ctx, JSON/tools
+      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
+        only'
     - id: minimax/minimax-m3.1-flash:free
       free: true
       chat_capable: true
@@ -74,17 +75,18 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 91.0
-      task_fit: 93.0
+      response_format: false
+      base_quality: 67
+      task_fit: 64
       quality_evidence: openrouter-free-catalog-dec-2026
-      priority: 8
+      priority: 401
       health: healthy
       health_score: 100
       catalog_score: 84.666
       verified_at: '2026-12-27T10:16:23.299960+00:00'
       tier: strong
-      notes: 1M ctx, tools, verified Dec 2026
+      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
+        only'
     - id: inclusionai/ling-3.2-flash:free
       free: true
       chat_capable: true
@@ -223,28 +225,30 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
+      response_format: false
+      base_quality: 52
+      task_fit: 48
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
       health: healthy
       health_score: 100
       catalog_score: 67.021
       verified_at: '2026-12-27T10:16:23.299984+00:00'
+      notes: 'Demoted Dec 28: alias of flint-v1.1 with repeated invalid_response'
     - id: recursive/flint-v1.1:free
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 55.0
-      task_fit: 60.0
+      response_format: false
+      base_quality: 52
+      task_fit: 48
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
       health: healthy
       health_score: 100
       catalog_score: 67.019
       verified_at: '2026-12-27T10:16:23.299996+00:00'
+      notes: 'Demoted Dec 28: repeated invalid_response in production'
     - id: xingchen-agi/xing4.0-29b-a4b:free
       free: true
       chat_capable: true
@@ -323,13 +327,13 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 55.0
-      task_fit: 50.0
+      response_format: false
+      base_quality: 50
+      task_fit: 45
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
       tier: compact
-      notes: Small 1.7B model kept below frontier/strong models to reduce invalid_response
+      notes: Small 1.7B model kept at bottom; repeated invalid_response in production
     - id: liquid/lfm-2.5-2.6b:free
       health: healthy
       health_score: 100
@@ -375,29 +379,32 @@ registry:
       task_fit: 91
       quality_evidence: openrouter-free-catalog-capability
       tier: mid
-    - priority: 13
+    - priority: 403
       id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
       free: true
       chat_capable: true
       json_capable: true
       response_format: false
-      base_quality: 82
-      task_fit: 90
+      base_quality: 62
+      task_fit: 60
       quality_evidence: openrouter-free-catalog-capability
       tier: mid
+      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
+        only'
     - id: nvidia/nemotron-3.5-lightning:free
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
-      base_quality: 80
-      task_fit: 86
+      response_format: false
+      base_quality: 64
+      task_fit: 62
       quality_evidence: openrouter-free-catalog-dec-2026
-      priority: 14
+      priority: 402
       health: healthy
       health_score: 100
       tier: mid
-      notes: 30B total / 3B active MoE, 1M ctx, verified Dec 2026
+      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
+        only'
   - family: groq
     credential_env: GROQ_API_KEY
     pricing_mode: free-plan
@@ -618,4 +625,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-27T10:16:23.300183+00:00'
+  last_refresh: '2026-12-28T07:59:00+00:00'

@@ -478,10 +478,11 @@ def rank_deployments_for_runtime(
     """
     health_data = health if isinstance(health, dict) else _load_health()
     models = health_data.get("models") if isinstance(health_data, dict) else None
+    degraded_errors = {"invalid_response", "model"}
     invalid_ids: set[str] = set()
     if isinstance(models, dict):
         for key, row in models.items():
-            if isinstance(row, dict) and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
+            if isinstance(row, dict) and str(row.get("last_error") or "").strip().casefold() in degraded_errors:
                 invalid_ids.add(str(key).strip().casefold())
     sticky_norm = str(sticky_id or "").strip().casefold()
 

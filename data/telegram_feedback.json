@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798450227,
+  "updated_at": 1798452566,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32287,6 +32287,33 @@
       "content_type": "education",
       "category": "ai",
       "posted_at": 1798450227
+    },
+    "-1004482051328:2751": {
+      "chat_id": -1004482051328,
+      "message_id": 2751,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (TRT World)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "ایلون ماسک پیش‌بینی می‌کند هوش مصنوعی تا ۲۰۲۷ از انسان‌ها پیشی می‌گیرد",
+      "summary": "در گزارشی از TRT World، ایلان ماسک اعلام کرد هوش مصنوعی تا سال ۲۰۲۷ توانایی‌های فکری خود را از انسان‌ها فراتر خواهد برد. این پیش‌بینی صرفاً بر پایهٔ نظرات شخصی اوست و هنوز علمی تأیید نشده است. مقالهٔ مذکور در خبرهای Google News منتشر شد.",
+      "why_it_matters": "اگر هوش مصنوعی در سال ۲۰۲۷ به سطحی برسد که از توانایی‌های انسانی پیشی بگیرد، می‌تواند بازار کار، امنیت سایبری و تصمیم‌گیری‌های کلان را تحت فشار قرار دهد. چنین پیشرفتی نیاز به چارچوب‌های نظارتی و ایمنی قوی‌تر را برجسته می‌کند و بحث عمومی دربارهٔ ریسک‌ها و فرصت‌های اقتصادی هوش مصنوعی را تشدید می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5tMFAwckktLVZEeG5OZlRKdF9idmpvcGxUWXB4U3hXaE1Yb2dLMVJ4OVNPbTBqVi1PZW4tYUFNTUM4Vzh5c0F1VFN0SmxlZTRRcEJtajRtZGo?oc=5",
+      "source_name": "TRT World",
+      "source_domain": "www.trtworld.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-25 11:09",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE5tMFAwckktLVZEeG5OZlRKdF9idmpvcGxUWXB4U3hXaE1Yb2dLMVJ4OVNPbTBqVi1PZW4tYUFNTUM4Vzh5c0F1VFN0SmxlZTRRcEJtajRtZGo?oc=5",
+      "posted_at": 1798452539
     }
   }
 }

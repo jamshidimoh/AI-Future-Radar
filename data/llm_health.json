@@ -42,12 +42,6 @@
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "openrouter:prime-intellect/intellect-4:free": {
-      "failures": 1,
-      "disabled_until": 1798447404.076,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
     "openrouter:particle-ai/particle-1:free": {
       "failures": 1,
       "disabled_until": 1798450965.93,
@@ -89,6 +83,18 @@
       "disabled_until": 1798450965.93,
       "last_error": "invalid_response",
       "last_success": 0
+    },
+    "groq:openai/gpt-oss-20b": {
+      "failures": 1,
+      "disabled_until": 1798453828.157,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:prime-intellect/intellect-4:free": {
+      "failures": 1,
+      "disabled_until": 1798453828.157,
+      "last_error": "invalid_response",
+      "last_success": 0
     }
   },
   "providers": {
@@ -103,12 +109,12 @@
       "last_error": "quota"
     }
   },
-  "updated_at": 1798447365.930382,
+  "updated_at": 1798450228.1568868,
   "version": 1,
   "telemetry": {
-    "observed_failures": 143,
-    "observed_events": 174,
-    "updated_at": 1798447365.930382
+    "observed_failures": 71,
+    "observed_events": 82,
+    "updated_at": 1798450228.1568868
   },
   "observed_failures": 0,
   "observed_events": 0

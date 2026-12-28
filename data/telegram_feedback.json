@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798447365,
+  "updated_at": 1798450227,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32275,6 +32275,18 @@
       "source_published_at": "2024-06-27 07:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPLUJmQnZzelIxLUNKNTBfMkl6d2VxTHNBRGxaYnd4MDcwTE5MY1lNd25vQVVfbmY1V0k4TG1NSlo5YTRQdDNwc2YwV3VPcnQ4S3VENV9BaEt6TmRidXY5bUJVeXF5TUdRZTBCdUhZR2lJSkFTVHBRaHozNVVSeTZlUWZvb205c180TENPQUNWdXpTY1I4X3lXd2wxaVlGdw?oc=5",
       "posted_at": 1798447364
+    },
+    "-1004482051328:2750": {
+      "chat_id": -1004482051328,
+      "message_id": 2750,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "content_type": "education",
+      "category": "ai",
+      "posted_at": 1798450227
     }
   }
 }

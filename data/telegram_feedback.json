@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798409737,
+  "updated_at": 1798447365,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32226,6 +32226,55 @@
       "source_published_at": "2026-07-06 07:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQM01rWHBnaEZNZUdVNmhOb3ZFWnFzaXQ5czRSWDBoYjJ6TzZocVZtOWljN0pPekZYUnRJY01COWQ3RzVUb0JvRFdyR242aVoySDVHTjZrcVJTeXhlQkd3dG4tbXVPM1pBMkExNV9KcEtlSENwcDl1d3BUazlwNkZ6V0NJNlVMQkJaVllxUUt6TEhBYVIxRElmTkphTFlhcE9RdDktaEs1NVFNY3Q0c2tTV2Q4OWpYZFc5cDRuYkpEeldndnMwZEhNZUh4ZHdvWjBjUmdfVE5WQnhwYlU?oc=5",
       "posted_at": 1798409736
+    },
+    "-1004482051328:2748": {
+      "chat_id": -1004482051328,
+      "message_id": 2748,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "آزمایش گربه‌کوتاه و نکات مربوط به هوش مصنوعی - Sergey Levine",
+      "summary": "در مصاحبه‌ای با Dwarkesh Patel، Sergey Levine به آزمایشی با گربه‌کوتاه اشاره کرد که به‌نظر می‌رسد نشان‌دهندهٔ محدودیت‌های فعلی هوش مصنوعی در یادگیری از تعامل مستقیم با محیط فیزیکی باشد. او بیان کرد که مدل‌های کنونی AI عمدتاً بر داده‌های تصویری یا شبیه‌سازی‌های محدود آموزش می‌بینند، در حالی که گربه‌کوتاه مهارت‌های تعادل و شکار را از طریق تجربهٔ بدنی کسب می‌کند.",
+      "description": "Full episode: https://www.youtube.com/watch?v=ZEheHVY89Iw\nMe on twitter: https://x.com/dwarkesh_sp",
+      "why_it_matters": "درک این تفاوت می‌تواند به پژوهشگران کمک کند تا روش‌های جدیدی برای ترکیب یادگیری بدنی در سیستم‌های هوش مصنوعی بررسی کنند. چنین رویکردهایی می‌توانند بهبود پیش‌بینی رفتارهای فیزیکی و توسعهٔ روبات‌های تعبیه‌شده را تسهیل کنند. این موضوع برای کاربردهای صنعتی و پزشکی که نیاز به واکنش لحظه‌ای به محیط دارند، اهمیت دارد.",
+      "link": "https://www.youtube.com/watch?v=7FX5TsygXzc",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "source_published_at": "2026-12-27 18:58",
+      "canonical_url": "https://www.youtube.com/watch?v=7FX5TsygXzc",
+      "posted_at": 1798447361
+    },
+    "-1004482051328:2749": {
+      "chat_id": -1004482051328,
+      "message_id": 2749,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (The Economist)",
+      "content_type": "leader_signal",
+      "category": "ai",
+      "leader": "Ilya Sutskever",
+      "watch_person": "Ilya Sutskever",
+      "title": "آزمایشگاه جدید و مقاله‌ای نو، دوباره به‌جنگ قدیمی هوش مصنوعی می‌انجامند",
+      "summary": "مقاله‌ای در نشریه The Economist با عنوان «A new lab and a new paper reignite an old AI debate» منتشر شد. عنوان این مقاله نشان می‌دهد که یک آزمایشگاه تازه تأسیس و یک مقاله جدید، بحثی پیشین در حوزه هوش مصنوعی را دوباره به‌وجود آورده‌اند. این بازنگری بر سر موضوعات قدیمی هوش مصنوعی توجه خوانندگان را جلب می‌کند.",
+      "why_it_matters": "تجلیل از یک بحث پیشین در هوش مصنوعی می‌تواند نشانگر این باشد که مسائلی که پیش‌تر مطرح شده‌اند هنوز به‌طور کامل حل نشده‌اند و پژوهشگران و سیاست‌گذاران ممکن است دوباره به آن‌ها بپردازند. این بازگشت می‌تواند زمینه‌ساز بررسی‌های تازه و ارزیابی‌های جدید در زمینه توسعه مسئولانه هوش مصنوعی شود. همچنین، توجه عمومی به چنین مباحث می‌تواند فشار برای شفاف‌سازی و تدوین چارچوب‌های نظارتی را افزایش دهد.",
+      "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxPLUJmQnZzelIxLUNKNTBfMkl6d2VxTHNBRGxaYnd4MDcwTE5MY1lNd25vQVVfbmY1V0k4TG1NSlo5YTRQdDNwc2YwV3VPcnQ4S3VENV9BaEt6TmRidXY5bUJVeXF5TUdRZTBCdUhZR2lJSkFTVHBRaHozNVVSeTZlUWZvb205c180TENPQUNWdXpTY1I4X3lXd2wxaVlGdw?oc=5",
+      "source_name": "The Economist",
+      "source_domain": "www.economist.com",
+      "source_tier": 2,
+      "source_type": "news_aggregator",
+      "editorial_lane": "voices_perspectives",
+      "source_published_at": "2024-06-27 07:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMingFBVV95cUxPLUJmQnZzelIxLUNKNTBfMkl6d2VxTHNBRGxaYnd4MDcwTE5MY1lNd25vQVVfbmY1V0k4TG1NSlo5YTRQdDNwc2YwV3VPcnQ4S3VENV9BaEt6TmRidXY5bUJVeXF5TUdRZTBCdUhZR2lJSkFTVHBRaHozNVVSeTZlUWZvb205c180TENPQUNWdXpTY1I4X3lXd2wxaVlGdw?oc=5",
+      "posted_at": 1798447364
     }
   }
 }

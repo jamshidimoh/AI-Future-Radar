@@ -15,6 +15,11 @@ _TIER1_DOMAIN_MARKERS = (
     "machinelearning.apple.com", "microsoft.com", "engineering.fb.com", "aws.amazon.com",
     # Philosophy / philosophy-of-AI authoritative reference and scholarly publisher domains.
     "plato.stanford.edu", "cambridge.org", "academic.oup.com",
+    # High-signal primary research, open-weight labs, and engineering publications.
+    "arxiv.org", "huggingface.co", "bair.berkeley.edu", "ai.meta.com",
+    "mistral.ai", "x.ai", "cohere.com", "deepseek.com", "epoch.ai",
+    "alignmentforum.org", "lmsys.org", "github.blog",
+    "developers.googleblog.com", "qwenlm.github.io", "allenai.org",
 )
 _TIER2_DOMAIN_MARKERS = (
     "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "cnbc.com", "forbes.com",
@@ -28,6 +33,8 @@ _TIER1_NAME_MARKERS = (
     "stanford encyclopedia of philosophy", "cambridge university press", "oxford academic",
     "microsoft research", "apple machine learning research", "engineering at meta",
     "aws machine learning blog", "nvidia developer blog",
+    "arxiv", "hugging face", "berkeley ai research", "meta ai",
+    "mistral ai", "epoch ai", "alignment forum", "allen institute", "ai2",
 )
 _TIER2_NAME_MARKERS = (
     "reuters", "associated press", "bbc", "cnbc", "forbes", "mit technology review",

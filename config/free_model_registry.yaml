@@ -32,14 +32,14 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 90.088
-      verified_at: '2026-12-27T10:16:23.300049+00:00'
+      catalog_score: 90.046
+      verified_at: '2026-12-28T11:29:13.039843+00:00'
       free: true
       chat_capable: true
       json_capable: true
-      response_format: false
-      base_quality: 68
-      task_fit: 65
+      response_format: true
+      base_quality: 68.0
+      task_fit: 65.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 400
       tier: frontier
@@ -75,15 +75,15 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: false
-      base_quality: 67
-      task_fit: 64
+      response_format: true
+      base_quality: 67.0
+      task_fit: 64.0
       quality_evidence: openrouter-free-catalog-dec-2026
       priority: 401
       health: healthy
       health_score: 100
-      catalog_score: 84.666
-      verified_at: '2026-12-27T10:16:23.299960+00:00'
+      catalog_score: 84.624
+      verified_at: '2026-12-28T11:29:13.039760+00:00'
       tier: strong
       notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
         only'
@@ -124,8 +124,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 82.612
-      verified_at: '2026-12-27T10:16:23.300037+00:00'
+      catalog_score: 82.57
+      verified_at: '2026-12-28T11:29:13.039831+00:00'
     - id: ~z-ai/glm-latest:free
       free: true
       chat_capable: true
@@ -137,8 +137,8 @@ registry:
       priority: 9
       health: healthy
       health_score: 100
-      catalog_score: 79.808
-      verified_at: '2026-12-27T10:16:23.300071+00:00'
+      catalog_score: 79.766
+      verified_at: '2026-12-28T11:29:13.039864+00:00'
       tier: strong
     - id: z-ai/glm-5.3:free
       free: true
@@ -151,8 +151,8 @@ registry:
       priority: 2
       health: healthy
       health_score: 100
-      catalog_score: 79.778
-      verified_at: '2026-12-27T10:16:23.300088+00:00'
+      catalog_score: 79.736
+      verified_at: '2026-12-28T11:29:13.039879+00:00'
       tier: frontier
       notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
     - id: qwen/qwen3.8-27b:free
@@ -221,34 +221,6 @@ registry:
       health_score: 100
       catalog_score: 67.335
       verified_at: '2026-09-25T08:49:26.651142+00:00'
-    - id: ~recursive/flint-latest:free
-      free: true
-      chat_capable: true
-      json_capable: true
-      response_format: false
-      base_quality: 52
-      task_fit: 48
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
-      health: healthy
-      health_score: 100
-      catalog_score: 67.021
-      verified_at: '2026-12-27T10:16:23.299984+00:00'
-      notes: 'Demoted Dec 28: alias of flint-v1.1 with repeated invalid_response'
-    - id: recursive/flint-v1.1:free
-      free: true
-      chat_capable: true
-      json_capable: true
-      response_format: false
-      base_quality: 52
-      task_fit: 48
-      quality_evidence: openrouter-free-catalog-capability
-      priority: 500
-      health: healthy
-      health_score: 100
-      catalog_score: 67.019
-      verified_at: '2026-12-27T10:16:23.299996+00:00'
-      notes: 'Demoted Dec 28: repeated invalid_response in production'
     - id: xingchen-agi/xing4.0-29b-a4b:free
       free: true
       chat_capable: true
@@ -262,6 +234,34 @@ registry:
       health_score: 100
       catalog_score: 67.013
       verified_at: '2026-11-10T11:11:55.152688+00:00'
+    - id: ~recursive/flint-latest:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 52.0
+      task_fit: 48.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 66.979
+      verified_at: '2026-12-28T11:29:13.039784+00:00'
+      notes: 'Demoted Dec 28: alias of flint-v1.1 with repeated invalid_response'
+    - id: recursive/flint-v1.1:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: true
+      base_quality: 52.0
+      task_fit: 48.0
+      quality_evidence: openrouter-free-catalog-capability
+      priority: 500
+      health: healthy
+      health_score: 100
+      catalog_score: 66.977
+      verified_at: '2026-12-28T11:29:13.039795+00:00'
+      notes: 'Demoted Dec 28: repeated invalid_response in production'
     - priority: 3
       id: nvidia/nemotron-3-super-120b-a12b:free
       free: true
@@ -299,8 +299,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 61.888
-      verified_at: '2026-12-27T10:16:23.300114+00:00'
+      catalog_score: 61.846
+      verified_at: '2026-12-28T11:29:13.039904+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Fast MoE multilingual model, 262K ctx
@@ -314,22 +314,22 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 61.851
-      verified_at: '2026-12-27T10:16:23.300127+00:00'
+      catalog_score: 61.809
+      verified_at: '2026-12-28T11:29:13.039913+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Strong multilingual/Persian instruction following, 262K ctx
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 61.383
-      verified_at: '2026-12-27T10:16:23.300020+00:00'
+      catalog_score: 61.341
+      verified_at: '2026-12-28T11:29:13.039817+00:00'
       free: true
       chat_capable: true
       json_capable: true
-      response_format: false
-      base_quality: 50
-      task_fit: 45
+      response_format: true
+      base_quality: 50.0
+      task_fit: 45.0
       quality_evidence: openrouter-free-catalog-capability
       priority: 500
       tier: compact
@@ -379,18 +379,6 @@ registry:
       task_fit: 91
       quality_evidence: openrouter-free-catalog-capability
       tier: mid
-    - priority: 403
-      id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
-      free: true
-      chat_capable: true
-      json_capable: true
-      response_format: false
-      base_quality: 62
-      task_fit: 60
-      quality_evidence: openrouter-free-catalog-capability
-      tier: mid
-      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
-        only'
     - id: nvidia/nemotron-3.5-lightning:free
       free: true
       chat_capable: true
@@ -402,6 +390,18 @@ registry:
       priority: 402
       health: healthy
       health_score: 100
+      tier: mid
+      notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
+        only'
+    - priority: 403
+      id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+      free: true
+      chat_capable: true
+      json_capable: true
+      response_format: false
+      base_quality: 62
+      task_fit: 60
+      quality_evidence: openrouter-free-catalog-capability
       tier: mid
       notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
         only'
@@ -625,4 +625,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-28T07:59:00+00:00'
+  last_refresh: '2026-12-28T11:29:13.039948+00:00'

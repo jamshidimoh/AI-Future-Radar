@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798538669,
+  "updated_at": 1798562100,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32416,6 +32416,45 @@
       "source_published_at": "2019-08-21 07:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMiY0FVX3lxTE94N1U5UVM5LTJLWHVuYmJaQU9wWjB2UXQxaUdDWGxkSmY3Q0d6Sk03dkYzV1VaM3Q5LVdZODV1dHdCVDRhb0pva3BYUmJBVEduWEN2MFVhSEY3MHQxX2J4M2RBYw?oc=5",
       "posted_at": 1798533810
+    },
+    "-1004482051328:2756": {
+      "chat_id": -1004482051328,
+      "message_id": 2756,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (The Economic Times)",
+      "content_type": "leader_signal",
+      "category": "ai",
+      "leader": "Andrew Ng",
+      "watch_person": "Andrew Ng",
+      "person_name": "Andrew Ng",
+      "people_lane": true,
+      "title": "مصاحبهٔ Andrew Ng: مسئول سوءاستفاده از هوش مصنوعی کیست؟",
+      "summary": "The Economic Times یک مصاحبه با Andrew Ng، متخصص هوش مصنوعی، تحت عنوان «Who is responsible for AI misuse?‌» منتشر کرده است. در این گفت‌وگو Ng از مسئولیت‌پذیری در مواجهه با کاربردهای مخرب هوش مصنوعی سؤال می‌شود. تمرکز مصاحبه بر این است که چه کسی باید در قبال سوءاستفاده‌های AI پاسخگو باشد.",
+      "why_it_matters": "تشخیص واضح مسئولیت در سوءاستفاده‌های هوش مصنوعی می‌تواند چارچوب‌های قانونی و نظارتی را شکل دهد. اگر نقش‌های توسعه‌دهندگان، کاربران یا نهادهای نظارتی مشخص شود، سیاست‌گذاران می‌توانند قوانین مسئولیت‌پذیری هدفمند تدوین کنند. این امر به کاهش ریسک‌های اخلاقی و امنیتی مرتبط با فناوری‌های پیشرفته کمک می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB3dTZUZTlDdUlWaTNpampheFR2MFBmS21zRHRXUEExSGl3cl96NHpWY0RjbjBuTUxqQnJHbnB2dEZJenNHRnI3RGhCeDJMWmI5QXlsbjI4cGVrTF9xMVBTaXF3?oc=5",
+      "source_name": "The Economic Times",
+      "source_domain": "economictimes.indiatimes.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-28 15:27",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiYkFVX3lxTFB3dTZUZTlDdUlWaTNpampheFR2MFBmS21zRHRXUEExSGl3cl96NHpWY0RjbjBuTUxqQnJHbnB2dEZJenNHRnI3RGhCeDJMWmI5QXlsbjI4cGVrTF9xMVBTaXF3?oc=5",
+      "posted_at": 1798561889
+    },
+    "-1004482051328:2757": {
+      "chat_id": -1004482051328,
+      "message_id": 2757,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "content_type": "education",
+      "category": "ai",
+      "posted_at": 1798562100
     }
   }
 }

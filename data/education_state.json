@@ -1,15 +1,16 @@
 {
   "version": 8,
-  "next_lesson": 4,
-  "next_slot": 3,
+  "next_lesson": 5,
+  "next_slot": 4,
   "completed": [
     1,
     2,
-    3
+    3,
+    4
   ],
   "restart_generation": 2,
   "restart_date": "2026-11-03",
   "restart_reason": "full_curriculum_redesign_v3_scientific_pedagogy",
-  "updated_at": 1798450228,
+  "updated_at": 1798562100,
   "curriculum_version": "3.0"
 }

@@ -1,57 +1,27 @@
 {
   "models": {
-    "openrouter:google/gemma-4-31b-it:free": {
-      "failures": 1,
-      "disabled_until": 1798540325.214,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:particle-ai/particle-1:free": {
-      "failures": 1,
-      "disabled_until": 1798540325.214,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:~recursive/flint-latest:free": {
-      "failures": 1,
-      "disabled_until": 1798540325.214,
-      "last_error": "quota",
-      "last_success": 0
-    },
     "groq:openai/gpt-oss-120b": {
       "failures": 1,
-      "disabled_until": 1798538794.903,
+      "disabled_until": 1798562959.878,
       "last_error": "quota",
-      "last_success": 0
-    },
-    "cloudflare-ai:@cf/meta/llama-4-scout-17b-16e-instruct": {
-      "failures": 1,
-      "disabled_until": 1798542270.021,
-      "last_error": "rate_limit",
       "last_success": 0
     },
     "github-models:openai/gpt-4o": {
       "failures": 1,
-      "disabled_until": 1798542270.021,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "github-models:openai/gpt-4o-mini": {
-      "failures": 1,
-      "disabled_until": 1798542270.021,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "github-models:meta/meta-llama-3.1-70b-instruct": {
-      "failures": 1,
-      "disabled_until": 1798542270.021,
+      "disabled_until": 1798565700.883,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "groq:openai/gpt-oss-20b": {
       "failures": 1,
-      "disabled_until": 1798542270.021,
+      "disabled_until": 1798565700.883,
       "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:z-ai/glm-5.3:free": {
+      "failures": 1,
+      "disabled_until": 1798565700.883,
+      "last_error": "quota",
       "last_success": 0
     }
   },
@@ -61,23 +31,23 @@
       "disabled_until": 1798568399.786,
       "last_error": "wallet"
     },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1798558325.214,
-      "last_error": "quota"
-    },
     "cloudflare-ai": {
       "failures": 1,
       "disabled_until": 1798588800.0,
       "last_error": "quota"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1798583700.883,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1798538670.020934,
+  "updated_at": 1798562100.8825867,
   "version": 1,
   "telemetry": {
-    "observed_failures": 53,
-    "observed_events": 67,
-    "updated_at": 1798538670.020934
+    "observed_failures": 143,
+    "observed_events": 177,
+    "updated_at": 1798562100.8825867
   },
   "observed_failures": 0,
   "observed_events": 0

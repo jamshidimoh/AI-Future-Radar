@@ -1,65 +1,43 @@
 {
   "models": {
-    "groq:openai/gpt-oss-120b": {
+    "openrouter:prime-intellect/intellect-4:free": {
       "failures": 1,
-      "disabled_until": 1798482781.881,
-      "last_error": "quota",
+      "disabled_until": 1798517487.468,
+      "last_error": "rate_limit",
       "last_success": 0
     },
-    "kiraai:kira-auto": {
+    "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1798485599.786,
-      "last_error": "quota",
+      "disabled_until": 1798517487.468,
+      "last_error": "rate_limit",
       "last_success": 0
     },
-    "groq:openai/gpt-oss-20b": {
+    "cloudflare-ai:@cf/meta/llama-4-scout-17b-16e-instruct": {
       "failures": 1,
-      "disabled_until": 1798485599.786,
+      "disabled_until": 1798517487.468,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:z-ai/glm-5.3:free": {
       "failures": 1,
-      "disabled_until": 1798485599.786,
-      "last_error": "quota",
-      "last_success": 0
-    },
-    "github-models:openai/gpt-4o-mini": {
-      "failures": 1,
-      "disabled_until": 1798485599.786,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "github-models:meta/meta-llama-3.1-70b-instruct": {
-      "failures": 1,
-      "disabled_until": 1798485599.786,
+      "disabled_until": 1798517487.468,
       "last_error": "rate_limit",
       "last_success": 0
     }
   },
   "providers": {
-    "cloudflare-ai": {
-      "failures": 1,
-      "disabled_until": 1798502400.0,
-      "last_error": "quota"
-    },
     "kiraai": {
       "failures": 1,
       "disabled_until": 1798568399.786,
       "last_error": "wallet"
-    },
-    "openrouter": {
-      "failures": 1,
-      "disabled_until": 1798503599.786,
-      "last_error": "quota"
     }
   },
-  "updated_at": 1798481999.7862525,
+  "updated_at": 1798513887.4681516,
   "version": 1,
   "telemetry": {
-    "observed_failures": 150,
-    "observed_events": 199,
-    "updated_at": 1798481999.7862525
+    "observed_failures": 36,
+    "observed_events": 112,
+    "updated_at": 1798513887.4681516
   },
   "observed_failures": 0,
   "observed_events": 0

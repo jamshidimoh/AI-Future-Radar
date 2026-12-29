@@ -1,0 +1,717 @@
+From bc0e269c417fb48966c4594f428505e69dceecec Mon Sep 17 00:00:00 2001
+From: AI Future Radar Maintainer <maintainer@local>
+Date: Tue, 29 Dec 2026 07:20:09 +0000
+Subject: [PATCH] feat(education): rewrite pedagogy blueprint, anti-repetition
+ QA, formatter, and fallback
+
+---
+ scripts/education_recovery.py          |  47 ++++++---
+ src/education_quality.py               | 132 ++++++++++++++++++++++++-
+ src/educational_content.py             |  67 +++++++++----
+ src/educational_telegram_style.py      | 113 ++++++++++++---------
+ tests/test_educational_content.py      |   2 +-
+ tests/test_expanded_sections.py        |  18 ++--
+ tests/test_phase8_education_rewrite.py | 124 +++++++++++++++++++++++
+ 7 files changed, 412 insertions(+), 91 deletions(-)
+ create mode 100644 tests/test_phase8_education_rewrite.py
+
+diff --git a/scripts/education_recovery.py b/scripts/education_recovery.py
+index fe309e1a..ba699d69 100644
+--- a/scripts/education_recovery.py
++++ b/scripts/education_recovery.py
+@@ -19,26 +19,49 @@ from src.education_source_policy import assess_source, validate_current_sources
+ 
+ def _deterministic_education_item(lesson: dict, verified_sources: list[dict]) -> dict:
+     a, b = lesson["a"], lesson["b"]
++    title = str(lesson.get("title", "")).strip() or f"{a['fa']} و {b['fa']}"
++    domain = str(lesson.get("domain", "")).strip() or "هوش مصنوعی"
++    relation = str(lesson.get("relation", "")).strip() or (
++        f"{a['fa']} چارچوب اصلی را تعیین می‌کند و {b['fa']} بخشی مشخص از اجرا یا مدل‌سازی را می‌سازد."
++    )
++    source_names = [str(s.get("name", "")).strip() for s in verified_sources[:2] if str(s.get("name", "")).strip()]
++    source_note = " و ".join(source_names) if source_names else "منابع علمی جاری درس"
++    practice = str(lesson.get("practice", "")).strip()
++    default_example = (
++        f"نخست سهم {a['fa']} را در صورت‌بندی مسئله مشخص می‌کند و سپس نقش {b['fa']} را در ارزیابی خروجی می‌سنجد."
++    )
++    example_body = (
++        f"به‌صورت فرضی، فرض کن یک تیم مهندسی در حوزه {domain} قصد دارد روی مسئله «{title}» کار کند: "
++        f"{practice or default_example}"
++    )
+     return {
+         "content_type": "education", "category": "ai",
+         "education_id": int(lesson.get("id", 0) or 0),
+         "education_status": lesson.get("status", "established"),
+-        "education_title": lesson.get("title", ""),
++        "education_title": title,
+         "education_term_a": a["term"], "education_term_a_fa": a["fa"],
+         "education_term_b": b["term"], "education_term_b_fa": b["fa"],
+-        "term_a_definition": a["seed"],
+-        "term_a_simple": f"{a['fa']} را می‌توان به‌صورت ساده این‌گونه دید: {a['seed']}",
+-        "term_b_definition": b["seed"],
+-        "term_b_simple": f"{b['fa']} را می‌توان به‌صورت ساده این‌گونه دید: {b['seed']}",
+-        "technical_explanation": f"سازوکار فنی درس از ترکیب دو تعریف پایه و رابطه مستند آن‌ها به دست می‌آید: {a['seed']}؛ در سوی دیگر {b['seed']}؛ بنابراین باید نقش محاسباتی یا عملیاتی هرکدام را جداگانه تحلیل کرد.",
+-        "relationship": lesson.get("relation", ""),
+-        "common_misconception": f"برداشت نادرست این است که {a['term']} و {b['term']} مترادف یا قابل جایگزینی‌اند؛ رابطه پایه درس نشان می‌دهد مرز دقیق آن‌ها باید حفظ شود.",
+-        "example": f"در یک سامانه مرتبط با «{lesson.get('title', '').strip() or a['term']}»، مفهوم {a['term']} می‌تواند بخش نخست مسئله را پوشش دهد و {b['term']} نقش مکمل آن را در اجرای سامانه ایفا کند؛ ترکیب این دو باید با هدف، محدودیت‌ها و شیوه ارزیابی سامانه سازگار باشد.",
+-        "takeaway": f"نکته کلیدی این درس این است که {a['term']} و {b['term']} دو مفهوم متمایزند اما در طراحی و اجرای سامانه‌های AI می‌توانند مکمل یکدیگر باشند؛ مرزبندی دقیق آن‌ها باعث می‌شود معماری، اجرا و ارزیابی با هم اشتباه نشوند.",
+-        "education_module": lesson.get("module_title", lesson.get("domain", "هوش مصنوعی")), "education_domain": lesson.get("domain", ""),
++        "term_a_definition": a["seed"].strip(),
++        "term_a_simple": f"اگر بخواهیم از زاویه کاربرد روزمره نگاه کنیم، {a['fa']} کمک می‌کند صورت مسئله در «{domain}» روشن و قابل‌سنجش بماند.",
++        "term_b_definition": b["seed"].strip(),
++        "term_b_simple": f"در عمل، {b['fa']} مثل لایه تخصصی‌تری عمل می‌کند که جزئیات اجرا، تصمیم یا یادگیری را در پروژه مشخص می‌کند.",
++        "technical_explanation": (
++            f"از دیدگاه محاسباتی و مهندسی، در تحلیل «{title}» ابتدا ورودی و قیدهای مسئله با معیارهای {a['term']} "
++            f"مدل می‌شوند و سپس رفتار عملیاتی از طریق سازوکار {b['term']} کنترل یا اندازه‌گیری می‌شود؛ جزئیات بیشتر در {source_note} مستند شده است."
++        ),
++        "relationship": relation,
++        "common_misconception": (
++            f"یک خطای رایج این است که {a['fa']} و {b['fa']} یکسان در نظر گرفته شوند، "
++            "درحالی‌که در طراحی سامانه، سطح انتزاع و معیار ارزیابی این دو با هم تفاوت دارد."
++        ),
++        "example": example_body,
++        "takeaway": (
++            f"پیش از انتخاب ابزار یا معماری در پروژه‌های {domain}، ابتدا مشخص کن نیاز اصلی به سطح {a['term']} برمی‌گردد یا {b['term']}."
++        ),
++        "education_module": lesson.get("module_title", domain), "education_domain": domain,
+         "education_core_question": lesson.get("core_question", f"تفاوت {a['term']} و {b['term']} چیست؟"),
+         "education_learning_outcome": lesson.get("learning_outcome", f"تعریف و تمایز {a['term']} و {b['term']} در یک مسئله واقعی."),
+-        "education_practice": lesson.get("practice", "یک مثال کاربردی بساز و محدودیت هر مفهوم را مشخص کن."),
++        "education_practice": practice or "یک مثال کاربردی بساز و محدودیت هر مفهوم را مشخص کن.",
+         "education_sources": verified_sources,
+         "_provider": "deterministic curriculum fallback",
+         "_review_provider": "source-grounded deterministic QA",
+diff --git a/src/education_quality.py b/src/education_quality.py
+index 7c6d0ed9..74cf296d 100644
+--- a/src/education_quality.py
++++ b/src/education_quality.py
+@@ -1,6 +1,7 @@
+ """Deterministic quality gates for source-grounded educational lessons."""
+ from __future__ import annotations
+ 
++import re
+ from typing import Any
+ 
+ from src.education_source_policy import validate_current_sources
+@@ -17,6 +18,128 @@ REQUIRED_FIELDS = (
+     "technical_explanation", "relationship", "common_misconception", "example", "takeaway",
+ )
+ 
++# Differentiated minimum substance floors (characters) per pedagogical role.
++FIELD_MIN_LENGTHS: dict[str, int] = {
++    "term_a_definition": 65,
++    "term_a_simple": 45,
++    "term_b_definition": 65,
++    "term_b_simple": 45,
++    "technical_explanation": 70,
++    "relationship": 55,
++    "common_misconception": 45,
++    "example": 60,
++    "takeaway": 45,
++}
++
++# Pairs of fields whose pedagogical roles must remain strictly distinct.
++NON_OVERLAP_PAIRS: tuple[tuple[str, str], ...] = (
++    ("term_a_definition", "term_a_simple"),
++    ("term_b_definition", "term_b_simple"),
++    ("term_a_definition", "technical_explanation"),
++    ("term_b_definition", "technical_explanation"),
++    ("term_a_definition", "term_b_definition"),
++    ("relationship", "takeaway"),
++)
++
++# Generic filler / copy-paste fallback phrases that indicate hollow pedagogy.
++BOILERPLATE_PHRASES: tuple[str, ...] = (
++    "را می‌توان به‌صورت ساده این‌گونه دید",
++    "سازوکار فنی درس از ترکیب دو تعریف پایه",
++    "بخش نخست مسئله را پوشش دهد",
++    "در سوی دیگر",
++    "رابطه پایه درس نشان می‌دهد مرز دقیق آن‌ها باید حفظ شود",
++    "مرزبندی دقیق آن‌ها باعث می‌شود معماری، اجرا و ارزیابی با هم اشتباه نشوند",
++)
++
++_STOPWORDS = frozenset({
++    "و", "در", "به", "از", "که", "را", "این", "آن", "با", "برای", "یک", "است",
++    "هست", "شد", "شود", "می", "نمی", "تا", "یا", "اما", "هم", "اگر", "چون",
++    "بر", "روی", "زیر", "بین", "پس", "پیش", "نیز", "خود", "آن‌ها", "آنها",
++    "این‌ها", "اینها", "هر", "همه", "باید", "تواند", "کنند", "کند", "دهند",
++    "دهد", "دارد", "دارند", "شوند", "بود", "بودند", "نيز", "است.",
++    "the", "and", "for", "with", "that", "this", "from", "are", "is", "of", "to", "in", "a", "an",
++})
++
++_TOKEN_RE = re.compile(r"[\u0600-\u06FF\u200C]+|[A-Za-z][A-Za-z0-9\-]*")
++_SENTENCE_SPLIT_RE = re.compile(r"[.؟!؛\n]+")
++
++
++def _normalize_for_compare(text: str) -> str:
++    return re.sub(r"\s+", " ", str(text or "").strip().lower())
++
++
++def _content_tokens(text: str, excluded: frozenset[str] = frozenset()) -> set[str]:
++    tokens: set[str] = set()
++    for match in _TOKEN_RE.findall(_normalize_for_compare(text)):
++        token = match.strip("\u200c-")
++        if len(token) < 2 or token in _STOPWORDS or token in excluded:
++            continue
++        tokens.add(token)
++    return tokens
++
++
++def _term_stopwords(item: dict[str, Any]) -> frozenset[str]:
++    raw_terms = " ".join(
++        str(item.get(k, "") or "")
++        for k in ("education_term_a", "education_term_a_fa", "education_term_b", "education_term_b_fa")
++    )
++    return frozenset(_content_tokens(raw_terms))
++
++
++def _jaccard(a: set[str], b: set[str]) -> float:
++    if not a or not b:
++        return 0.0
++    union = len(a | b)
++    return len(a & b) / union if union else 0.0
++
++
++def detect_boilerplate(item: dict[str, Any]) -> list[str]:
++    """Detect hollow template phrases that add no pedagogical value."""
++    issues: list[str] = []
++    for field in REQUIRED_FIELDS:
++        text = str(item.get(field, "") or "")
++        if any(phrase in text for phrase in BOILERPLATE_PHRASES):
++            issues.append(f"boilerplate:{field}")
++    return issues
++
++
++def detect_section_repetition(
++    item: dict[str, Any],
++    *,
++    jaccard_threshold: float = 0.62,
++    verbatim_min_chars: int = 40,
++) -> list[str]:
++    """Detect verbatim reuse or excessive lexical overlap between lesson sections."""
++    issues: list[str] = []
++    excluded = _term_stopwords(item)
++
++    for left, right in NON_OVERLAP_PAIRS:
++        left_raw = _normalize_for_compare(str(item.get(left, "") or ""))
++        right_raw = _normalize_for_compare(str(item.get(right, "") or ""))
++        if not left_raw or not right_raw:
++            continue
++
++        # 1. Verbatim copied clause/sentence detection
++        verbatim_hit = False
++        for seg in _SENTENCE_SPLIT_RE.split(left_raw):
++            clause = seg.strip()
++            if len(clause) >= verbatim_min_chars and clause in right_raw:
++                issues.append(f"verbatim_repeat:{left}:{right}")
++                verbatim_hit = True
++                break
++        if verbatim_hit:
++            continue
++
++        # 2. Content-word Jaccard overlap (skip tiny fragments)
++        tokens_l = _content_tokens(left_raw, excluded=excluded)
++        tokens_r = _content_tokens(right_raw, excluded=excluded)
++        if len(tokens_l) >= 6 and len(tokens_r) >= 6:
++            sim = _jaccard(tokens_l, tokens_r)
++            if sim >= jaccard_threshold:
++                issues.append(f"repetitive:{left}:{right}")
++
++    return issues
++
+ 
+ def source_quality(source: dict[str, Any]) -> int:
+     """Return authority score supplied by the shared source-governance policy."""
+@@ -45,11 +168,14 @@ def educational_quality_score(item: dict[str, Any], sources: list[dict[str, Any]
+         if not str(item.get(field, "")).strip():
+             issues.append(f"missing:{field}")
+     for field in REQUIRED_FIELDS:
+-        text = str(item.get(field, ""))
+-        if len(text) < 20:
++        text = str(item.get(field, "")).strip()
++        min_len = FIELD_MIN_LENGTHS.get(field, 40)
++        if text and len(text) < min_len:
+             issues.append(f"too_short:{field}")
+     if terminology_errors(item):
+         issues.append("terminology")
++    issues.extend(detect_boilerplate(item))
++    issues.extend(detect_section_repetition(item))
+     if not str(item.get("example", "")).strip():
+         issues.append("no_example")
+     if not str(item.get("relationship", "")).strip():
+@@ -62,6 +188,8 @@ def educational_quality_score(item: dict[str, Any], sources: list[dict[str, Any]
+     score -= min(60, len([x for x in issues if x.startswith("missing:") or x.startswith("too_short:")]) * 8)
+     if "terminology" in issues:
+         score -= 15
++    score -= min(30, len([x for x in issues if x.startswith("boilerplate:")]) * 10)
++    score -= min(40, len([x for x in issues if x.startswith("repetitive:") or x.startswith("verbatim_repeat:")]) * 15)
+     if any(x.startswith("source:") for x in issues):
+         score -= 25
+     return max(0, score), issues
+diff --git a/src/educational_content.py b/src/educational_content.py
+index 46a94bbe..c10addb4 100644
+--- a/src/educational_content.py
++++ b/src/educational_content.py
+@@ -14,6 +14,7 @@ import yaml
+ 
+ from src.education_dynamic_sources import dynamic_source_candidates, rank_verified_sources
+ from src.education_editor import normalize_education_item, terminology_review_prompt
++from src.education_quality import educational_quality_score
+ from src.education_source_policy import MIN_CURRENT_YEAR, assess_source, validate_current_sources
+ from src.educational_telegram_style import format_educational_post  # noqa: F401
+ from src.llm_router_light import call_llm_with_fallback, get_quality_chain
+@@ -238,28 +239,28 @@ def _generate(lesson):
+     if not source_ok:
+         print(f"[Education Source Gate] FAILED lesson={lesson.get('id')} reason={source_reason}", flush=True)
+         return None, verified_sources
+-    prompt = """تو ویراستار و نویسنده ارشد یک کانال آموزشی فارسی درباره هوش مصنوعی و فناوری هستی.
+-قواعد سخت و غیرقابل مذاکره:
+-1) دقیقاً فقط دو مفهوم اصلی را آموزش بده.
+-2) متن اصلی فارسی، روان، دقیق و ساده باشد.
+-3) برای مفاهیم پایه، English را حذف کن مگر برای فهم یا شناسایی دقیق واقعاً ضروری باشد.
+-4) برای اصطلاحات نوظهور، نام رسمی انگلیسی فقط در عنوان همان اصطلاح مجاز است؛ توضیح کاملاً فارسی باشد.
+-5) نام افراد، شرکت‌ها و محصولات غیرایرانی رسمی و انگلیسی باشند.
+-6) هیچ آوانویسی فارسی برای اصطلاح تخصصی یا نام خاص نساز.
+-7) تعریف علمی هر دو مفهوم را در حد یک توضیح کامل و مفید بنویس؛ هدف فقط رسیدن به حداقل طول نیست. برای هر تعریف، سازوکار یا ویژگی تعیین‌کننده، کاربرد یا تمایز مهمی را که مستقیماً در seed یا منابع تأییدشده وجود دارد، در متن حفظ کن.
+-8) بخش «به زبان ساده» برای هر دو مفهوم را نیز کامل و روشن بنویس و آن را صرفاً به یک جمله کوتاه تقلیل نده؛ از یک یا دو جمله توضیحیِ معنادار استفاده کن، بدون تکرار بی‌فایده.
+-9) هیچ ادعا، عدد یا تاریخ قدیمی‌تر از 2025 را به‌عنوان وضعیت جاری وارد نکن.
+-10) رابطه، مثال و نکته باید با تعریف‌ها سازگار باشند.
+-11) علاوه بر تعریف‌ها، یک توضیح فنی مستقل درباره سازوکار، فرض‌ها یا منطق ریاضی/محاسباتی دو مفهوم بنویس؛ در حدی که برای مخاطب دانشگاهی قابل فهم باشد.
+-12) یک برداشت نادرست رایج را مشخص و با یک جمله اصلاح کن.
+-13) رابطه، مثال و نکته باید با تعریف‌ها و منابع سازگار باشند؛ مثال باید واقعی یا صریحاً فرضی معرفی شود.
+-14) برای مفاهیم مرزی، محدودیت شواهد و شرط اعتبار نتیجه را روشن کن؛ ادعای تبلیغاتی را یافته علمی جلوه نده.
+-15) خروجی فقط JSON معتبر باشد.
+-JSON: {"term_a_definition":"...","term_a_simple":"...","term_b_definition":"...","term_b_simple":"...","technical_explanation":"...","relationship":"...","common_misconception":"...","example":"...","takeaway":"..."}
++    prompt = """تو معلم ارشد و نویسنده علمی یک کانال میکروآموزش فارسی درباره هوش مصنوعی هستی.
++معماری آموزشی بدون تکرار (هر بخش دقیقاً یک نقش آموزشی مستقل دارد — هیچ جمله یا تعریفی را بین بخش‌ها تکرار نکن):
++- term_a_definition (۲ جمله دقیق، ۹۰ تا ۱۸۰ کاراکتر): تعریف علمی مفهوم اول با بیان ویژگی تعیین‌کننده و مرز آن بر پایه منابع داده‌شده.
++- term_a_simple (۱ تا ۲ جمله شهودی، ۶۰ تا ۱۴۰ کاراکتر): تشبیه روزمره یا تصویر ذهنی قابل‌لمس برای مفهوم اول؛ کپی یا بازنویسی لفظ‌به‌لفظ تعریف علمی ممنوع.
++- term_b_definition (۲ جمله دقیق، ۹۰ تا ۱۸۰ کاراکتر): تعریف علمی مفهوم دوم با تمرکز بر تمایز آن از مفهوم اول.
++- term_b_simple (۱ تا ۲ جمله شهودی، ۶۰ تا ۱۴۰ کاراکتر): تشبیه روزمره یا تصویر ذهنی برای مفهوم دوم؛ بدون تکرار تعریف علمی.
++- technical_explanation (۲ جمله فنی، ۱۰۰ تا ۲۰۰ کاراکتر): سازوکار واقعی و جریان گام‌به‌گام (ورودی → پردازش → خروجی یا قید محاسباتی)؛ تعریف‌های بالا را دوباره نگو.
++- relationship (۱ تا ۲ جمله تحلیلی، ۷۰ تا ۱۶۰ کاراکتر): دقیقاً بگو این دو مفهوم کجا به هم وصل می‌شوند، کدام گسترده‌تر یا پیش‌نیاز دیگری است، و در تصمیم مهندسی چه تفاوتی ایجاد می‌کنند.
++- common_misconception (۱ تا ۲ جمله، ۶۰ تا ۱۵۰ کاراکتر): یک اشتباه رایج مشخص را بنویس و با یک دلیل روشن اصلاح کن.
++- example (۲ جمله کاربردی، ۸۰ تا ۱۸۰ کاراکتر): یک سناریوی واقعی یا صریحاً فرضی که نشان دهد هر مفهوم دقیقاً چه بخشی از مسئله را حل می‌کند.
++- takeaway (۱ جمله جمع‌بندی، ۵۵ تا ۱۳۰ کاراکتر): یک معیار عملی برای تصمیم‌گیری یا «چه چیزی را در ادامه دنبال کنیم»، نه خلاصه‌گویی تکراری از relationship.
++
++قواعد زبانی و اعتباری غیرقابل مذاکره:
++1) فارسی روان، زنده، دانشگاهیِ خوش‌خوان و دارای نیم‌فاصله درست (می‌شود، داده‌ها، برنامه‌ریزی) بنویس؛ از لحن خشک، اداری و کلیشه‌ای پرهیز کن.
++2) نام افراد، شرکت‌ها و محصولات غیرایرانی را با املای رسمی انگلیسی بنویس؛ از آوانویسی فارسی اصطلاحات تخصصی خودداری کن.
++3) هیچ ادعا، عدد یا تاریخ قدیمی‌تر از ۲۰۲۵ را به‌عنوان وضعیت جاری نیاور و ادعای تبلیغاتی را یافته علمی جلوه نده.
++4) فقط JSON معتبر با دقیقاً همین ۹ کلید برگردان:
++{"term_a_definition":"...","term_a_simple":"...","term_b_definition":"...","term_b_simple":"...","technical_explanation":"...","relationship":"...","common_misconception":"...","example":"...","takeaway":"..."}
+ """
+     user = (f"درس {lesson.get('id')}: {lesson.get('title')}\nحوزه: {lesson.get('domain', 'AI')}\nپیش‌نیازها: {lesson.get('prerequisites', [])}\nوضعیت: {status}\n"
+-            f"مفهوم اول: {a['term']} / معادل فارسی: {a['fa']}\nتعریف پایه: {a['seed']}\n"
+-            f"مفهوم دوم: {b['term']} / معادل فارسی: {b['fa']}\nتعریف پایه: {b['seed']}\n"
++            f"مفهوم اول: {a['term']} / معادل فارسی: {a['fa']}\nبذر علمی مفهوم اول: {a['seed']}\n"
++            f"مفهوم دوم: {b['term']} / معادل فارسی: {b['fa']}\nبذر علمی مفهوم دوم: {b['seed']}\n"
+             f"رابطه پایه: {lesson.get('relation', '')}\n"
+             f"پرسش راهبر: {lesson.get('core_question', '')}\n"
+             f"هدف یادگیری: {lesson.get('learning_outcome', '')}\n"
+@@ -272,6 +273,32 @@ JSON: {"term_a_definition":"...","term_a_simple":"...","term_b_definition":"..."
+     reviewed_raw, reviewed_provider = call_llm_with_fallback(terminology_review_prompt(), json.dumps({"draft": data, "term_a": a["term"], "term_b": b["term"], "status": status}, ensure_ascii=False), providers=get_quality_chain())
+     reviewed = _parse_json(reviewed_raw or "", keys) if reviewed_raw else None
+     final = normalize_education_item(reviewed or data)
++    meta_for_qa = {
++        **final,
++        "education_term_a": a["term"],
++        "education_term_a_fa": a["fa"],
++        "education_term_b": b["term"],
++        "education_term_b_fa": b["fa"],
++    }
++    score, issues = educational_quality_score(meta_for_qa, verified_sources)
++    if issues or score < 85:
++        repair_user = (
++            f"{user}\n\nپیش‌نویس قبلی به دلیل این اشکالات رد شد: {', '.join(issues) or f'score={score}'}\n"
++            f"پیش‌نویس قبلی:\n{json.dumps(final, ensure_ascii=False)}\n\n"
++            "فقط JSON اصلاح‌شده با هر ۹ کلید برگردان؛ هر بخش کوتاه را کامل کن و هرگونه تکرار لفظی یا معنایی بین بخش‌ها را حذف کن."
++        )
++        repaired_raw, repaired_provider = call_llm_with_fallback(prompt, repair_user, providers=get_quality_chain())
++        repaired = _parse_json(repaired_raw or "", keys) if repaired_raw else None
++        if repaired:
++            repaired_norm = normalize_education_item(repaired)
++            rep_score, rep_issues = educational_quality_score(
++                {**repaired_norm, "education_term_a": a["term"], "education_term_a_fa": a["fa"], "education_term_b": b["term"], "education_term_b_fa": b["fa"]},
++                verified_sources,
++            )
++            if rep_score > score or (rep_score == score and len(rep_issues) < len(issues)):
++                final = repaired_norm
++                if repaired_provider:
++                    reviewed_provider = repaired_provider
+     final["_provider"] = f"{provider or 'AI Future Radar'} + editorial QA"
+     if reviewed_provider:
+         final["_review_provider"] = reviewed_provider
+diff --git a/src/educational_telegram_style.py b/src/educational_telegram_style.py
+index 0b2904de..91910ca8 100644
+--- a/src/educational_telegram_style.py
++++ b/src/educational_telegram_style.py
+@@ -1,4 +1,4 @@
+-"""Premium, RTL-safe Telegram renderer for educational posts."""
++"""Clean, scannable, RTL-safe Telegram renderer for Persian AI micro-learning."""
+ from __future__ import annotations
+ 
+ import html
+@@ -16,15 +16,14 @@ RLM = "\u200f"
+ DIVIDER = "━━━━━━━━━━━━━━━━━━━━"
+ SHORT_DIVIDER = "──────────────"
+ # Keep the educational renderer aligned with the canonical single-message
+-# delivery guard. This leaves no gap where the renderer can produce a message
+-# that telegram_single_delivery.py will reject at the same 3900-char budget.
++# delivery guard so Telegram never rejects an over-budget lesson.
+ MAX_MESSAGE = 3900
+-# Expanded educational budgets are intentionally limited to the educational
+-# renderer. The renderer still has deterministic fallback budgets for Telegram's
+-# single-message ceiling.
++# Exported section ceilings match repository contract; balanced fallback budgets apply below.
+ MAX_DEFINITION = 650
+ MAX_SIMPLE = 380
++MAX_TECHNICAL = 420
+ MAX_RELATION = 360
++MAX_MISCONCEPTION = 280
+ MAX_EXAMPLE = 380
+ MAX_TAKEAWAY = 240
+ 
+@@ -50,14 +49,19 @@ def _latin_runs(text: str) -> str:
+         if part.startswith("<") and part.endswith(">"):
+             out.append(part)
+             continue
+-        out.append(re.sub(r"[A-Za-z][A-Za-z0-9@._+/#:&'’(),\-\s]*", lambda m: f"{LRI}{m.group(0).rstrip()}{PDI}{m.group(0)[len(m.group(0).rstrip()):]}", part))
++        out.append(
++            re.sub(
++                r"[A-Za-z][A-Za-z0-9@._+/#:&'’(),\-\s]*",
++                lambda m: f"{LRI}{m.group(0).rstrip()}{PDI}{m.group(0)[len(m.group(0).rstrip()):]}",
++                part,
++            )
++        )
+     return "".join(out)
+ 
+ 
+ def _rtl(text: str) -> str:
+-    # Bidi isolates must not span physical Telegram lines. This matters for
+-    # bilingual term labels and any definition that contains intentional
+-    # paragraph breaks: every visible line has its own RTL base direction.
++    # Bidi isolates must never span physical Telegram lines: every visible line
++    # receives its own balanced RTL base direction.
+     raw = str(text or "").replace("\r\n", "\n").replace("\r", "\n")
+     rendered = []
+     for line in raw.split("\n"):
+@@ -65,16 +69,14 @@ def _rtl(text: str) -> str:
+     return "\n".join(rendered)
+ 
+ 
+-def _ltr(text: str) -> str:
+-    return f"{LRI}{text}{PDI}"
+-
+-
+ def _english(text: str) -> str:
+     return f"{LRI}{_e(text)}{PDI}"
+ 
+ 
+ def _term_label(term: str, fa: str) -> str:
+-    return f"{_e(fa)}\n{_english(term)}" if fa and term else _e(fa or term)
++    if fa and term:
++        return f"{_e(fa)} ({_english(term)})"
++    return _e(fa or term)
+ 
+ 
+ def _source_lines(item: dict[str, Any], limit: int = 3) -> list[str]:
+@@ -89,23 +91,33 @@ def _source_lines(item: dict[str, Any], limit: int = 3) -> list[str]:
+     return out
+ 
+ 
+-def _boxed_section(icon: str, title: str, body: str) -> list[str]:
+-    return [_rtl(f"<b>{icon} {title}</b>"), "", _rtl(f"<blockquote>{body}</blockquote>")]
++def _section(icon: str, title: str, body: str, *, quoted: bool = False) -> list[str]:
++    header = _rtl(f"<b>{icon} {title}</b>")
++    content = _rtl(f"<blockquote>{body}</blockquote>") if quoted else _rtl(body)
++    return [header, content]
+ 
+ 
+ def _concept(number: str, label: str, definition: str, simple: str) -> list[str]:
+-    return [_rtl(f"<b>{number} {label}</b>"), "", _rtl(f"<blockquote>{definition}</blockquote>"), "", _rtl("💡 <b>به زبان ساده</b>"), _rtl(simple)]
++    return [
++        _rtl(f"<b>{number} {label}</b>"),
++        _rtl(f"<blockquote>{definition}</blockquote>"),
++        _rtl(f"💡 <b>به زبان ساده:</b> {simple}"),
++    ]
+ 
+ 
+ def _chatgpt_prompt(item: dict[str, Any]) -> str:
+     a = _e(item.get("education_term_a_fa")) or _e(item.get("education_term_a"))
+     b = _e(item.get("education_term_b_fa")) or _e(item.get("education_term_b"))
+-    return f"درباره «{a}» و «{b}» آموزش عمیق اما ساده فارسی ارائه کن؛ تعریف علمی، سازوکار، مثال، کاربرد، محدودیت و تفاوت‌ها را توضیح بده و فقط از منابع معتبر ۲۰۲۵+ استفاده کن."
++    return (
++        f"درباره «{a}» و «{b}» آموزش عمیق اما ساده فارسی ارائه کن؛ "
++        "تعریف علمی، سازوکار، مثال، کاربرد، محدودیت و تفاوت‌ها را توضیح بده "
++        "و فقط از منابع معتبر ۲۰۲۵+ استفاده کن."
++    )
+ 
+ 
+ def _chatgpt_cta(item: dict[str, Any]) -> list[str]:
+     url = f"https://chatgpt.com/?q={quote(_chatgpt_prompt(item), safe='')}"
+-    return [_rtl(f"<blockquote>🧠 <a href=\"{url}\"><b>آموزش عمیق‌تر با ChatGPT</b></a></blockquote>")]
++    return [_rtl(f"🧠 <a href=\"{url}\"><b>ادامه یادگیری و پرسش عمیق‌تر با ChatGPT</b></a>")]
+ 
+ 
+ def _assert_rtl_contract(lines: list[str]) -> None:
+@@ -116,39 +128,46 @@ def _assert_rtl_contract(lines: list[str]) -> None:
+             raise ValueError(f"Educational RTL contract violated: {line[:80]!r}")
+ 
+ 
+-def _render(item: dict[str, Any], budgets: tuple[int, int, int, int, int], include_sources: bool = True) -> tuple[list[str], str]:
++def _render(
++    item: dict[str, Any],
++    budgets: tuple[int, int, int, int, int, int, int],
++    include_sources: bool = True,
++) -> tuple[list[str], str]:
+     a_label = _term_label(_e(item.get("education_term_a")), _e(item.get("education_term_a_fa")))
+     b_label = _term_label(_e(item.get("education_term_b")), _e(item.get("education_term_b_fa")))
+     number = int(item.get("education_number", item.get("education_id", 0)) or 0)
+-    definition, simple, relation, example, takeaway = budgets
+-    lines: list[str] = [_rtl(f"<b>🧠 درس {number:02d} · {_e(item.get('education_module', 'هوش مصنوعی'))}</b>"), DIVIDER, ""]
++    module_name = _e(item.get("education_module", "هوش مصنوعی"))
++    definition, simple, technical, relation, misconception, example, takeaway = budgets
++
++    lines: list[str] = [
++        _rtl(f"<b>🧠 درس {number:02d} · {module_name}</b>"),
++        DIVIDER,
++    ]
++    if item.get("education_title"):
++        lines.append(_rtl(f"<b>{_e(item.get('education_title'))}</b>"))
+     if item.get("education_core_question"):
+-        lines.extend(_boxed_section("❓", "پرسش راهبر", _e(_fit(item.get("education_core_question"), 180))))
+-        lines.extend(["", SHORT_DIVIDER, ""])
++        lines.extend(["", _rtl(f"❓ <i>{_e(_fit(item.get('education_core_question'), 170))}</i>")])
+     if item.get("education_learning_outcome"):
+-        lines.extend(_boxed_section("🎯", "هدف یادگیری", _e(_fit(item.get("education_learning_outcome"), 180))))
+-        lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_concept("۱.", a_label, _e(_fit(item.get("term_a_definition"), definition)), _e(_fit(item.get("term_a_simple"), simple))))
+-    lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_concept("۲.", b_label, _e(_fit(item.get("term_b_definition"), definition)), _e(_fit(item.get("term_b_simple"), simple))))
+-    lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_boxed_section("⚙️", "سازوکار فنی", _e(_fit(item.get("technical_explanation"), 360))))
+-    lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_boxed_section("🔗", "رابطه دو مفهوم", _e(_fit(item.get("relationship"), relation))))
+-    lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_boxed_section("⚠️", "برداشت نادرست رایج", _e(_fit(item.get("common_misconception"), 180))))
++        lines.append(_rtl(f"🎯 <b>خروجی این درس:</b> {_e(_fit(item.get('education_learning_outcome'), 170))}"))
++
++    lines.extend(["", *_concept("۱.", a_label, _e(_fit(item.get("term_a_definition"), definition)), _e(_fit(item.get("term_a_simple"), simple)))])
++    lines.extend(["", *_concept("۲.", b_label, _e(_fit(item.get("term_b_definition"), definition)), _e(_fit(item.get("term_b_simple"), simple)))])
++
+     lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_boxed_section("🧩", "مثال و کاربرد", _e(_fit(item.get("example"), example))))
++    lines.extend(_section("⚙️", "سازوکار فنی", _e(_fit(item.get("technical_explanation"), technical))))
++    lines.extend(["", *_section("🔗", "رابطه دو مفهوم", _e(_fit(item.get("relationship"), relation)))])
++    lines.extend(["", *_section("⚠️", "برداشت نادرست رایج", _e(_fit(item.get("common_misconception"), misconception)))])
++    lines.extend(["", *_section("🧩", "مثال و کاربرد", _e(_fit(item.get("example"), example)))])
+     if item.get("education_practice"):
+-        lines.extend(["", SHORT_DIVIDER, ""])
+-        lines.extend(_boxed_section("✍️", "تمرین بازیابی", _e(_fit(item.get("education_practice"), 200))))
+-    lines.extend(["", SHORT_DIVIDER, ""])
+-    lines.extend(_boxed_section("📌", "نکته کلیدی", _e(_fit(item.get("takeaway"), takeaway))))
+-    lines.extend(["", DIVIDER, ""])
++        lines.extend(["", *_section("✍️", "تمرین سریع", _e(_fit(item.get("education_practice"), 180)))])
++    lines.extend(["", *_section("📌", "نکته کلیدی", _e(_fit(item.get("takeaway"), takeaway)), quoted=True)])
++
++    lines.extend(["", DIVIDER])
+     lines.extend(_chatgpt_cta(item))
+     sources = _source_lines(item, 3 if include_sources else 0)
+     if sources:
+-        lines.extend(["", DIVIDER, "", _rtl("<b>📚 منابع منتخب</b>"), "", *sources])
++        lines.extend(["", _rtl("<b>📚 منابع منتخب</b>"), *sources])
++
+     _assert_rtl_contract(lines)
+     return lines, "\n".join(lines).strip()
+ 
+@@ -157,10 +176,10 @@ def format_educational_post(item: dict[str, Any]) -> str:
+     verified = assert_publishable(item, item.get("education_sources") or [], minimum_score=85)
+     item["education_sources"] = verified
+     budget_sets = (
+-        (MAX_DEFINITION, MAX_SIMPLE, MAX_RELATION, MAX_EXAMPLE, MAX_TAKEAWAY),
+-        (480, 280, 270, 290, 180),
+-        (400, 220, 220, 240, 150),
+-        (330, 180, 180, 200, 120),
++        (MAX_DEFINITION, MAX_SIMPLE, MAX_TECHNICAL, MAX_RELATION, MAX_MISCONCEPTION, MAX_EXAMPLE, MAX_TAKEAWAY),
++        (380, 220, 300, 240, 210, 250, 175),
++        (310, 185, 250, 200, 180, 210, 150),
++        (250, 155, 210, 170, 155, 175, 130),
+     )
+     for budgets in budget_sets:
+         for include_sources in (True, False):
+diff --git a/tests/test_educational_content.py b/tests/test_educational_content.py
+index 873c726f..1b90e2aa 100644
+--- a/tests/test_educational_content.py
++++ b/tests/test_educational_content.py
+@@ -126,7 +126,7 @@ class EducationalContentTests(unittest.TestCase):
+     def test_educational_output_sanitizes_bidi_controls_and_wraps_each_line(self):
+         item = self._foundation_item()
+         item["education_term_a_fa"] = "هوش مصنوعي\u2066"
+-        item["term_a_definition"] = "عنوان آغازین\u202e\nتوضیح فارسی درباره سازوکار مدل"
++        item["term_a_definition"] = "عنوان آغازین\u202e\nتوضیح فارسی درباره سازوکار مدل هوش مصنوعی و نحوه پردازش داده در این سامانه."
+         text = format_educational_post(item)
+         for line in text.splitlines():
+             if line and line not in DIVIDERS:
+diff --git a/tests/test_expanded_sections.py b/tests/test_expanded_sections.py
+index e892f00d..59fa765c 100644
+--- a/tests/test_expanded_sections.py
++++ b/tests/test_expanded_sections.py
+@@ -48,15 +48,15 @@ class ExpandedSectionBudgetTests(unittest.TestCase):
+             "education_term_a_fa": "هوش مصنوعی",
+             "education_term_b": "Machine Learning (ML)",
+             "education_term_b_fa": "یادگیری ماشین",
+-            "term_a_definition": "تعریف علمی کافی برای آزمون کیفیت و طول.",
+-            "term_a_simple": "توضیح ساده و قابل فهم برای مفهوم اول.",
+-            "term_b_definition": "تعریف علمی کافی برای مفهوم دوم و آزمون کیفیت.",
+-            "term_b_simple": "توضیح ساده و قابل فهم برای مفهوم دوم.",
+-            "technical_explanation": "توضیح فنی کافی درباره سازوکار، فرض‌ها و تفاوت محاسباتی این دو مفهوم برای ارزیابی علمی.",
+-            "common_misconception": "برداشت نادرست این است که دو مفهوم یکسان‌اند؛ درحالی‌که تعریف و نقش عملیاتی متفاوتی دارند.",
+-            "relationship": "این دو مفهوم رابطه مشخص و قابل توضیحی دارند.",
+-            "example": "یک مثال واقعی و قابل فهم برای نمایش رابطه این دو مفهوم.",
+-            "takeaway": "نکته کلیدی درس بدون تغییر در قرارداد انتشار.",
++            "term_a_definition": "هوش مصنوعی حوزه مهندسی ساخت سامانه‌هایی است که ادراک، استدلال، پیش‌بینی و تصمیم‌گیری هدفمند انجام می‌دهند.",
++            "term_a_simple": "به زبان روزمره، سامانه‌ای است که مسئله را تحلیل می‌کند و خروجی معنادار و قابل استفاده تولید می‌کند.",
++            "term_b_definition": "یادگیری ماشین زیرشاخه‌ای است که به کمک داده و تجربه آماری، الگوها و قواعد را بدون برنامه‌نویسی صریح می‌آموزد.",
++            "term_b_simple": "به‌جای نوشتن همه شروط به‌صورت دستی، نمونه‌های واقعی نشان می‌دهیم تا الگوی پنهان استخراج شود.",
++            "technical_explanation": "در فرایند آموزش، پارامترهای شبکه با بهینه‌سازی تابع زیان روی نمایش‌های عددی داده به‌روزرسانی می‌شوند تا خطای پیش‌بینی کم شود.",
++            "common_misconception": "هر سامانه هوشمند الزاماً مبتنی بر یادگیری ماشین نیست؛ موتورهای قاعده‌محور نیز در دامنه گسترده هوش مصنوعی قرار می‌گیرند.",
++            "relationship": "یادگیری ماشین یکی از ابزارهای کلیدی درون زیست‌بوم بزرگ‌تر هوش مصنوعی برای حل مسائل مبتنی بر داده است.",
++            "example": "فیلتر تشخیص هرزنامه با بررسی هزاران پیام برچسب‌خورده، الگوهای مشکوک را می‌شناسد و ایمیل‌های تازه را دسته‌بندی می‌کند.",
++            "takeaway": "پیش از انتخاب فناوری، بررسی کن مسئله با منطق صریح حل می‌شود یا نیازمند یادگیری الگو از داده است.",
+             "education_sources": sources,
+         }
+         text = format_educational_post(item)
+diff --git a/tests/test_phase8_education_rewrite.py b/tests/test_phase8_education_rewrite.py
+new file mode 100644
+index 00000000..e0c92ca5
+--- /dev/null
++++ b/tests/test_phase8_education_rewrite.py
+@@ -0,0 +1,124 @@
++"""Regression tests for Phase 8 Education pedagogy rewrite."""
++from __future__ import annotations
++
++import importlib.util
++from pathlib import Path
++
++from src.education_quality import (
++    detect_boilerplate,
++    detect_section_repetition,
++    educational_quality_score,
++)
++from src.educational_content import load_curriculum
++from src.educational_telegram_style import MAX_MESSAGE, format_educational_post
++
++ROOT = Path(__file__).resolve().parents[1]
++RECOVERY_PATH = ROOT / "scripts" / "education_recovery.py"
++
++spec = importlib.util.spec_from_file_location("education_recovery_phase8", RECOVERY_PATH)
++recovery_mod = importlib.util.module_from_spec(spec)
++assert spec and spec.loader
++spec.loader.exec_module(recovery_mod)
++
++
++def _sample_sources() -> list[dict]:
++    return [
++        {
++            "name": "NIST AI RMF",
++            "url": "https://www.nist.gov/itl/ai-risk-management-framework",
++            "year": 2026,
++            "current_verified": True,
++            "current_status": "maintained_current",
++            "organization": "nist",
++            "authority_tier": 1,
++            "authority_score": 95,
++        },
++        {
++            "name": "Stanford AI Index 2026",
++            "url": "https://hai.stanford.edu/ai-index/2026-ai-index-report",
++            "year": 2026,
++            "current_verified": True,
++            "current_status": "dated_current",
++            "organization": "stanford",
++            "authority_tier": 1,
++            "authority_score": 95,
++        },
++    ]
++
++
++def test_detect_section_repetition_catches_verbatim_seed_copy():
++    seed = "حوزه علمی و مهندسی ساخت سامانه‌هایی برای ادراک، استدلال، یادگیری و پیش‌بینی هدفمند."
++    item = {
++        "education_term_a": "Artificial Intelligence",
++        "education_term_a_fa": "هوش مصنوعی",
++        "education_term_b": "Machine Learning",
++        "education_term_b_fa": "یادگیری ماشین",
++        "term_a_definition": seed,
++        "term_a_simple": f"به بیان ساده: {seed}",
++        "term_b_definition": "زیرحوزه‌ای از هوش مصنوعی که از داده برای آموختن الگوها و تنظیم وزن مدل استفاده می‌کند.",
++        "term_b_simple": "به جای نوشتن دستی همه قوانین، نمونه‌های واقعی را به مدل می‌دهیم تا الگو را استخراج کند.",
++        "technical_explanation": f"سازوکار فنی شامل این تعریف است: {seed}",
++        "relationship": "یادگیری ماشین یکی از روش‌های پیاده‌سازی هوش مصنوعی است و همه سامانه‌های هوشمند یادگیری ماشین نیستند.",
++        "common_misconception": "این دو مفهوم دقیقاً یکی نیستند و سامانه‌های قاعده‌محور نیز زیرمجموعه هوش مصنوعی به شمار می‌آیند.",
++        "example": "یک فیلتر هرزنامه با دیدن هزاران پیام برچسب‌خورده، الگوهای پیام ناخواسته را شناسایی و دسته‌بندی می‌کند.",
++        "takeaway": "پیش از انتخاب فناوری، روشن کن مسئله با قاعده صریح حل می‌شود یا نیازمند یادگیری از داده است.",
++    }
++    issues = detect_section_repetition(item)
++    assert "verbatim_repeat:term_a_definition:term_a_simple" in issues
++    assert "verbatim_repeat:term_a_definition:technical_explanation" in issues
++
++
++def test_detect_boilerplate_catches_old_fallback_phrases():
++    item = {
++        "term_a_definition": "تعریف علمی مفهوم اول برای تست.",
++        "term_a_simple": "هوش مصنوعی را می‌توان به‌صورت ساده این‌گونه دید: تعریف قبلی.",
++        "term_b_definition": "تعریف علمی مفهوم دوم برای تست.",
++        "term_b_simple": "توضیح متفاوت برای مفهوم دوم.",
++        "technical_explanation": "سازوکار فنی درس از ترکیب دو تعریف پایه به دست می‌آید.",
++        "relationship": "رابطه میان این دو مفهوم در مهندسی مهم است.",
++        "common_misconception": "برداشت نادرست این است که این دو مترادف‌اند.",
++        "example": "در یک سامانه، مفهوم اول بخش نخست مسئله را پوشش دهد.",
++        "takeaway": "نکته کلیدی این درس مرزبندی دقیق این دو مفهوم است.",
++    }
++    issues = detect_boilerplate(item)
++    assert "boilerplate:term_a_simple" in issues
++    assert "boilerplate:technical_explanation" in issues
++    assert "boilerplate:example" in issues
++
++
++def test_quality_score_rejects_short_hollow_sections():
++    item = {
++        "term_a_definition": "کوتاه است.",
++        "term_a_simple": "خیلی کوتاه.",
++        "term_b_definition": "تعریف علمی دوم هم بیش از اندازه کوتاه است.",
++        "term_b_simple": "توضیح دوم کوتاه.",
++        "technical_explanation": "توضیح فنی ناکافی.",
++        "relationship": "مربوط به هم.",
++        "common_misconception": "غلط است.",
++        "example": "مثال ساده.",
++        "takeaway": "نکته کوتاه.",
++    }
++    score, issues = educational_quality_score(item, _sample_sources())
++    assert score < 85
++    assert "too_short:term_a_definition" in issues
++    assert "too_short:technical_explanation" in issues
++
++
++def test_rewritten_deterministic_fallback_passes_qa_and_renders_cleanly_for_lessons_1_to_4():
++    lessons = load_curriculum()["education"]["lessons"][:4]
++    sources = _sample_sources()
++    for lesson in lessons:
++        item = recovery_mod._deterministic_education_item(lesson, sources)
++        item["education_number"] = int(lesson["id"])
++        score, issues = educational_quality_score(item, sources)
++        assert issues == [], f"Lesson {lesson['id']} had QA issues: {issues}"
++        assert score == 100
++        # Ensure seed text is not repeated verbatim inside simple or technical_explanation
++        assert lesson["a"]["seed"].strip() not in item["term_a_simple"]
++        assert lesson["b"]["seed"].strip() not in item["term_b_simple"]
++        assert lesson["a"]["seed"].strip() not in item["technical_explanation"]
++        assert lesson["b"]["seed"].strip() not in item["technical_explanation"]
++        rendered = format_educational_post(item)
++        assert len(rendered) <= MAX_MESSAGE
++        # New cleaner layout should not spam 6+ short dividers
++        assert rendered.count("──────────────") <= 2
+-- 
+2.39.5
+

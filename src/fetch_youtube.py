@@ -34,6 +34,20 @@ _handle_to_id_cache: dict[str, str | None] = {}
 _GENERIC_LOW_SIGNAL_KEYWORDS = {
     "unboxing", "unboxing video", "product review", "product showcase", "giveaway", "merch", "sponsor", "self-help", "personal development", "limiting beliefs", "motivational", "life coach", "coaching",
 }
+_GENERAL_CHANNEL_TYPES = {"global_forum", "thought_leadership", "general"}
+_GENERAL_CHANNEL_OFFTOPIC_KEYWORDS = {
+    "parenting", "dating", "marriage", "divorce", "relationships", "ghost in the shell",
+    "anime", "movie review", "film review", "pop culture", "comedy", "stand-up", "grief",
+    "friendship advice", "happiness hack", "morning routine",
+}
+_FRONTIER_SCIENCE_KEYWORDS = (
+    "ai", "artificial intelligence", "machine learning", "deep learning", "neural network",
+    "robot", "robotics", "llm", "foundation model", "generative ai", "agentic", "ai agent",
+    "quantum", "bci", "brain-computer", "biotech", "biotechnology", "synthetic biology",
+    "neurotechnology", "neuroscience", "crispr", "longevity", "consciousness", "humanoid",
+    "deeptech", "deep tech", "semiconductor", "chip", "compute", "agi", "superintelligence",
+    "fusion energy", "climate tech", "space tech", "cognitive science",
+)
 _MIND_TRANSCRIPT_TERMS = (
     "consciousness",
     "machine consciousness",
@@ -387,17 +401,20 @@ def _is_low_signal_video(title: str, description: str, channel: dict) -> bool:
     excluded.update(_GENERIC_LOW_SIGNAL_KEYWORDS)
     if any(keyword in text for keyword in excluded):
         return True
-    if channel.get("type") == "global_forum":
-        # Global forums (like WEF) publish broadly across general economics and politics.
-        # Only admit videos with explicit AI, robotics, or deep-tech convergence relevance.
+    channel_type = str(channel.get("type") or "").strip().lower()
+    channel_name = str(channel.get("name") or "").strip().lower()
+    if channel_type in _GENERAL_CHANNEL_TYPES or channel_name == "ted":
+        # Broad channels (WEF, TED, general thought-leadership) publish widely across
+        # lifestyle, parenting, relationships, economics, and entertainment.
+        # Block clear off-topic subjects and require explicit AI / frontier-science signal.
+        if any(
+            re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", text)
+            for k in _GENERAL_CHANNEL_OFFTOPIC_KEYWORDS
+        ):
+            return True
         ai_signal = any(
             re.search(rf"(?<![a-z0-9]){re.escape(k)}(?![a-z0-9])", text)
-            for k in (
-                "ai", "artificial intelligence", "machine learning", "robot", "robotics",
-                "llm", "foundation model", "generative ai", "quantum", "bci", "biotech",
-                "neurotechnology", "crispr", "consciousness", "humanoid", "deeptech",
-                "deep tech", "semiconductor",
-            )
+            for k in _FRONTIER_SCIENCE_KEYWORDS
         )
         if not ai_signal:
             return True

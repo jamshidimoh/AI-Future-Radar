@@ -1,0 +1,419 @@
+diff --git a/config/free_model_registry.yaml b/config/free_model_registry.yaml
+index f954a48b..cf3c119e 100644
+--- a/config/free_model_registry.yaml
++++ b/config/free_model_registry.yaml
+@@ -1,6 +1,6 @@
+ registry:
+   schema_version: 5
+-  policy_version: '2026-12-19'
++  policy_version: '2026-12-20'
+   refresh_hours: 12
+   stale_after_hours: 48
+   max_runtime_candidates: 18
+@@ -433,6 +433,39 @@ registry:
+     free_quota_neurons_per_day: 10000
+     models:
+     - priority: 1
++      id: '@cf/meta/llama-4-scout-17b-16e-instruct'
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 86
++      task_fit: 90
++      quality_evidence: cloudflare-workers-ai-pricing-dec-2026
++      tier: strong
++      notes: Lower neuron cost than 70B (~24.5K in / 77.3K out per M tokens); no card
++    - priority: 2
++      id: '@cf/mistralai/mistral-small-3.1-24b-instruct'
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 83
++      task_fit: 88
++      quality_evidence: cloudflare-workers-ai-pricing-dec-2026
++      tier: strong
++      notes: Efficient output (~31.9K in / 50.5K out neurons per M tokens); no card
++    - priority: 3
++      id: '@cf/qwen/qwq-32b'
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: false
++      base_quality: 85
++      task_fit: 84
++      quality_evidence: cloudflare-workers-ai-pricing-dec-2026
++      tier: strong
++      notes: Reasoning model on 10K neurons/day free tier; prompt JSON mode
++    - priority: 4
+       id: '@cf/meta/llama-3.3-70b-instruct-fp8-fast'
+       free: true
+       chat_capable: true
+@@ -441,7 +474,8 @@ registry:
+       base_quality: 80
+       task_fit: 85
+       quality_evidence: conservative_editorial_prior_not_benchmark
+-    - priority: 2
++      tier: strong
++    - priority: 5
+       id: '@cf/meta/llama-3.1-8b-instruct-fast'
+       free: true
+       chat_capable: true
+@@ -450,6 +484,8 @@ registry:
+       base_quality: 74
+       task_fit: 80
+       quality_evidence: conservative_editorial_prior_not_benchmark
++      tier: compact
++    notes: 10,000 Neurons/day permanently free, NO credit card / billing / KYC required
+   - family: kiraai
+     credential_env: KIRAAI_API_KEY
+     pricing_mode: free-quota
+@@ -540,37 +576,46 @@ registry:
+       base_quality: 72
+       task_fit: 82
+       quality_evidence: independent
+-  - family: cerebras
+-    credential_env: CEREBRAS_API_KEY
+-    free_tier_confirm_env: CEREBRAS_FREE_TIER_CONFIRMED
+-    pricing_mode: free-trial-confirmed
+-    notes: Optional OpenAI-compatible lane; activates ONLY when CEREBRAS_API_KEY is
+-      set and CEREBRAS_FREE_TIER_CONFIRMED=1
++  - family: github-models
++    credential_env: GITHUB_MODELS_TOKEN
++    pricing_mode: free-github-account
++    notes: Optional no-card/no-billing/no-KYC provider using a fine-grained GitHub
++      PAT with models:read scope (strict HTTP 429 rate limits, 8K in / 4K out cap)
+     models:
+     - priority: 1
+-      id: qwen-3.8-27b
++      id: openai/gpt-4o
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 91
+-      task_fit: 95
+-      quality_evidence: cerebras-free-tier-docs-dec-2026
+-      tier: strong
++      base_quality: 93
++      task_fit: 97
++      quality_evidence: github-models-free-tier-docs-2026
++      tier: frontier
+     - priority: 2
+-      id: gpt-oss-120b
++      id: meta/Meta-Llama-3.1-70B-Instruct
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 94
+-      task_fit: 97
+-      quality_evidence: cerebras-free-tier-docs-dec-2026
+-      tier: frontier
++      base_quality: 84
++      task_fit: 88
++      quality_evidence: github-models-free-tier-docs-2026
++      tier: strong
++    - priority: 3
++      id: openai/gpt-4o-mini
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 82
++      task_fit: 90
++      quality_evidence: github-models-free-tier-docs-2026
++      tier: mid
+   - family: huggingface
+     credential_env: HF_TOKEN
+     pricing_mode: monthly-credit-only
+     models: []
+     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
+       models without evidence
+-  last_refresh: '2026-12-19T23:15:00+00:00'
++  last_refresh: '2026-12-20T08:15:00+00:00'
+diff --git a/src/free_model_registry.py b/src/free_model_registry.py
+index 1a450d6d..47212171 100644
+--- a/src/free_model_registry.py
++++ b/src/free_model_registry.py
+@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ REGISTRY_PATH = ROOT / "config" / "free_model_registry.yaml"
+ RUNTIME_REGISTRY_PATH = ROOT / "artifacts" / "free_model_registry.runtime.yaml"
+ 
+-_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "cerebras": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
++_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "github-models": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
+ _BLOCKED_OPENROUTER_IDS = {
+     "openrouter/free",
+     "openrouter/auto",
+@@ -154,7 +154,7 @@ def canonical_entries() -> list[dict]:
+         score = _quality_score(candidate)
+         if score < 50:
+             continue
+-        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "cerebras": "CEREBRAS_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
++        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "github-models": "GITHUB_MODELS_TOKEN", "huggingface": "HF_TOKEN"}.get(family)
+         if not _credential_available(env_name):
+             continue
+         row = dict(candidate)
+@@ -231,7 +231,7 @@ def _litellm_model_name(entry: dict) -> str:
+         return f"openrouter/{model_id}"
+     if family == "groq":
+         return f"groq/{model_id}"
+-    if family in {"kiraai", "cloudflare-ai", "cerebras"}:
++    if family in {"kiraai", "cloudflare-ai", "github-models"}:
+         return f"openai/{model_id}"
+     raise ValueError(f"Unsupported LiteLLM provider family: {family}")
+ 
+@@ -265,10 +265,8 @@ def build_litellm_model_list() -> list[dict]:
+                 f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+             )
+             params["timeout"] = 12
+-        elif entry.get("family") == "cerebras":
+-            if os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
+-                continue
+-            params["api_base"] = "https://api.cerebras.ai/v1"
++        elif entry.get("family") == "github-models":
++            params["api_base"] = "https://models.github.ai/inference"
+             params["timeout"] = 10
+         rows.append({
+             "model_name": "",
+@@ -307,8 +305,8 @@ def build_production_chain(router):
+             fn = lambda sp, uc, m=model_id: _kiraai_call(router, sp, uc, m)
+         elif family == "cloudflare-ai":
+             fn = lambda sp, uc, m=model_id: router._cloudflare_ai(sp, uc, m)
+-        elif family == "cerebras":
+-            fn = lambda sp, uc, m=model_id: router._cerebras(sp, uc, m)
++        elif family == "github-models":
++            fn = lambda sp, uc, m=model_id: router._github_models(sp, uc, m)
+         else:
+             continue
+         display_family = {
+@@ -316,7 +314,7 @@ def build_production_chain(router):
+             "kiraai": "KiraAI",
+             "groq": "Groq",
+             "cloudflare-ai": "Cloudflare-AI",
+-            "cerebras": "Cerebras",
++            "github-models": "GitHub-Models",
+         }.get(family, family.title())
+         chain.append((f"{display_family}:{model_id}", fn))
+ 
+diff --git a/src/llm_router_light.py b/src/llm_router_light.py
+index 4a8afae5..2e4cbcd4 100644
+--- a/src/llm_router_light.py
++++ b/src/llm_router_light.py
+@@ -30,7 +30,7 @@ _PRODUCTION_CIRCUIT_BREAKER_INSTALLED = False
+ _PRODUCTION_CIRCUIT_OPEN = False
+ _LITELLM_ROUTER = None
+ _LITELLM_ROUTER_KEY = None
+-_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "Cerebras:": 10.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
++_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "GitHub-Models:": 10.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
+ _REQUEST_TIMEOUT = 10
+ _ROUTER_BUDGET_SECONDS = float(os.getenv("RADAR_ROUTER_BUDGET_SECONDS", "10") or 10)
+ _MAX_TRANSIENT_RETRIES = 1
+@@ -56,9 +56,7 @@ def _provider_credential_available(name: str) -> bool:
+     family = _provider_family(name)
+     if family == "cloudflare-ai":
+         return bool(os.getenv("CLOUDFLARE_API_TOKEN") and os.getenv("CLOUDFLARE_ACCOUNT_ID"))
+-    if family == "cerebras":
+-        return bool(os.getenv("CEREBRAS_API_KEY") and os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() == "1")
+-    env = {"groq":"GROQ_API_KEY","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
++    env = {"groq":"GROQ_API_KEY","github-models":"GITHUB_MODELS_TOKEN","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
+     return bool(os.getenv(env)) if env else False
+ 
+ def _extract_message(payload: dict):
+@@ -120,10 +118,10 @@ def _cloudflare_ai(system_prompt, user_content, model, *, output_mode="native"):
+     return _extract_message(response.json())
+ 
+ 
+-def _cerebras(system_prompt, user_content, model, *, output_mode="native"):
+-    """Call Cerebras OpenAI-compatible inference API only when free-tier confirmed."""
+-    key = os.getenv("CEREBRAS_API_KEY", "").strip()
+-    if not key or os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
++def _github_models(system_prompt, user_content, model, *, output_mode="native"):
++    """Call GitHub Models OpenAI-compatible free tier (no card/billing/KYC)."""
++    key = os.getenv("GITHUB_MODELS_TOKEN", "").strip()
++    if not key:
+         return None
+     payload = {
+         "model": model,
+@@ -131,20 +129,23 @@ def _cerebras(system_prompt, user_content, model, *, output_mode="native"):
+             {"role": "system", "content": system_prompt},
+             {"role": "user", "content": user_content},
+         ],
+-        "max_completion_tokens": 850,
++        "max_tokens": 850,
+         "temperature": 0.15,
+-        "stream": False,
+     }
+     if output_mode == "native":
+         payload["response_format"] = {"type": "json_object"}
+     r = requests.post(
+-        "https://api.cerebras.ai/v1/chat/completions",
+-        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
++        "https://models.github.ai/inference/chat/completions",
++        headers={
++            "Authorization": f"Bearer {key}",
++            "Content-Type": "application/json",
++            "Accept": "application/vnd.github+json",
++        },
+         json=payload,
+         timeout=_REQUEST_TIMEOUT,
+     )
+     if r.status_code in (401, 402, 403, 404, 429):
+-        raise QuotaExceeded(f"Cerebras {model}: HTTP {r.status_code} {r.text[:400]}")
++        raise QuotaExceeded(f"GitHub-Models {model}: HTTP {r.status_code} {r.text[:400]}")
+     r.raise_for_status()
+     return _extract_message(r.json())
+ 
+@@ -208,7 +209,7 @@ def _huggingface(system_prompt,user_content):
+ def _chain_key():
+     return tuple(os.getenv(x,"") for x in (
+         "GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID",
+-        "CEREBRAS_API_KEY", "CEREBRAS_FREE_TIER_CONFIRMED",
++        "GITHUB_MODELS_TOKEN",
+         "NARAROUTER_API_KEY", "OPENROUTER_API_KEY", "KIRAAI_API_KEY", "HF_TOKEN",
+     )) + (os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER","0"),os.getenv("RADAR_ENABLE_HF_FALLBACK","0"),os.getenv("NARA_MODEL",NARA_DEFAULT_MODEL))
+ 
+@@ -332,7 +333,7 @@ def _provider_quota_is_family_scoped(family: str, reason: str, message: str) ->
+     # Groq's published RPD/TPD/TPM ceilings are attached to individual model
+     # IDs. A full daily allowance for GPT-OSS must not block Qwen (and vice
+     # versa), so quota exhaustion is always deployment-scoped for Groq.
+-    if family in {"groq", "cerebras"}:
++    if family in {"groq", "github-models"}:
+         return False
+     if family == "cloudflare-ai":
+         # Workers AI free Neurons are account-wide; exhausting the daily
+diff --git a/src/production_router_policy.py b/src/production_router_policy.py
+index d93a304d..e1ceceaa 100644
+--- a/src/production_router_policy.py
++++ b/src/production_router_policy.py
+@@ -315,7 +315,7 @@ _OMNIROUTE_PROVIDER_LABELS = {
+     "anyapi": "AnyAPI",
+     "api-airforce": "API Airforce",
+     "cloudflare-ai": "Cloudflare AI",
+-    "cerebras": "Cerebras",
++    "github-models": "GitHub Models",
+     "huggingface": "HuggingFace",
+     "hf": "HuggingFace",
+     "kiraai": "KiraAI",
+diff --git a/tests/test_free_model_registry.py b/tests/test_free_model_registry.py
+index d8912921..55ab7d8a 100644
+--- a/tests/test_free_model_registry.py
++++ b/tests/test_free_model_registry.py
+@@ -179,6 +179,9 @@ def test_cloudflare_workers_ai_requires_token_and_account_id(monkeypatch):
+     monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test-account")
+     rows = [row for row in registry.canonical_entries() if row["family"] == "cloudflare-ai"]
+     assert {row["id"] for row in rows} == {
++        "@cf/meta/llama-4-scout-17b-16e-instruct",
++        "@cf/mistralai/mistral-small-3.1-24b-instruct",
++        "@cf/qwen/qwq-32b",
+         "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+         "@cf/meta/llama-3.1-8b-instruct-fast",
+     }
+diff --git a/tests/test_phase4_free_llm_router_upgrade.py b/tests/test_phase4_free_llm_router_upgrade.py
+index c9b4447f..c28d1498 100644
+--- a/tests/test_phase4_free_llm_router_upgrade.py
++++ b/tests/test_phase4_free_llm_router_upgrade.py
+@@ -25,6 +25,7 @@ def _reset(monkeypatch):
+     policy._OMNIROUTE_CIRCUIT_FAILURES = 0
+     monkeypatch.setenv("GROQ_API_KEY", "test-groq")
+     monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
++    monkeypatch.delenv("GITHUB_MODELS_TOKEN", raising=False)
+     monkeypatch.delenv("CEREBRAS_API_KEY", raising=False)
+     monkeypatch.delenv("CEREBRAS_FREE_TIER_CONFIRMED", raising=False)
+     monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
+@@ -151,20 +152,17 @@ def test_sticky_healthy_model_fast_path_reuses_and_clears_on_failure(monkeypatch
+     monkeypatch.setattr(router, "_litellm_model_list", lambda: deployments)
+     monkeypatch.setattr(policy, "_load_health", lambda: {"models": {}, "providers": {}})
+ 
+-    # First call fails model-a, succeeds model-b -> records sticky model-b.
+     res1, prov1 = router._call_litellm("s", "u")
+     assert res1 == '{"ok":true}'
+     assert prov1 == "groq:model-b"
+     assert policy._LAST_HEALTHY_DEPLOYMENT == "groq:model-b"
+ 
+-    # Second call tries sticky model-b FIRST without retrying model-a.
+     calls.clear()
+     res2, prov2 = router._call_litellm("s", "u")
+     assert res2 == '{"ok":true}'
+     assert prov2 == "groq:model-b"
+     assert calls == ["radar-production-2"]
+ 
+-    # Third call: model-b fails -> clears sticky and falls through to model-c.
+     fail_b = True
+     calls.clear()
+     res3, prov3 = router._call_litellm("s", "u")
+@@ -174,28 +172,38 @@ def test_sticky_healthy_model_fast_path_reuses_and_clears_on_failure(monkeypatch
+     assert calls[0] == "radar-production-2"
+ 
+ 
+-def test_cerebras_is_opt_in_and_requires_free_tier_confirmation(monkeypatch):
++def test_cerebras_is_completely_removed_and_not_configured(monkeypatch):
+     _reset(monkeypatch)
+-    # Without key or confirmation -> absent
+-    assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
+-
+-    # With key ONLY (unconfirmed) -> still blocked
+     monkeypatch.setenv("CEREBRAS_API_KEY", "test-cerebras")
++    monkeypatch.setenv("CEREBRAS_FREE_TIER_CONFIRMED", "1")
++    data = yaml.safe_load(registry.REGISTRY_PATH.read_text(encoding="utf-8"))
++    families = {p.get("family") for p in data["registry"]["providers"]}
++    assert "cerebras" not in families
++    assert "cerebras" not in registry._PROVIDER_ORDER
++    assert not hasattr(router, "_cerebras")
+     assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
+     assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is False
+ 
+-    # With key + free-tier confirmation -> active
+-    monkeypatch.setenv("CEREBRAS_FREE_TIER_CONFIRMED", "1")
+-    rows = [r for r in registry.canonical_entries() if r["family"] == "cerebras"]
+-    assert {r["id"] for r in rows} == {"qwen-3.8-27b", "gpt-oss-120b"}
+-    assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is True
++
++def test_github_models_is_opt_in_no_card_provider(monkeypatch):
++    _reset(monkeypatch)
++    assert not any(r["family"] == "github-models" for r in registry.canonical_entries())
++    assert router._provider_credential_available("GitHub-Models:openai/gpt-4o-mini") is False
++
++    monkeypatch.setenv("GITHUB_MODELS_TOKEN", "ghp_test_token")
++    rows = [r for r in registry.canonical_entries() if r["family"] == "github-models"]
++    assert {r["id"] for r in rows} == {
++        "openai/gpt-4o",
++        "meta/Meta-Llama-3.1-70B-Instruct",
++        "openai/gpt-4o-mini",
++    }
++    assert router._provider_credential_available("GitHub-Models:openai/gpt-4o-mini") is True
+ 
+     litellm_rows = registry.build_litellm_model_list()
+-    dep = next(r for r in litellm_rows if r["model_info"]["provider_family"] == "cerebras")
+-    assert dep["litellm_params"]["api_base"] == "https://api.cerebras.ai/v1"
++    dep = next(r for r in litellm_rows if r["model_info"]["provider_family"] == "github-models")
++    assert dep["litellm_params"]["api_base"] == "https://models.github.ai/inference"
+     assert dep["litellm_params"]["model"].startswith("openai/")
+ 
+-    # Direct adapter sends to Cerebras OpenAI-compatible endpoint
+     seen = {}
+ 
+     class Response:
+@@ -216,6 +224,19 @@ def test_cerebras_is_opt_in_and_requires_free_tier_confirmation(monkeypatch):
+         return Response()
+ 
+     monkeypatch.setattr(router.requests, "post", post)
+-    assert router._cerebras("sys", "usr", "qwen-3.8-27b") == '{"ok":true}'
+-    assert seen["url"] == "https://api.cerebras.ai/v1/chat/completions"
++    assert router._github_models("sys", "usr", "openai/gpt-4o-mini") == '{"ok":true}'
++    assert seen["url"] == "https://models.github.ai/inference/chat/completions"
+     assert seen["json"]["response_format"] == {"type": "json_object"}
++
++
++def test_cloudflare_nocard_models_present_and_prioritized(monkeypatch):
++    _reset(monkeypatch)
++    monkeypatch.setenv("CLOUDFLARE_API_TOKEN", "test-cf-token")
++    monkeypatch.setenv("CLOUDFLARE_ACCOUNT_ID", "test-cf-account")
++    rows = [r for r in registry.canonical_entries() if r["family"] == "cloudflare-ai"]
++    ids = [r["id"] for r in rows]
++    assert ids[0] == "@cf/meta/llama-4-scout-17b-16e-instruct"
++    assert "@cf/mistralai/mistral-small-3.1-24b-instruct" in ids
++    assert "@cf/qwen/qwq-32b" in ids
++    assert "@cf/meta/llama-3.3-70b-instruct-fp8-fast" in ids
++    assert "@cf/meta/llama-3.1-8b-instruct-fast" in ids

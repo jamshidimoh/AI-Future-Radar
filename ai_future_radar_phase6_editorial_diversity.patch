@@ -1,0 +1,313 @@
+diff --git a/scripts/education_recovery.py b/scripts/education_recovery.py
+index 382304e5..fe309e1a 100644
+--- a/scripts/education_recovery.py
++++ b/scripts/education_recovery.py
+@@ -123,6 +123,16 @@ def main() -> int:
+     forced = os.getenv("FORCE_EDUCATION_PUBLICATION", "").strip().lower() in {"1", "true", "yes"}
+     now = production_entrypoint._tehran_now()
+     due, slot = production_entrypoint._education_is_due(now, cadence.get("last_education_slot", ""))
++    education_lag = max(0, run_number - last_education_run) if last_education_run > 0 else 0
++    lag_threshold = int(os.getenv("EDUCATION_LAG_RECOVERY_THRESHOLD", "9") or 9)
++    if not due and not forced and education_lag >= lag_threshold:
++        due = True
++        slot = slot or f"recovery:{run_number}"
++        print(
++            f"[WARN] [Education Lag] runs_since_last_education={education_lag} "
++            f"last_education_run={last_education_run} threshold={lag_threshold}; forcing education_due=True",
++            flush=True,
++        )
+     if forced:
+         due = True
+         slot = f"manual-validation:{now.date().isoformat()}"
+diff --git a/src/editorial_quality_policy.py b/src/editorial_quality_policy.py
+index b8610de9..96769a5b 100644
+--- a/src/editorial_quality_policy.py
++++ b/src/editorial_quality_policy.py
+@@ -83,6 +83,7 @@ _TRANSLATIONESE_PATTERNS = (
+ _PERSIAN_ORTHOGRAPHIC_BAD_FORMS = (
+     "شبکههای", "دادههای", "تحلیلهای", "تفاوتهای", "پروتئینهای",
+     "سلسلهمراتب", "چهطور", "ردهپوش", "میجاسوسد",
++    "هزینهای", "فناوریهای", "پروژههای", "برنامههای", "مدلهای", "سیستمهای",
+ )
+ _PERSIAN_JOINED_VERBS = re.compile(
+     r"\bمی(?:تواند|توانند|شود|شوند|کند|کنند|دهد|دهند|گیرد|گیرند|رسد|رسند|رود|روند|"
+diff --git a/src/source_authority.py b/src/source_authority.py
+index 1d63b5ea..a4f6945b 100644
+--- a/src/source_authority.py
++++ b/src/source_authority.py
+@@ -15,6 +15,11 @@ _TIER1_DOMAIN_MARKERS = (
+     "machinelearning.apple.com", "microsoft.com", "engineering.fb.com", "aws.amazon.com",
+     # Philosophy / philosophy-of-AI authoritative reference and scholarly publisher domains.
+     "plato.stanford.edu", "cambridge.org", "academic.oup.com",
++    # High-signal primary research, open-weight labs, and engineering publications.
++    "arxiv.org", "huggingface.co", "bair.berkeley.edu", "ai.meta.com",
++    "mistral.ai", "x.ai", "cohere.com", "deepseek.com", "epoch.ai",
++    "alignmentforum.org", "lmsys.org", "github.blog",
++    "developers.googleblog.com", "qwenlm.github.io", "allenai.org",
+ )
+ _TIER2_DOMAIN_MARKERS = (
+     "reuters.com", "apnews.com", "bbc.com", "bbc.co.uk", "cnbc.com", "forbes.com",
+@@ -28,6 +33,8 @@ _TIER1_NAME_MARKERS = (
+     "stanford encyclopedia of philosophy", "cambridge university press", "oxford academic",
+     "microsoft research", "apple machine learning research", "engineering at meta",
+     "aws machine learning blog", "nvidia developer blog",
++    "arxiv", "hugging face", "berkeley ai research", "meta ai",
++    "mistral ai", "epoch ai", "alignment forum", "allen institute", "ai2",
+ )
+ _TIER2_NAME_MARKERS = (
+     "reuters", "associated press", "bbc", "cnbc", "forbes", "mit technology review",
+diff --git a/src/topic_repetition_guard.py b/src/topic_repetition_guard.py
+index 8d57f03e..9a203283 100644
+--- a/src/topic_repetition_guard.py
++++ b/src/topic_repetition_guard.py
+@@ -7,6 +7,7 @@ feed, while leaving genuinely new developments eligible.
+ """
+ from __future__ import annotations
+ 
++import re
+ from collections.abc import Iterable
+ from typing import Any
+ 
+@@ -37,11 +38,11 @@ _THEME_FAMILIES: dict[str, set[str]] = {
+     },
+     "quantum": {
+         "quantum", "quantum_computing", "qubit", "error_correction",
+-        "کوانتوم", "کیوبیت", "محاسبات",
++        "کوانتوم", "کیوبیت", "محاسبات کوانتومی",
+     },
+     "mind_consciousness": {
+         "consciousness", "cognition", "mind", "sentience", "self", "brain",
+-        "neuroscience", "آگاهی", "شناخت", "ذهن", "هوشیاری", "مغز", "علوم",
++        "neuroscience", "آگاهی", "شناخت", "ذهن", "هوشیاری", "مغز", "علوم اعصاب",
+     },
+     "bci_neuro": {
+         "bci", "brain-computer", "neurotechnology", "neural", "interface",
+@@ -64,7 +65,7 @@ _THEME_FAMILIES: dict[str, set[str]] = {
+     "education_work": {
+         "education", "learning", "school", "university", "teacher", "student",
+         "jobs", "employment", "workforce", "labor", "آموزش", "دانشگاه",
+-        "دانشجو", "معلم", "اشتغال", "کار", "نیروی",
++        "دانشجو", "معلم", "اشتغال", "بازار کار", "نیروی کار",
+     },
+ }
+ 
+@@ -85,6 +86,40 @@ def _topic_score(item: dict[str, Any], prior: dict[str, Any] | str) -> tuple[flo
+     return _similarity(candidate, stored), _anchor_overlap(candidate, stored)
+ 
+ 
++_COPULA_SUFFIX_RE = re.compile(
++    r"\s+(?:خواهد\s+بود|خواهد\s+شد|می[‌\s]?شود|می[‌\s]?باشد|است|بود|شد|هست|نیست)$"
++)
++_WORD_BOUNDARY_CACHE: dict[str, re.Pattern[str]] = {}
++
++
++def _term_matches(term: str, searchable: str) -> bool:
++    """Match a keyword on word boundaries across Latin and Persian scripts."""
++    key = str(term or "").strip().casefold()
++    if not key:
++        return False
++    pattern = _WORD_BOUNDARY_CACHE.get(key)
++    if pattern is None:
++        if re.fullmatch(r"[a-z]+", key) and len(key) >= 4:
++            # Allow simple English inflections (risk/risks, control/controlling)
++            # while still blocking unrelated prefixes like eu->neuroscience.
++            pattern = re.compile(rf"(?<![a-z0-9]){re.escape(key)}(?:s|es|ed|ing|ling)?(?![a-z0-9])")
++        else:
++            pattern = re.compile(rf"(?<![\w\u0600-\u06FF]){re.escape(key)}(?![\w\u0600-\u06FF])")
++        _WORD_BOUNDARY_CACHE[key] = pattern
++    return bool(pattern.search(searchable))
++
++
++def normalized_headline_stem(title: str) -> str:
++    """Normalize punctuation and trailing Persian copulas to catch variant duplicates."""
++    cleaned = re.sub(r"[^\w\s\u0600-\u06FF]", " ", str(title or "").casefold())
++    cleaned = " ".join(cleaned.split())
++    previous = None
++    while cleaned and cleaned != previous:
++        previous = cleaned
++        cleaned = _COPULA_SUFFIX_RE.sub("", cleaned).strip()
++    return cleaned
++
++
+ def _topic_family(value: dict[str, Any] | str) -> tuple[str, int]:
+     sig = _signature(value)
+     if isinstance(value, dict):
+@@ -98,7 +133,7 @@ def _topic_family(value: dict[str, Any] | str) -> tuple[str, int]:
+     best_family = ""
+     best_hits = 0
+     for family, terms in _THEME_FAMILIES.items():
+-        hits = sum(1 for term in terms if str(term).casefold() in searchable)
++        hits = sum(1 for term in terms if _term_matches(term, searchable))
+         if hits > best_hits:
+             best_family, best_hits = family, hits
+     return best_family, best_hits
+@@ -186,29 +221,39 @@ def filter_topic_repetition(
+     comparison_pool.extend(recent)
+     comparison_pool.extend(current)
+ 
++    pool_families: list[tuple[str, int]] = [_topic_family(p) for p in comparison_pool]
++    pool_stems: list[str] = [normalized_headline_stem(str(_signature(p).get("title_text") or "")) for p in comparison_pool]
++
+     for item in materialized:
+-        best: tuple[float, str, dict[str, Any] | str | None] = (0.0, "", None)
+-        for prior in comparison_pool:
++        item_family, item_hits = _topic_family(item)
++        item_stem = normalized_headline_stem(str(item.get("title") or ""))
++        best: tuple[float, str, dict[str, Any] | str | None, tuple[str, int]] = (0.0, "", None, ("", 0))
++        stem_match_prior: dict[str, Any] | str | None = None
++        for idx, prior in enumerate(comparison_pool):
++            prior_stem = pool_stems[idx]
++            if item_stem and len(item_stem) >= 18 and item_stem == prior_stem:
++                stem_match_prior = prior
++                best = (1.0, str(_signature(prior).get("title_text") or ""), prior, pool_families[idx])
++                break
+             matches, score, anchors, _ = _topic_conflict(
+                 item,
+                 prior,
+                 semantic_threshold=soft_threshold,
+             )
+-            family_match = bool(
+-                _topic_family(item)[0]
+-                and _topic_family(item)[0] == _topic_family(prior)[0]
+-            )
++            prior_family, prior_hits = pool_families[idx]
++            family_match = bool(item_family and item_family == prior_family)
+             if not matches or (score < soft_threshold and not family_match):
+                 continue
+             if score > best[0]:
+-                best = (score, str(_signature(prior).get("title_text") or ""), prior)
++                best = (score, str(_signature(prior).get("title_text") or ""), prior, (prior_family, prior_hits))
+         if best[2] is not None:
+-            strong_block = best[0] >= threshold and (best[1] or best[0] >= soft_threshold)
++            best_fam, best_hits = best[3]
++            strong_block = stem_match_prior is not None or (best[0] >= threshold and (best[1] or best[0] >= soft_threshold))
+             same_family_soft = (
+-                _topic_family(item)[0]
+-                and _topic_family(item)[0] == _topic_family(best[2])[0]
+-                and _topic_family(item)[1] >= 2
+-                and _topic_family(best[2])[1] >= 2
++                bool(item_family)
++                and item_family == best_fam
++                and item_hits >= 2
++                and best_hits >= 2
+             )
+             if strong_block or same_family_soft:
+                 if _material_update_or_keep(item, best[2]):
+@@ -217,13 +262,16 @@ def filter_topic_repetition(
+                 blocked += 1
+                 print(
+                     "[Topic Repetition Guard] blocked "
+-                    f"score={best[0]:.3f} family={_topic_family(item)[0] or '-'} "
++                    f"score={best[0]:.3f} family={item_family or '-'} "
++                    f"stem_dup={stem_match_prior is not None} "
+                     f"matched={best[1][:100]} title={str(item.get('title') or '')[:120]}",
+                     flush=True,
+                 )
+                 continue
+         kept.append(item)
+         comparison_pool.append(item)
++        pool_families.append((item_family, item_hits))
++        pool_stems.append(item_stem)
+ 
+     print(
+         "[Topic Repetition Guard] "
+diff --git a/tests/test_phase6_editorial_diversity.py b/tests/test_phase6_editorial_diversity.py
+new file mode 100644
+index 00000000..4a2476fa
+--- /dev/null
++++ b/tests/test_phase6_editorial_diversity.py
+@@ -0,0 +1,94 @@
++from __future__ import annotations
++
++import scripts.education_recovery as edu_recovery
++from src.editorial_quality_policy import persian_editorial_naturalness_issues
++from src.source_authority import resolve_source_tier
++from src.topic_repetition_guard import (
++    _topic_family,
++    filter_topic_repetition,
++    normalized_headline_stem,
++)
++
++
++def test_education_recovery_forces_due_when_lag_exceeds_threshold(monkeypatch):
++    monkeypatch.setattr(
++        edu_recovery.production_entrypoint,
++        "_load_cadence",
++        lambda: {"run_number": 1017, "last_education_run": 862, "last_education_slot": "manual-validation:2026-11-03"},
++    )
++    monkeypatch.setattr(
++        edu_recovery.production_entrypoint,
++        "_education_is_due",
++        lambda _now, _last_slot: (False, None),
++    )
++    monkeypatch.setattr(edu_recovery.educational_content, "_next_lesson", lambda: ({"id": 2}, 2, 100))
++    called = []
++
++    def _fake_publish(run_number: int) -> bool:
++        called.append(run_number)
++        return True
++
++    monkeypatch.setattr(edu_recovery.production_resilient_runner, "_publish_education_after_news", _fake_publish)
++    monkeypatch.setattr(edu_recovery.production_entrypoint, "_save_cadence", lambda _cadence: None)
++
++    assert edu_recovery.main() == 0
++    assert called == [1017]
++
++
++def test_source_authority_recognizes_primary_research_and_open_source_labs():
++    for name, url in [
++        ("arXiv", "https://arxiv.org/abs/2612.00001"),
++        ("Hugging Face", "https://huggingface.co/blog/example"),
++        ("Berkeley AI Research", "https://bair.berkeley.edu/blog/example"),
++        ("Meta AI", "https://ai.meta.com/blog/example"),
++        ("Mistral AI", "https://mistral.ai/news/example"),
++        ("Epoch AI", "https://epoch.ai/blog/example"),
++        ("Alignment Forum", "https://www.alignmentforum.org/posts/example"),
++        ("Allen Institute for AI", "https://allenai.org/blog/example"),
++        ("GitHub Blog", "https://github.blog/ai-and-ml/example"),
++    ]:
++        assert resolve_source_tier(source_name=name, source_url=url, configured_tier=3) == 1
++
++    # Lookalike hosts remain Tier 3
++    assert resolve_source_tier(source_name="arXiv", source_url="https://arxiv.org.evil.example/a", configured_tier=3) == 3
++
++
++def test_topic_family_word_boundary_eliminates_substring_false_positives():
++    # "eu" inside "neuroscience" must not trigger governance_policy
++    fam, hits = _topic_family({"title": "New neuroscience study on memory", "summary": "Brain plasticity signals"})
++    assert fam == "mind_consciousness"
++    assert hits >= 1
++
++    # "کار" inside "کاربرد" and "همکاری" must not trigger education_work
++    fam_work, hits_work = _topic_family({"title": "همکاری برای کاربرد مدل‌های جدید", "summary": "روش بهینه‌سازی"})
++    assert fam_work != "education_work" or hits_work == 0
++
++    # Generic "علوم" alone must not trigger mind_consciousness
++    fam_sci, hits_sci = _topic_family({"title": "پیشرفت در علوم مواد", "summary": "تحقیقات جدید شیمی"})
++    assert fam_sci != "mind_consciousness" or hits_sci == 0
++
++    # Generic "محاسبات" alone must not collide across quantum and chips_infrastructure
++    fam_q, _ = _topic_family({"title": "گزارش درباره محاسبات ابری", "summary": "کاهش هزینه پردازش"})
++    assert fam_q != "quantum"
++
++
++def test_normalized_headline_stem_catches_persian_copula_variants():
++    h1 = "نیک بستروم: توقف توسعه هوش مصنوعی با هزینه‌ای همراه است"
++    h2 = "نیک بستروم: توقف توسعه هوش مصنوعی با هزینه‌ای همراه خواهد بود"
++    assert normalized_headline_stem(h1) == normalized_headline_stem(h2)
++
++    kept, blocked = filter_topic_repetition(
++        [{"title": h2, "summary": "بازنشر همان هشدار درباره توقف توسعه هوش مصنوعی."}],
++        [{"title": h1, "summary": "هشدار قبلی درباره هزینه توقف توسعه هوش مصنوعی."}],
++    )
++    assert blocked == 1
++    assert kept == []
++
++
++def test_editorial_naturalness_catches_observed_missing_zwnj_forms():
++    issues = persian_editorial_naturalness_issues(
++        "گزارش جدید",
++        "این سیستم با هزینهای بالا روی مدلهای بزرگ اجرا می‌شود.",
++        "فناوریهای جدید به ارزیابی دقیق‌تر سیستمهای هوشمند کمک می‌کنند.",
++    )
++    assert any(code.startswith("orthographic_form:") for code in issues)

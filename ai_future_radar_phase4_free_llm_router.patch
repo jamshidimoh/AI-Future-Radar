@@ -1,0 +1,792 @@
+diff --git a/config/free_model_registry.yaml b/config/free_model_registry.yaml
+index 79af4095..f954a48b 100644
+--- a/config/free_model_registry.yaml
++++ b/config/free_model_registry.yaml
+@@ -1,6 +1,6 @@
+ registry:
+   schema_version: 5
+-  policy_version: '2026-09-09'
++  policy_version: '2026-12-19'
+   refresh_hours: 12
+   stale_after_hours: 48
+   max_runtime_candidates: 18
+@@ -38,23 +38,27 @@ registry:
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 55.0
+-      task_fit: 60.0
+-      quality_evidence: openrouter-free-catalog-capability
+-      priority: 500
++      base_quality: 95
++      task_fit: 96
++      quality_evidence: openrouter-free-catalog-dec-2026
++      priority: 4
++      tier: frontier
++      notes: 120B total / 12B active MoE, 1M ctx, JSON/tools
+     - id: prime-intellect/intellect-4:free
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 55.0
+-      task_fit: 60.0
+-      quality_evidence: openrouter-free-catalog-capability
+-      priority: 500
++      base_quality: 91
++      task_fit: 93
++      quality_evidence: openrouter-free-catalog-dec-2026
++      priority: 8
+       health: healthy
+       health_score: 100
+       catalog_score: 84.988
+       verified_at: '2026-12-19T09:12:47.901762+00:00'
++      tier: strong
++      notes: 1M ctx, tools, verified Dec 2026
+     - id: minimax/minimax-m3.1-flash:free
+       free: true
+       chat_capable: true
+@@ -125,32 +129,44 @@ registry:
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 55.0
+-      task_fit: 60.0
+-      quality_evidence: openrouter-free-catalog-capability
+-      priority: 500
++      base_quality: 90
++      task_fit: 92
++      quality_evidence: openrouter-free-catalog-dec-2026
++      priority: 9
+       health: healthy
+       health_score: 100
+       catalog_score: 80.129
+       verified_at: '2026-12-19T09:12:47.901918+00:00'
++      tier: strong
+     - id: z-ai/glm-5.3:free
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 55.0
+-      task_fit: 60.0
+-      quality_evidence: openrouter-free-catalog-capability
+-      priority: 500
++      base_quality: 97
++      task_fit: 98
++      quality_evidence: openrouter-free-catalog-dec-2026
++      priority: 2
+       health: healthy
+       health_score: 100
+       catalog_score: 80.1
+       verified_at: '2026-12-19T09:12:47.901936+00:00'
++      tier: frontier
++      notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
+     - id: qwen/qwen3.8-27b:free
+       health: healthy
+       health_score: 100
+       catalog_score: 73.929
+       verified_at: '2026-10-05T10:27:02.197452+00:00'
++      priority: 10
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: false
++      base_quality: 89
++      task_fit: 95
++      quality_evidence: openrouter-free-catalog-dec-2026
++      tier: strong
+     - id: dots-studio/dots-3-note-preview:free
+       health: healthy
+       health_score: 100
+@@ -242,7 +258,7 @@ registry:
+       health_score: 100
+       catalog_score: 67.013
+       verified_at: '2026-11-10T11:11:55.152688+00:00'
+-    - priority: 2
++    - priority: 3
+       id: nvidia/nemotron-3-super-120b-a12b:free
+       free: true
+       chat_capable: true
+@@ -254,6 +270,8 @@ registry:
+       health_score: 100
+       catalog_score: 66.812
+       verified_at: '2026-10-27T08:59:39.807805+00:00'
++      quality_evidence: openrouter-free-catalog-capability
++      tier: frontier
+     - id: recursive/flint-v1.0:free
+       health: healthy
+       health_score: 100
+@@ -267,32 +285,36 @@ registry:
+       task_fit: 60.0
+       quality_evidence: openrouter-free-catalog-capability
+       priority: 500
+-    - priority: 8
++    - priority: 11
+       id: google/gemma-4-26b-a4b-it:free
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 88.0
+-      task_fit: 95.0
++      base_quality: 88
++      task_fit: 95
+       health: healthy
+       health_score: 100
+       catalog_score: 62.209
+       verified_at: '2026-12-19T09:12:47.901984+00:00'
+-      quality_evidence: openrouter-free-catalog-capability
+-    - priority: 6
++      quality_evidence: openrouter-free-catalog-dec-2026
++      tier: strong
++      notes: Fast MoE multilingual model, 262K ctx
++    - priority: 7
+       id: google/gemma-4-31b-it:free
+       free: true
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 91.0
+-      task_fit: 98.0
++      base_quality: 91
++      task_fit: 98
+       health: healthy
+       health_score: 100
+       catalog_score: 62.173
+       verified_at: '2026-12-19T09:12:47.902000+00:00'
+-      quality_evidence: openrouter-free-catalog-capability
++      quality_evidence: openrouter-free-catalog-dec-2026
++      tier: strong
++      notes: Strong multilingual/Persian instruction following, 262K ctx
+     - id: liquid/lfm-3-1.7b:free
+       health: healthy
+       health_score: 100
+@@ -302,10 +324,12 @@ registry:
+       chat_capable: true
+       json_capable: true
+       response_format: true
+-      base_quality: 55.0
+-      task_fit: 60.0
++      base_quality: 55
++      task_fit: 50
+       quality_evidence: openrouter-free-catalog-capability
+       priority: 500
++      tier: compact
++      notes: Small 1.7B model kept below frontier/strong models to reduce invalid_response
+     - id: liquid/lfm-2.5-2.6b:free
+       health: healthy
+       health_score: 100
+@@ -319,6 +343,8 @@ registry:
+       response_format: false
+       base_quality: 98
+       task_fit: 94
++      quality_evidence: openrouter-free-catalog-capability
++      tier: frontier
+     - priority: 5
+       id: openai/gpt-oss-120b:free
+       free: true
+@@ -327,7 +353,9 @@ registry:
+       response_format: true
+       base_quality: 94
+       task_fit: 97
+-    - priority: 7
++      quality_evidence: openrouter-free-catalog-capability
++      tier: frontier
++    - priority: 6
+       id: qwen/qwen3-next-80b-a3b-instruct:free
+       free: true
+       chat_capable: true
+@@ -335,7 +363,9 @@ registry:
+       response_format: true
+       base_quality: 92
+       task_fit: 97
+-    - priority: 11
++      quality_evidence: openrouter-free-catalog-capability
++      tier: strong
++    - priority: 12
+       id: openai/gpt-oss-20b:free
+       free: true
+       chat_capable: true
+@@ -343,7 +373,9 @@ registry:
+       response_format: true
+       base_quality: 84
+       task_fit: 91
+-    - priority: 9
++      quality_evidence: openrouter-free-catalog-capability
++      tier: mid
++    - priority: 13
+       id: nvidia/nemotron-3-nano-omni-30b-a3b-reasoning:free
+       free: true
+       chat_capable: true
+@@ -351,6 +383,21 @@ registry:
+       response_format: false
+       base_quality: 82
+       task_fit: 90
++      quality_evidence: openrouter-free-catalog-capability
++      tier: mid
++    - id: nvidia/nemotron-3.5-lightning:free
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 80
++      task_fit: 86
++      quality_evidence: openrouter-free-catalog-dec-2026
++      priority: 14
++      health: healthy
++      health_score: 100
++      tier: mid
++      notes: 30B total / 3B active MoE, 1M ctx, verified Dec 2026
+   - family: groq
+     credential_env: GROQ_API_KEY
+     pricing_mode: free-plan
+@@ -493,10 +540,37 @@ registry:
+       base_quality: 72
+       task_fit: 82
+       quality_evidence: independent
++  - family: cerebras
++    credential_env: CEREBRAS_API_KEY
++    free_tier_confirm_env: CEREBRAS_FREE_TIER_CONFIRMED
++    pricing_mode: free-trial-confirmed
++    notes: Optional OpenAI-compatible lane; activates ONLY when CEREBRAS_API_KEY is
++      set and CEREBRAS_FREE_TIER_CONFIRMED=1
++    models:
++    - priority: 1
++      id: qwen-3.8-27b
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 91
++      task_fit: 95
++      quality_evidence: cerebras-free-tier-docs-dec-2026
++      tier: strong
++    - priority: 2
++      id: gpt-oss-120b
++      free: true
++      chat_capable: true
++      json_capable: true
++      response_format: true
++      base_quality: 94
++      task_fit: 97
++      quality_evidence: cerebras-free-tier-docs-dec-2026
++      tier: frontier
+   - family: huggingface
+     credential_env: HF_TOKEN
+     pricing_mode: monthly-credit-only
+     models: []
+     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
+       models without evidence
+-  last_refresh: '2026-12-19T09:12:47.902062+00:00'
++  last_refresh: '2026-12-19T23:15:00+00:00'
+diff --git a/src/free_model_registry.py b/src/free_model_registry.py
+index 7b7847da..1a450d6d 100644
+--- a/src/free_model_registry.py
++++ b/src/free_model_registry.py
+@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
+ REGISTRY_PATH = ROOT / "config" / "free_model_registry.yaml"
+ RUNTIME_REGISTRY_PATH = ROOT / "artifacts" / "free_model_registry.runtime.yaml"
+ 
+-_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "nararouter": 2, "openrouter": 3, "kiraai": 4, "huggingface": 5}
++_PROVIDER_ORDER = {"groq": 0, "cloudflare-ai": 1, "cerebras": 2, "nararouter": 3, "openrouter": 4, "kiraai": 5, "huggingface": 6}
+ _BLOCKED_OPENROUTER_IDS = {
+     "openrouter/free",
+     "openrouter/auto",
+@@ -61,8 +61,18 @@ def _provider_runtime_available(provider: dict) -> bool:
+     return provider.get("credential_valid") is not False
+ 
+ 
++def is_explicitly_free_openrouter_model(model_id: str) -> bool:
++    """Strict $0 guard: OpenRouter models must carry an explicit ':free' suffix."""
++    return str(model_id or "").strip().casefold().endswith(":free")
++
++
+ def _blocked_model_id(family: str, model_id: str) -> bool:
+-    return family == "openrouter" and model_id.strip().casefold() in _BLOCKED_OPENROUTER_IDS
++    if family != "openrouter":
++        return False
++    normalized = model_id.strip().casefold()
++    if normalized in _BLOCKED_OPENROUTER_IDS:
++        return True
++    return not is_explicitly_free_openrouter_model(normalized)
+ 
+ 
+ def _quality_score(model: dict) -> float:
+@@ -95,9 +105,11 @@ def canonical_entries() -> list[dict]:
+         family = str(provider.get("family", "")).strip().lower()
+         credential_env = provider.get("credential_env")
+         account_id_env = provider.get("account_id_env")
++        free_tier_confirm_env = provider.get("free_tier_confirm_env")
+         if (
+             not _credential_available(credential_env)
+             or (account_id_env and not _credential_available(account_id_env))
++            or (free_tier_confirm_env and os.getenv(str(free_tier_confirm_env).strip(), "0").strip() != "1")
+             or not _provider_runtime_available(provider)
+         ):
+             continue
+@@ -142,7 +154,7 @@ def canonical_entries() -> list[dict]:
+         score = _quality_score(candidate)
+         if score < 50:
+             continue
+-        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
++        env_name = {"openrouter": "OPENROUTER_API_KEY", "kiraai": "KIRAAI_API_KEY", "groq": "GROQ_API_KEY", "cloudflare-ai": "CLOUDFLARE_API_TOKEN", "cerebras": "CEREBRAS_API_KEY", "huggingface": "HF_TOKEN"}.get(family)
+         if not _credential_available(env_name):
+             continue
+         row = dict(candidate)
+@@ -219,7 +231,7 @@ def _litellm_model_name(entry: dict) -> str:
+         return f"openrouter/{model_id}"
+     if family == "groq":
+         return f"groq/{model_id}"
+-    if family in {"kiraai", "cloudflare-ai"}:
++    if family in {"kiraai", "cloudflare-ai", "cerebras"}:
+         return f"openai/{model_id}"
+     raise ValueError(f"Unsupported LiteLLM provider family: {family}")
+ 
+@@ -253,6 +265,11 @@ def build_litellm_model_list() -> list[dict]:
+                 f"https://api.cloudflare.com/client/v4/accounts/{account_id}/ai/v1"
+             )
+             params["timeout"] = 12
++        elif entry.get("family") == "cerebras":
++            if os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
++                continue
++            params["api_base"] = "https://api.cerebras.ai/v1"
++            params["timeout"] = 10
+         rows.append({
+             "model_name": "",
+             "litellm_params": params,
+@@ -290,6 +307,8 @@ def build_production_chain(router):
+             fn = lambda sp, uc, m=model_id: _kiraai_call(router, sp, uc, m)
+         elif family == "cloudflare-ai":
+             fn = lambda sp, uc, m=model_id: router._cloudflare_ai(sp, uc, m)
++        elif family == "cerebras":
++            fn = lambda sp, uc, m=model_id: router._cerebras(sp, uc, m)
+         else:
+             continue
+         display_family = {
+@@ -297,6 +316,7 @@ def build_production_chain(router):
+             "kiraai": "KiraAI",
+             "groq": "Groq",
+             "cloudflare-ai": "Cloudflare-AI",
++            "cerebras": "Cerebras",
+         }.get(family, family.title())
+         chain.append((f"{display_family}:{model_id}", fn))
+ 
+diff --git a/src/llm_router_light.py b/src/llm_router_light.py
+index e8f55859..4a8afae5 100644
+--- a/src/llm_router_light.py
++++ b/src/llm_router_light.py
+@@ -30,7 +30,7 @@ _PRODUCTION_CIRCUIT_BREAKER_INSTALLED = False
+ _PRODUCTION_CIRCUIT_OPEN = False
+ _LITELLM_ROUTER = None
+ _LITELLM_ROUTER_KEY = None
+-_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
++_PROVIDER_TIMEOUTS = {"Groq:": 8.0, "Cloudflare-AI:": 12.0, "Cerebras:": 10.0, "NaraRouter:": 8.0, "OpenRouter:": 7.0, "KiraAI:": 8.0, "HuggingFace": 5.0}
+ _REQUEST_TIMEOUT = 10
+ _ROUTER_BUDGET_SECONDS = float(os.getenv("RADAR_ROUTER_BUDGET_SECONDS", "10") or 10)
+ _MAX_TRANSIENT_RETRIES = 1
+@@ -56,6 +56,8 @@ def _provider_credential_available(name: str) -> bool:
+     family = _provider_family(name)
+     if family == "cloudflare-ai":
+         return bool(os.getenv("CLOUDFLARE_API_TOKEN") and os.getenv("CLOUDFLARE_ACCOUNT_ID"))
++    if family == "cerebras":
++        return bool(os.getenv("CEREBRAS_API_KEY") and os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() == "1")
+     env = {"groq":"GROQ_API_KEY","nararouter":"NARAROUTER_API_KEY","openrouter":"OPENROUTER_API_KEY","kiraai":"KIRAAI_API_KEY","huggingface":"HF_TOKEN"}.get(family)
+     return bool(os.getenv(env)) if env else False
+ 
+@@ -118,6 +120,35 @@ def _cloudflare_ai(system_prompt, user_content, model, *, output_mode="native"):
+     return _extract_message(response.json())
+ 
+ 
++def _cerebras(system_prompt, user_content, model, *, output_mode="native"):
++    """Call Cerebras OpenAI-compatible inference API only when free-tier confirmed."""
++    key = os.getenv("CEREBRAS_API_KEY", "").strip()
++    if not key or os.getenv("CEREBRAS_FREE_TIER_CONFIRMED", "0").strip() != "1":
++        return None
++    payload = {
++        "model": model,
++        "messages": [
++            {"role": "system", "content": system_prompt},
++            {"role": "user", "content": user_content},
++        ],
++        "max_completion_tokens": 850,
++        "temperature": 0.15,
++        "stream": False,
++    }
++    if output_mode == "native":
++        payload["response_format"] = {"type": "json_object"}
++    r = requests.post(
++        "https://api.cerebras.ai/v1/chat/completions",
++        headers={"Authorization": f"Bearer {key}", "Content-Type": "application/json"},
++        json=payload,
++        timeout=_REQUEST_TIMEOUT,
++    )
++    if r.status_code in (401, 402, 403, 404, 429):
++        raise QuotaExceeded(f"Cerebras {model}: HTTP {r.status_code} {r.text[:400]}")
++    r.raise_for_status()
++    return _extract_message(r.json())
++
++
+ def _nara(system_prompt, user_content, model=None):
+     key = os.getenv("NARAROUTER_API_KEY")
+     if not key: return None
+@@ -177,6 +208,7 @@ def _huggingface(system_prompt,user_content):
+ def _chain_key():
+     return tuple(os.getenv(x,"") for x in (
+         "GROQ_API_KEY", "CLOUDFLARE_API_TOKEN", "CLOUDFLARE_ACCOUNT_ID",
++        "CEREBRAS_API_KEY", "CEREBRAS_FREE_TIER_CONFIRMED",
+         "NARAROUTER_API_KEY", "OPENROUTER_API_KEY", "KIRAAI_API_KEY", "HF_TOKEN",
+     )) + (os.getenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER","0"),os.getenv("RADAR_ENABLE_HF_FALLBACK","0"),os.getenv("NARA_MODEL",NARA_DEFAULT_MODEL))
+ 
+@@ -300,7 +332,7 @@ def _provider_quota_is_family_scoped(family: str, reason: str, message: str) ->
+     # Groq's published RPD/TPD/TPM ceilings are attached to individual model
+     # IDs. A full daily allowance for GPT-OSS must not block Qwen (and vice
+     # versa), so quota exhaustion is always deployment-scoped for Groq.
+-    if family == "groq":
++    if family in {"groq", "cerebras"}:
+         return False
+     if family == "cloudflare-ai":
+         # Workers AI free Neurons are account-wide; exhausting the daily
+diff --git a/src/production_router_policy.py b/src/production_router_policy.py
+index cb712dd4..d93a304d 100644
+--- a/src/production_router_policy.py
++++ b/src/production_router_policy.py
+@@ -46,6 +46,7 @@ _OPENROUTER_FREE_BLOCKED_UNTIL = 0.0
+ _OPENROUTER_DISABLED_NAMESPACES: set[str] = set()
+ _OMNIROUTE_CIRCUIT_RETRY_AT = 0.0
+ _OMNIROUTE_CIRCUIT_FAILURES = 0
++_LAST_HEALTHY_DEPLOYMENT: str | None = None
+ 
+ _PROVIDER_QUOTA_PATTERNS = re.compile(r"(?:free-models-per-day|daily free allocation.{0,80}neurons?|x-ratelimit-(?:remaining|reset).*?(?:0|quota)|account[_ -]?limit|daily[_ -]?quota|quota.*(?:exhaust|deplet)|(?:requests?|tokens?)/(?:day|daily)|provider.*(?:quota|limit)|\bTPD\b|tokens?\s+per\s+day|requests?\s+per\s+day|insufficient.*(?:credit|balance))", re.IGNORECASE)
+ # NaraRouter's telegram_required response is an account-level access block,
+@@ -314,6 +315,7 @@ _OMNIROUTE_PROVIDER_LABELS = {
+     "anyapi": "AnyAPI",
+     "api-airforce": "API Airforce",
+     "cloudflare-ai": "Cloudflare AI",
++    "cerebras": "Cerebras",
+     "huggingface": "HuggingFace",
+     "hf": "HuggingFace",
+     "kiraai": "KiraAI",
+@@ -462,6 +464,37 @@ def _omniroute_call(system_prompt, user_content):
+         return None, None
+ 
+ 
++def rank_deployments_for_runtime(
++    model_list: list[dict],
++    *,
++    health: dict | None = None,
++    sticky_id: str | None = None,
++) -> list[dict]:
++    """Order deployments by live health and sticky healthy-model fast path.
++
++    Loads/consumes health once per call (avoiding repeated disk reads inside
++    sort keys), demotes models whose last_error is ``invalid_response``, and
++    tries the last healthy deployment first within a run when it is still clean.
++    """
++    health_data = health if isinstance(health, dict) else _load_health()
++    models = health_data.get("models") if isinstance(health_data, dict) else None
++    invalid_ids: set[str] = set()
++    if isinstance(models, dict):
++        for key, row in models.items():
++            if isinstance(row, dict) and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
++                invalid_ids.add(str(key).strip().casefold())
++    sticky_norm = str(sticky_id or "").strip().casefold()
++
++    def _sort_key(item: tuple[int, dict]) -> tuple[int, int, int]:
++        idx, dep = item
++        dep_id = str((dep.get("model_info") or {}).get("id") or "").strip().casefold()
++        invalid_penalty = 1 if dep_id and dep_id in invalid_ids else 0
++        sticky_penalty = 0 if (sticky_norm and dep_id == sticky_norm and invalid_penalty == 0) else 1
++        return (invalid_penalty, sticky_penalty, idx)
++
++    return [dep for _, dep in sorted(enumerate(model_list or []), key=_sort_key)]
++
++
+ def _install_production_circuit_breaker() -> None:
+     if getattr(router, "_PRODUCTION_CIRCUIT_BREAKER_INSTALLED", False):
+         return
+@@ -481,7 +514,7 @@ def _install_production_circuit_breaker() -> None:
+ 
+         def _try_deployment(deployment):
+             nonlocal attempts, last_error
+-            global _OPENROUTER_FREE_BLOCKED_UNTIL
++            global _OPENROUTER_FREE_BLOCKED_UNTIL, _LAST_HEALTHY_DEPLOYMENT
+             deployment_id = deployment["model_info"]["id"]
+             family = router._provider_family(deployment_id)
+             namespace = _openrouter_namespace(deployment_id)
+@@ -533,9 +566,12 @@ def _install_production_circuit_breaker() -> None:
+                 if not content:
+                     raise ValueError("LLM response has no content")
+                 selected = str(getattr(response, "model", deployment_id))
++                _LAST_HEALTHY_DEPLOYMENT = deployment_id
+                 print(f"[Production Circuit] success={deployment_id} model={selected} attempts={attempts}", flush=True)
+                 return content, deployment_id
+             except Exception as exc:
++                if deployment_id == _LAST_HEALTHY_DEPLOYMENT:
++                    _LAST_HEALTHY_DEPLOYMENT = None
+                 last_error = exc
+                 message = str(exc)
+                 reason = router._failure_class(message)
+@@ -705,20 +741,10 @@ def _install_production_circuit_breaker() -> None:
+             if omni_result[0]:
+                 return omni_result
+ 
+-        def _invalid_response_penalty(dep: dict) -> int:
+-            dep_id = str((dep.get("model_info") or {}).get("id") or "").strip().casefold()
+-            if not dep_id:
+-                return 0
+-            health = _load_health()
+-            models = health.get("models") or {}
+-            if not isinstance(models, dict):
+-                return 0
+-            row = next((val for key, val in models.items() if str(key).strip().casefold() == dep_id and isinstance(val, dict)), None)
+-            if row and str(row.get("last_error") or "").strip().casefold() == "invalid_response":
+-                return 1
+-            return 0
+-
+-        ordered_deployments = sorted(model_list, key=_invalid_response_penalty)
++        ordered_deployments = rank_deployments_for_runtime(
++            model_list,
++            sticky_id=_LAST_HEALTHY_DEPLOYMENT,
++        )
+         for deployment in ordered_deployments:
+             result = _try_deployment(deployment)
+             if result:
+@@ -789,8 +815,10 @@ def _install_production_circuit_breaker() -> None:
+ 
+ 
+ def apply() -> None:
++    global _LAST_HEALTHY_DEPLOYMENT
+     if getattr(router, "_PRODUCTION_POLICY_APPLIED", False):
+         return
++    _LAST_HEALTHY_DEPLOYMENT = None
+     chain = build_production_chain(router)
+     if not chain:
+         raise RuntimeError("Production model registry produced an empty provider chain")
+diff --git a/tests/test_phase4_free_llm_router_upgrade.py b/tests/test_phase4_free_llm_router_upgrade.py
+new file mode 100644
+index 00000000..c9b4447f
+--- /dev/null
++++ b/tests/test_phase4_free_llm_router_upgrade.py
+@@ -0,0 +1,221 @@
++from __future__ import annotations
++
++import yaml
++
++import src.free_model_registry as registry
++import src.llm_router_light as router
++import src.production_router_policy as policy
++
++
++def _reset(monkeypatch):
++    router._DISABLED.clear()
++    router._DISABLED_FAMILIES.clear()
++    router._MODEL_DISABLED_UNTIL.clear()
++    router._MODEL_DISABLED_REASON.clear()
++    router._CHAIN_CACHE = None
++    router._LITELLM_ROUTER = None
++    router._LITELLM_ROUTER_KEY = None
++    router._PRODUCTION_POLICY_APPLIED = False
++    router._PRODUCTION_CIRCUIT_BREAKER_INSTALLED = False
++    router._PRODUCTION_CIRCUIT_OPEN = False
++    policy._LAST_HEALTHY_DEPLOYMENT = None
++    policy._OMNIROUTE_CIRCUIT_OPEN = False
++    policy._OMNIROUTE_READ_TIMEOUT_STREAK = 0
++    policy._OMNIROUTE_CIRCUIT_RETRY_AT = 0.0
++    policy._OMNIROUTE_CIRCUIT_FAILURES = 0
++    monkeypatch.setenv("GROQ_API_KEY", "test-groq")
++    monkeypatch.setenv("OPENROUTER_API_KEY", "test-openrouter")
++    monkeypatch.delenv("CEREBRAS_API_KEY", raising=False)
++    monkeypatch.delenv("CEREBRAS_FREE_TIER_CONFIRMED", raising=False)
++    monkeypatch.delenv("KIRAAI_API_KEY", raising=False)
++    monkeypatch.delenv("CLOUDFLARE_API_TOKEN", raising=False)
++    monkeypatch.delenv("CLOUDFLARE_ACCOUNT_ID", raising=False)
++    monkeypatch.delenv("OMNIROUTE_BASE_URL", raising=False)
++    monkeypatch.delenv("RADAR_ENABLE_OPENROUTER_FREE_ROUTER", raising=False)
++    monkeypatch.delenv("RADAR_ENABLE_HF_FALLBACK", raising=False)
++
++
++def test_registry_zero_paid_model_invariant(monkeypatch):
++    _reset(monkeypatch)
++    data = yaml.safe_load(registry.REGISTRY_PATH.read_text(encoding="utf-8"))
++    reg = data["registry"]
++    assert reg["require_free"] is True
++    for prov in reg["providers"]:
++        family = prov["family"]
++        for model in prov.get("models") or []:
++            if model.get("enabled", True) is False:
++                continue
++            assert model.get("free") is True or model.get("id") in {
++                "dots-3-note-preview",
++                "liquid/lfm-2.5-2.6b:free",
++            }
++            if family == "openrouter":
++                assert model["id"].endswith(":free"), f"Non-free OpenRouter ID: {model['id']}"
++
++    assert registry.is_explicitly_free_openrouter_model("z-ai/glm-5.3:free") is True
++    assert registry.is_explicitly_free_openrouter_model("openai/gpt-4o") is False
++    assert registry._blocked_model_id("openrouter", "openai/gpt-4o") is True
++    assert registry._blocked_model_id("openrouter", "openrouter/free") is True
++    assert registry._blocked_model_id("openrouter", "z-ai/glm-5.3:free") is False
++
++
++def test_upgraded_openrouter_models_outrank_tiny_models(monkeypatch):
++    _reset(monkeypatch)
++    rows = [r for r in registry.canonical_entries() if r["family"] == "openrouter"]
++    by_id = {r["id"]: r for r in rows}
++
++    for promoted in (
++        "z-ai/glm-5.3:free",
++        "nvidia/nemotron-3.5-super-vl:free",
++        "prime-intellect/intellect-4:free",
++        "qwen/qwen3.8-27b:free",
++        "nvidia/nemotron-3.5-lightning:free",
++    ):
++        assert promoted in by_id, f"Missing promoted model: {promoted}"
++        assert by_id[promoted]["quality_score"] > by_id["liquid/lfm-3-1.7b:free"]["quality_score"]
++
++    groq_ids = {r["id"] for r in registry.canonical_entries() if r["family"] == "groq"}
++    assert "qwen/qwen3.8-27b" not in groq_ids
++
++
++def test_rank_deployments_demotes_invalid_and_applies_sticky():
++    deployments = [
++        {"model_name": "m1", "model_info": {"id": "groq:model-a"}},
++        {"model_name": "m2", "model_info": {"id": "openrouter:model-b:free"}},
++        {"model_name": "m3", "model_info": {"id": "openrouter:model-c:free"}},
++    ]
++    health = {
++        "models": {
++            "groq:model-a": {"last_error": "invalid_response"},
++        }
++    }
++    ordered = policy.rank_deployments_for_runtime(
++        deployments,
++        health=health,
++        sticky_id="openrouter:model-c:free",
++    )
++    assert [d["model_info"]["id"] for d in ordered] == [
++        "openrouter:model-c:free",
++        "openrouter:model-b:free",
++        "groq:model-a",
++    ]
++
++    # Never stick to a model penalized with invalid_response.
++    ordered_bad_sticky = policy.rank_deployments_for_runtime(
++        deployments,
++        health=health,
++        sticky_id="groq:model-a",
++    )
++    assert [d["model_info"]["id"] for d in ordered_bad_sticky] == [
++        "openrouter:model-b:free",
++        "openrouter:model-c:free",
++        "groq:model-a",
++    ]
++
++
++def test_sticky_healthy_model_fast_path_reuses_and_clears_on_failure(monkeypatch):
++    _reset(monkeypatch)
++    monkeypatch.setenv("RADAR_MAX_LLM_ATTEMPTS", "4")
++    policy.apply()
++    calls = []
++    fail_b = False
++
++    class FakeRouter:
++        def completion(self, *, model, **_kwargs):
++            calls.append(model)
++            if model == "radar-production-1":
++                raise RuntimeError("HTTP 503 temporary")
++            if model == "radar-production-2" and fail_b:
++                raise RuntimeError("HTTP 503 temporary")
++            return type(
++                "Response",
++                (),
++                {
++                    "model": model,
++                    "choices": [
++                        type(
++                            "Choice",
++                            (),
++                            {"message": type("Message", (), {"content": '{"ok":true}'})()},
++                        )()
++                    ],
++                },
++            )()
++
++    deployments = [
++        {"model_name": "radar-production-1", "model_info": {"id": "groq:model-a"}},
++        {"model_name": "radar-production-2", "model_info": {"id": "groq:model-b"}},
++        {"model_name": "radar-production-3", "model_info": {"id": "groq:model-c"}},
++    ]
++    monkeypatch.setattr(router, "_get_litellm_router", lambda: FakeRouter())
++    monkeypatch.setattr(router, "_litellm_model_list", lambda: deployments)
++    monkeypatch.setattr(policy, "_load_health", lambda: {"models": {}, "providers": {}})
++
++    # First call fails model-a, succeeds model-b -> records sticky model-b.
++    res1, prov1 = router._call_litellm("s", "u")
++    assert res1 == '{"ok":true}'
++    assert prov1 == "groq:model-b"
++    assert policy._LAST_HEALTHY_DEPLOYMENT == "groq:model-b"
++
++    # Second call tries sticky model-b FIRST without retrying model-a.
++    calls.clear()
++    res2, prov2 = router._call_litellm("s", "u")
++    assert res2 == '{"ok":true}'
++    assert prov2 == "groq:model-b"
++    assert calls == ["radar-production-2"]
++
++    # Third call: model-b fails -> clears sticky and falls through to model-c.
++    fail_b = True
++    calls.clear()
++    res3, prov3 = router._call_litellm("s", "u")
++    assert res3 == '{"ok":true}'
++    assert prov3 == "groq:model-c"
++    assert policy._LAST_HEALTHY_DEPLOYMENT == "groq:model-c"
++    assert calls[0] == "radar-production-2"
++
++
++def test_cerebras_is_opt_in_and_requires_free_tier_confirmation(monkeypatch):
++    _reset(monkeypatch)
++    # Without key or confirmation -> absent
++    assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
++
++    # With key ONLY (unconfirmed) -> still blocked
++    monkeypatch.setenv("CEREBRAS_API_KEY", "test-cerebras")
++    assert not any(r["family"] == "cerebras" for r in registry.canonical_entries())
++    assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is False
++
++    # With key + free-tier confirmation -> active
++    monkeypatch.setenv("CEREBRAS_FREE_TIER_CONFIRMED", "1")
++    rows = [r for r in registry.canonical_entries() if r["family"] == "cerebras"]
++    assert {r["id"] for r in rows} == {"qwen-3.8-27b", "gpt-oss-120b"}
++    assert router._provider_credential_available("Cerebras:qwen-3.8-27b") is True
++
++    litellm_rows = registry.build_litellm_model_list()
++    dep = next(r for r in litellm_rows if r["model_info"]["provider_family"] == "cerebras")
++    assert dep["litellm_params"]["api_base"] == "https://api.cerebras.ai/v1"
++    assert dep["litellm_params"]["model"].startswith("openai/")
++
++    # Direct adapter sends to Cerebras OpenAI-compatible endpoint
++    seen = {}
++
++    class Response:
++        status_code = 200
++        text = ""
++
++        @staticmethod
++        def json():
++            return {"choices": [{"message": {"content": '{"ok":true}'}}]}
++
++        @staticmethod
++        def raise_for_status():
++            return None
++
++    def post(url, **kwargs):
++        seen["url"] = url
++        seen["json"] = kwargs["json"]
++        return Response()
++
++    monkeypatch.setattr(router.requests, "post", post)
++    assert router._cerebras("sys", "usr", "qwen-3.8-27b") == '{"ok":true}'
++    assert seen["url"] == "https://api.cerebras.ai/v1/chat/completions"
++    assert seen["json"]["response_format"] == {"type": "json_object"}

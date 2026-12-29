@@ -23,6 +23,24 @@
       "disabled_until": 1798537412.387,
       "last_error": "rate_limit",
       "last_success": 0
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "failures": 1,
+      "disabled_until": 1798540325.214,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:particle-ai/particle-1:free": {
+      "failures": 1,
+      "disabled_until": 1798540325.214,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "openrouter:~recursive/flint-latest:free": {
+      "failures": 1,
+      "disabled_until": 1798540325.214,
+      "last_error": "quota",
+      "last_success": 0
     }
   },
   "providers": {
@@ -30,14 +48,19 @@
       "failures": 1,
       "disabled_until": 1798568399.786,
       "last_error": "wallet"
+    },
+    "openrouter": {
+      "failures": 1,
+      "disabled_until": 1798558325.214,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1798533812.387021,
+  "updated_at": 1798536725.2138894,
   "version": 1,
   "telemetry": {
-    "observed_failures": 45,
-    "observed_events": 134,
-    "updated_at": 1798533812.387021
+    "observed_failures": 13,
+    "observed_events": 94,
+    "updated_at": 1798536725.2138894
   },
   "observed_failures": 0,
   "observed_events": 0

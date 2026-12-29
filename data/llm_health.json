@@ -1,29 +1,5 @@
 {
   "models": {
-    "openrouter:z-ai/glm-5.3:free": {
-      "failures": 1,
-      "disabled_until": 1798537412.387,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "groq:openai/gpt-oss-20b": {
-      "failures": 1,
-      "disabled_until": 1798537412.387,
-      "last_error": "invalid_response",
-      "last_success": 0
-    },
-    "openrouter:prime-intellect/intellect-4:free": {
-      "failures": 1,
-      "disabled_until": 1798537412.387,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
-    "openrouter:~z-ai/glm-latest:free": {
-      "failures": 1,
-      "disabled_until": 1798537412.387,
-      "last_error": "rate_limit",
-      "last_success": 0
-    },
     "openrouter:google/gemma-4-31b-it:free": {
       "failures": 1,
       "disabled_until": 1798540325.214,
@@ -41,6 +17,42 @@
       "disabled_until": 1798540325.214,
       "last_error": "quota",
       "last_success": 0
+    },
+    "groq:openai/gpt-oss-120b": {
+      "failures": 1,
+      "disabled_until": 1798538794.903,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "cloudflare-ai:@cf/meta/llama-4-scout-17b-16e-instruct": {
+      "failures": 1,
+      "disabled_until": 1798542270.021,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "github-models:openai/gpt-4o": {
+      "failures": 1,
+      "disabled_until": 1798542270.021,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "github-models:openai/gpt-4o-mini": {
+      "failures": 1,
+      "disabled_until": 1798542270.021,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "github-models:meta/meta-llama-3.1-70b-instruct": {
+      "failures": 1,
+      "disabled_until": 1798542270.021,
+      "last_error": "rate_limit",
+      "last_success": 0
+    },
+    "groq:openai/gpt-oss-20b": {
+      "failures": 1,
+      "disabled_until": 1798542270.021,
+      "last_error": "rate_limit",
+      "last_success": 0
     }
   },
   "providers": {
@@ -53,14 +65,19 @@
       "failures": 1,
       "disabled_until": 1798558325.214,
       "last_error": "quota"
+    },
+    "cloudflare-ai": {
+      "failures": 1,
+      "disabled_until": 1798588800.0,
+      "last_error": "quota"
     }
   },
-  "updated_at": 1798536725.2138894,
+  "updated_at": 1798538670.020934,
   "version": 1,
   "telemetry": {
-    "observed_failures": 13,
-    "observed_events": 94,
-    "updated_at": 1798536725.2138894
+    "observed_failures": 53,
+    "observed_events": 67,
+    "updated_at": 1798538670.020934
   },
   "observed_failures": 0,
   "observed_events": 0

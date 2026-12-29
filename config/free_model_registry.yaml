@@ -37,7 +37,7 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
+      response_format: false
       base_quality: 68.0
       task_fit: 65.0
       quality_evidence: openrouter-free-catalog-dec-2026
@@ -75,7 +75,7 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
+      response_format: false
       base_quality: 67.0
       task_fit: 64.0
       quality_evidence: openrouter-free-catalog-dec-2026
@@ -238,7 +238,7 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
+      response_format: false
       base_quality: 52.0
       task_fit: 48.0
       quality_evidence: openrouter-free-catalog-capability
@@ -252,7 +252,7 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
+      response_format: false
       base_quality: 52.0
       task_fit: 48.0
       quality_evidence: openrouter-free-catalog-capability
@@ -327,7 +327,7 @@ registry:
       free: true
       chat_capable: true
       json_capable: true
-      response_format: true
+      response_format: false
       base_quality: 50.0
       task_fit: 45.0
       quality_evidence: openrouter-free-catalog-capability

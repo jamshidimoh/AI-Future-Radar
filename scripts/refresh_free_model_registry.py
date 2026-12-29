@@ -191,7 +191,10 @@ def _apply_live_capabilities(model: dict, live: dict) -> None:
     """
     model["chat_capable"] = _supports_text_chat(live)
     model["json_capable"] = bool(model.get("json_capable")) or _supports_response_format(live)
-    model["response_format"] = _supports_response_format(live) or bool(model.get("response_format"))
+    model["response_format"] = (
+        False if model.get("response_format") is False
+        else (_supports_response_format(live) or bool(model.get("response_format")))
+    )
 
 
 def _fallback_quality(model_id: str) -> tuple[float, float, str]:

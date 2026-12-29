@@ -109,7 +109,7 @@ def refresh() -> int:
             "free": True,
             "chat_capable": True,
             "json_capable": True,
-            "response_format": _supports_response_format(item),
+            "response_format": False if row.get("response_format") is False else _supports_response_format(item),
             "base_quality": float(row.get("base_quality") or 55.0),
             "task_fit": float(row.get("task_fit") or 60.0),
             "quality_evidence": row.get("quality_evidence") or "openrouter-free-catalog-capability",

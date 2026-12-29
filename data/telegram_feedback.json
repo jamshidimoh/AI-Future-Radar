@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798562100,
+  "updated_at": 1798585950,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32455,6 +32455,54 @@
       "content_type": "education",
       "category": "ai",
       "posted_at": 1798562100
+    },
+    "-1004482051328:2758": {
+      "chat_id": -1004482051328,
+      "message_id": 2758,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "سرگئی لوین در مصاحبه‌ای دربارهٔ پیشرفت هوش مصنوعی",
+      "summary": "این ویدیو در یوتیوب با عنوان «The Real Reason AI Got So Good - Sergey Levine» توسط کانال Dwarkesh Patel منتشر شده و شامل گفتگو با سرگئی لوین است. در این ویدیو، سرگئی لوین و میزبان، دوارکش پتل، در مورد موضوعات مرتبط با هوش مصنوعی صحبت می‌کنند. این ویدیو برای علاقه‌مندان به هوش مصنوعی قابل دسترسی است.",
+      "description": "Full episode: https://www.youtube.com/watch?v=ZEheHVY89Iw\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این ویدیو امکان دسترسی به نظرات و دیدگاه‌های سرگئی لوین را برای پژوهشگران فراهم می‌کند. مشاهده آن می‌تواند به درک بهتر روندهای فعلی در حوزه هوش مصنوعی کمک کند. به‌علاوه، انتشار آن در یوتیوب امکان اشتراک‌گذاری گسترده‌تر را فراهم می‌کند.",
+      "link": "https://www.youtube.com/watch?v=DGKz9rUsQRs",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "source_published_at": "2026-12-29 17:00",
+      "canonical_url": "https://www.youtube.com/watch?v=DGKz9rUsQRs",
+      "posted_at": 1798585830
+    },
+    "-1004482051328:2759": {
+      "chat_id": -1004482051328,
+      "message_id": 2759,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (MIT News)",
+      "content_type": "research",
+      "category": "mind",
+      "leader": "",
+      "watch_person": "",
+      "title": "ترکیب علوم‌عصب‌شناسی، هوش‌مصنوعی و موسیقی برای نوآوری در سلامت روان",
+      "summary": "خبر MIT News اعلام کرد که پژوهشگران در حال ترکیب علوم‌عصب‌شناسی، هوش‌مصنوعی و موسیقی هستند. هدف این ترکیب توسعه نوآوری‌های جدید در حوزه سلامت روان است. این پروژه به‌صورت میان‌رشته‌ای پیش می‌رود.",
+      "why_it_matters": "همگرایی بین علوم‌عصب‌شناسی، هوش‌مصنوعی و موسیقی می‌تواند راهکارهای درمانی نوینی برای اختلالات روانی فراهم کند. استفاده از موسیقی به‌عنوان ورودی حس‌شناختی، امکان ارزیابی دقیق‌تر وضعیت ذهنی را می‌دهد. هوش‌مصنوعی می‌تواند الگوهای پیچیدهٔ عصبی را شناسایی و به‌صورت شخصی‌سازی‌شده پیشنهادهای درمانی ارائه دهد. اگرچه مقاله جزئیات نتایج را منتشر نکرده، این رویکرد می‌تواند مسیر تحقیقات بالینی را گسترش دهد.",
+      "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcGtaQnRrekVxVXN3M3MxNW4xcVZkM1pPeUhLbDZxZlM2b3J4VFphLXdYdWI4UGFNdTAtcW1nakFWanRfUkFHdWVpM2Z1S1BEVERiVUE4ZzljdV96ajkwTjFhVElsOXFyeHV4eEpsTzU5eGhKazhFd2RwdXRrTjR1RmdXZVpRa1lweEY5YWk1R3dUV0NOZlZqR1I4Z2xQV1pwc0l4eFF5UzBMb1FjMnlSbDdBNlhNdw?oc=5",
+      "source_name": "MIT News",
+      "source_domain": "news.mit.edu",
+      "source_tier": 1,
+      "source_type": "news_aggregator",
+      "source_published_at": "2025-10-15 07:00",
+      "discovery_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcGtaQnRrekVxVXN3M3MxNW4xcVZkM1pPeUhLbDZxZlM2b3J4VFphLXdYdWI4UGFNdTAtcW1nakFWanRfUkFHdWVpM2Z1S1BEVERiVUE4ZzljdV96ajkwTjFhVElsOXFyeHV4eEpsTzU5eGhKazhFd2RwdXRrTjR1RmdXZVpRa1lweEY5YWk1R3dUV0NOZlZqR1I4Z2xQV1pwc0l4eFF5UzBMb1FjMnlSbDdBNlhNdw?oc=5",
+      "posted_at": 1798585950
     }
   }
 }

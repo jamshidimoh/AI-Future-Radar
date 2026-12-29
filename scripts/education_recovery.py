@@ -19,26 +19,49 @@ from src.education_source_policy import assess_source, validate_current_sources
 
 def _deterministic_education_item(lesson: dict, verified_sources: list[dict]) -> dict:
     a, b = lesson["a"], lesson["b"]
+    title = str(lesson.get("title", "")).strip() or f"{a['fa']} و {b['fa']}"
+    domain = str(lesson.get("domain", "")).strip() or "هوش مصنوعی"
+    relation = str(lesson.get("relation", "")).strip() or (
+        f"{a['fa']} چارچوب اصلی را تعیین می‌کند و {b['fa']} بخشی مشخص از اجرا یا مدل‌سازی را می‌سازد."
+    )
+    source_names = [str(s.get("name", "")).strip() for s in verified_sources[:2] if str(s.get("name", "")).strip()]
+    source_note = " و ".join(source_names) if source_names else "منابع علمی جاری درس"
+    practice = str(lesson.get("practice", "")).strip()
+    default_example = (
+        f"نخست سهم {a['fa']} را در صورت‌بندی مسئله مشخص می‌کند و سپس نقش {b['fa']} را در ارزیابی خروجی می‌سنجد."
+    )
+    example_body = (
+        f"به‌صورت فرضی، فرض کن یک تیم مهندسی در حوزه {domain} قصد دارد روی مسئله «{title}» کار کند: "
+        f"{practice or default_example}"
+    )
     return {
         "content_type": "education", "category": "ai",
         "education_id": int(lesson.get("id", 0) or 0),
         "education_status": lesson.get("status", "established"),
-        "education_title": lesson.get("title", ""),
+        "education_title": title,
         "education_term_a": a["term"], "education_term_a_fa": a["fa"],
         "education_term_b": b["term"], "education_term_b_fa": b["fa"],
-        "term_a_definition": a["seed"],
-        "term_a_simple": f"{a['fa']} را می‌توان به‌صورت ساده این‌گونه دید: {a['seed']}",
-        "term_b_definition": b["seed"],
-        "term_b_simple": f"{b['fa']} را می‌توان به‌صورت ساده این‌گونه دید: {b['seed']}",
-        "technical_explanation": f"سازوکار فنی درس از ترکیب دو تعریف پایه و رابطه مستند آن‌ها به دست می‌آید: {a['seed']}؛ در سوی دیگر {b['seed']}؛ بنابراین باید نقش محاسباتی یا عملیاتی هرکدام را جداگانه تحلیل کرد.",
-        "relationship": lesson.get("relation", ""),
-        "common_misconception": f"برداشت نادرست این است که {a['term']} و {b['term']} مترادف یا قابل جایگزینی‌اند؛ رابطه پایه درس نشان می‌دهد مرز دقیق آن‌ها باید حفظ شود.",
-        "example": f"در یک سامانه مرتبط با «{lesson.get('title', '').strip() or a['term']}»، مفهوم {a['term']} می‌تواند بخش نخست مسئله را پوشش دهد و {b['term']} نقش مکمل آن را در اجرای سامانه ایفا کند؛ ترکیب این دو باید با هدف، محدودیت‌ها و شیوه ارزیابی سامانه سازگار باشد.",
-        "takeaway": f"نکته کلیدی این درس این است که {a['term']} و {b['term']} دو مفهوم متمایزند اما در طراحی و اجرای سامانه‌های AI می‌توانند مکمل یکدیگر باشند؛ مرزبندی دقیق آن‌ها باعث می‌شود معماری، اجرا و ارزیابی با هم اشتباه نشوند.",
-        "education_module": lesson.get("module_title", lesson.get("domain", "هوش مصنوعی")), "education_domain": lesson.get("domain", ""),
+        "term_a_definition": a["seed"].strip(),
+        "term_a_simple": f"اگر بخواهیم از زاویه کاربرد روزمره نگاه کنیم، {a['fa']} کمک می‌کند صورت مسئله در «{domain}» روشن و قابل‌سنجش بماند.",
+        "term_b_definition": b["seed"].strip(),
+        "term_b_simple": f"در عمل، {b['fa']} مثل لایه تخصصی‌تری عمل می‌کند که جزئیات اجرا، تصمیم یا یادگیری را در پروژه مشخص می‌کند.",
+        "technical_explanation": (
+            f"از دیدگاه محاسباتی و مهندسی، در تحلیل «{title}» ابتدا ورودی و قیدهای مسئله با معیارهای {a['term']} "
+            f"مدل می‌شوند و سپس رفتار عملیاتی از طریق سازوکار {b['term']} کنترل یا اندازه‌گیری می‌شود؛ جزئیات بیشتر در {source_note} مستند شده است."
+        ),
+        "relationship": relation,
+        "common_misconception": (
+            f"یک خطای رایج این است که {a['fa']} و {b['fa']} یکسان در نظر گرفته شوند، "
+            "درحالی‌که در طراحی سامانه، سطح انتزاع و معیار ارزیابی این دو با هم تفاوت دارد."
+        ),
+        "example": example_body,
+        "takeaway": (
+            f"پیش از انتخاب ابزار یا معماری در پروژه‌های {domain}، ابتدا مشخص کن نیاز اصلی به سطح {a['term']} برمی‌گردد یا {b['term']}."
+        ),
+        "education_module": lesson.get("module_title", domain), "education_domain": domain,
         "education_core_question": lesson.get("core_question", f"تفاوت {a['term']} و {b['term']} چیست؟"),
         "education_learning_outcome": lesson.get("learning_outcome", f"تعریف و تمایز {a['term']} و {b['term']} در یک مسئله واقعی."),
-        "education_practice": lesson.get("practice", "یک مثال کاربردی بساز و محدودیت هر مفهوم را مشخص کن."),
+        "education_practice": practice or "یک مثال کاربردی بساز و محدودیت هر مفهوم را مشخص کن.",
         "education_sources": verified_sources,
         "_provider": "deterministic curriculum fallback",
         "_review_provider": "source-grounded deterministic QA",

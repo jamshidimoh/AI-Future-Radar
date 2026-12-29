@@ -14,6 +14,7 @@ import yaml
 
 from src.education_dynamic_sources import dynamic_source_candidates, rank_verified_sources
 from src.education_editor import normalize_education_item, terminology_review_prompt
+from src.education_quality import educational_quality_score
 from src.education_source_policy import MIN_CURRENT_YEAR, assess_source, validate_current_sources
 from src.educational_telegram_style import format_educational_post  # noqa: F401
 from src.llm_router_light import call_llm_with_fallback, get_quality_chain
@@ -238,28 +239,28 @@ def _generate(lesson):
     if not source_ok:
         print(f"[Education Source Gate] FAILED lesson={lesson.get('id')} reason={source_reason}", flush=True)
         return None, verified_sources
-    prompt = """تو ویراستار و نویسنده ارشد یک کانال آموزشی فارسی درباره هوش مصنوعی و فناوری هستی.
-قواعد سخت و غیرقابل مذاکره:
-1) دقیقاً فقط دو مفهوم اصلی را آموزش بده.
-2) متن اصلی فارسی، روان، دقیق و ساده باشد.
-3) برای مفاهیم پایه، English را حذف کن مگر برای فهم یا شناسایی دقیق واقعاً ضروری باشد.
-4) برای اصطلاحات نوظهور، نام رسمی انگلیسی فقط در عنوان همان اصطلاح مجاز است؛ توضیح کاملاً فارسی باشد.
-5) نام افراد، شرکت‌ها و محصولات غیرایرانی رسمی و انگلیسی باشند.
-6) هیچ آوانویسی فارسی برای اصطلاح تخصصی یا نام خاص نساز.
-7) تعریف علمی هر دو مفهوم را در حد یک توضیح کامل و مفید بنویس؛ هدف فقط رسیدن به حداقل طول نیست. برای هر تعریف، سازوکار یا ویژگی تعیین‌کننده، کاربرد یا تمایز مهمی را که مستقیماً در seed یا منابع تأییدشده وجود دارد، در متن حفظ کن.
-8) بخش «به زبان ساده» برای هر دو مفهوم را نیز کامل و روشن بنویس و آن را صرفاً به یک جمله کوتاه تقلیل نده؛ از یک یا دو جمله توضیحیِ معنادار استفاده کن، بدون تکرار بی‌فایده.
-9) هیچ ادعا، عدد یا تاریخ قدیمی‌تر از 2025 را به‌عنوان وضعیت جاری وارد نکن.
-10) رابطه، مثال و نکته باید با تعریف‌ها سازگار باشند.
-11) علاوه بر تعریف‌ها، یک توضیح فنی مستقل درباره سازوکار، فرض‌ها یا منطق ریاضی/محاسباتی دو مفهوم بنویس؛ در حدی که برای مخاطب دانشگاهی قابل فهم باشد.
-12) یک برداشت نادرست رایج را مشخص و با یک جمله اصلاح کن.
-13) رابطه، مثال و نکته باید با تعریف‌ها و منابع سازگار باشند؛ مثال باید واقعی یا صریحاً فرضی معرفی شود.
-14) برای مفاهیم مرزی، محدودیت شواهد و شرط اعتبار نتیجه را روشن کن؛ ادعای تبلیغاتی را یافته علمی جلوه نده.
-15) خروجی فقط JSON معتبر باشد.
-JSON: {"term_a_definition":"...","term_a_simple":"...","term_b_definition":"...","term_b_simple":"...","technical_explanation":"...","relationship":"...","common_misconception":"...","example":"...","takeaway":"..."}
+    prompt = """تو معلم ارشد و نویسنده علمی یک کانال میکروآموزش فارسی درباره هوش مصنوعی هستی.
+معماری آموزشی بدون تکرار (هر بخش دقیقاً یک نقش آموزشی مستقل دارد — هیچ جمله یا تعریفی را بین بخش‌ها تکرار نکن):
+- term_a_definition (۲ جمله دقیق، ۹۰ تا ۱۸۰ کاراکتر): تعریف علمی مفهوم اول با بیان ویژگی تعیین‌کننده و مرز آن بر پایه منابع داده‌شده.
+- term_a_simple (۱ تا ۲ جمله شهودی، ۶۰ تا ۱۴۰ کاراکتر): تشبیه روزمره یا تصویر ذهنی قابل‌لمس برای مفهوم اول؛ کپی یا بازنویسی لفظ‌به‌لفظ تعریف علمی ممنوع.
+- term_b_definition (۲ جمله دقیق، ۹۰ تا ۱۸۰ کاراکتر): تعریف علمی مفهوم دوم با تمرکز بر تمایز آن از مفهوم اول.
+- term_b_simple (۱ تا ۲ جمله شهودی، ۶۰ تا ۱۴۰ کاراکتر): تشبیه روزمره یا تصویر ذهنی برای مفهوم دوم؛ بدون تکرار تعریف علمی.
+- technical_explanation (۲ جمله فنی، ۱۰۰ تا ۲۰۰ کاراکتر): سازوکار واقعی و جریان گام‌به‌گام (ورودی → پردازش → خروجی یا قید محاسباتی)؛ تعریف‌های بالا را دوباره نگو.
+- relationship (۱ تا ۲ جمله تحلیلی، ۷۰ تا ۱۶۰ کاراکتر): دقیقاً بگو این دو مفهوم کجا به هم وصل می‌شوند، کدام گسترده‌تر یا پیش‌نیاز دیگری است، و در تصمیم مهندسی چه تفاوتی ایجاد می‌کنند.
+- common_misconception (۱ تا ۲ جمله، ۶۰ تا ۱۵۰ کاراکتر): یک اشتباه رایج مشخص را بنویس و با یک دلیل روشن اصلاح کن.
+- example (۲ جمله کاربردی، ۸۰ تا ۱۸۰ کاراکتر): یک سناریوی واقعی یا صریحاً فرضی که نشان دهد هر مفهوم دقیقاً چه بخشی از مسئله را حل می‌کند.
+- takeaway (۱ جمله جمع‌بندی، ۵۵ تا ۱۳۰ کاراکتر): یک معیار عملی برای تصمیم‌گیری یا «چه چیزی را در ادامه دنبال کنیم»، نه خلاصه‌گویی تکراری از relationship.
+
+قواعد زبانی و اعتباری غیرقابل مذاکره:
+1) فارسی روان، زنده، دانشگاهیِ خوش‌خوان و دارای نیم‌فاصله درست (می‌شود، داده‌ها، برنامه‌ریزی) بنویس؛ از لحن خشک، اداری و کلیشه‌ای پرهیز کن.
+2) نام افراد، شرکت‌ها و محصولات غیرایرانی را با املای رسمی انگلیسی بنویس؛ از آوانویسی فارسی اصطلاحات تخصصی خودداری کن.
+3) هیچ ادعا، عدد یا تاریخ قدیمی‌تر از ۲۰۲۵ را به‌عنوان وضعیت جاری نیاور و ادعای تبلیغاتی را یافته علمی جلوه نده.
+4) فقط JSON معتبر با دقیقاً همین ۹ کلید برگردان:
+{"term_a_definition":"...","term_a_simple":"...","term_b_definition":"...","term_b_simple":"...","technical_explanation":"...","relationship":"...","common_misconception":"...","example":"...","takeaway":"..."}
 """
     user = (f"درس {lesson.get('id')}: {lesson.get('title')}\nحوزه: {lesson.get('domain', 'AI')}\nپیش‌نیازها: {lesson.get('prerequisites', [])}\nوضعیت: {status}\n"
-            f"مفهوم اول: {a['term']} / معادل فارسی: {a['fa']}\nتعریف پایه: {a['seed']}\n"
-            f"مفهوم دوم: {b['term']} / معادل فارسی: {b['fa']}\nتعریف پایه: {b['seed']}\n"
+            f"مفهوم اول: {a['term']} / معادل فارسی: {a['fa']}\nبذر علمی مفهوم اول: {a['seed']}\n"
+            f"مفهوم دوم: {b['term']} / معادل فارسی: {b['fa']}\nبذر علمی مفهوم دوم: {b['seed']}\n"
             f"رابطه پایه: {lesson.get('relation', '')}\n"
             f"پرسش راهبر: {lesson.get('core_question', '')}\n"
             f"هدف یادگیری: {lesson.get('learning_outcome', '')}\n"
@@ -272,6 +273,32 @@ JSON: {"term_a_definition":"...","term_a_simple":"...","term_b_definition":"..."
     reviewed_raw, reviewed_provider = call_llm_with_fallback(terminology_review_prompt(), json.dumps({"draft": data, "term_a": a["term"], "term_b": b["term"], "status": status}, ensure_ascii=False), providers=get_quality_chain())
     reviewed = _parse_json(reviewed_raw or "", keys) if reviewed_raw else None
     final = normalize_education_item(reviewed or data)
+    meta_for_qa = {
+        **final,
+        "education_term_a": a["term"],
+        "education_term_a_fa": a["fa"],
+        "education_term_b": b["term"],
+        "education_term_b_fa": b["fa"],
+    }
+    score, issues = educational_quality_score(meta_for_qa, verified_sources)
+    if issues or score < 85:
+        repair_user = (
+            f"{user}\n\nپیش‌نویس قبلی به دلیل این اشکالات رد شد: {', '.join(issues) or f'score={score}'}\n"
+            f"پیش‌نویس قبلی:\n{json.dumps(final, ensure_ascii=False)}\n\n"
+            "فقط JSON اصلاح‌شده با هر ۹ کلید برگردان؛ هر بخش کوتاه را کامل کن و هرگونه تکرار لفظی یا معنایی بین بخش‌ها را حذف کن."
+        )
+        repaired_raw, repaired_provider = call_llm_with_fallback(prompt, repair_user, providers=get_quality_chain())
+        repaired = _parse_json(repaired_raw or "", keys) if repaired_raw else None
+        if repaired:
+            repaired_norm = normalize_education_item(repaired)
+            rep_score, rep_issues = educational_quality_score(
+                {**repaired_norm, "education_term_a": a["term"], "education_term_a_fa": a["fa"], "education_term_b": b["term"], "education_term_b_fa": b["fa"]},
+                verified_sources,
+            )
+            if rep_score > score or (rep_score == score and len(rep_issues) < len(issues)):
+                final = repaired_norm
+                if repaired_provider:
+                    reviewed_provider = repaired_provider
     final["_provider"] = f"{provider or 'AI Future Radar'} + editorial QA"
     if reviewed_provider:
         final["_review_provider"] = reviewed_provider

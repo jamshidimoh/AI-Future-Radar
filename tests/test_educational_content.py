@@ -126,7 +126,7 @@ class EducationalContentTests(unittest.TestCase):
     def test_educational_output_sanitizes_bidi_controls_and_wraps_each_line(self):
         item = self._foundation_item()
         item["education_term_a_fa"] = "هوش مصنوعي\u2066"
-        item["term_a_definition"] = "عنوان آغازین\u202e\nتوضیح فارسی درباره سازوکار مدل"
+        item["term_a_definition"] = "عنوان آغازین\u202e\nتوضیح فارسی درباره سازوکار مدل هوش مصنوعی و نحوه پردازش داده در این سامانه."
         text = format_educational_post(item)
         for line in text.splitlines():
             if line and line not in DIVIDERS:

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798646161,
+  "updated_at": 1798673620,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32503,6 +32503,32 @@
       "source_published_at": "2025-10-15 07:00",
       "discovery_url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOcGtaQnRrekVxVXN3M3MxNW4xcVZkM1pPeUhLbDZxZlM2b3J4VFphLXdYdWI4UGFNdTAtcW1nakFWanRfUkFHdWVpM2Z1S1BEVERiVUE4ZzljdV96ajkwTjFhVElsOXFyeHV4eEpsTzU5eGhKazhFd2RwdXRrTjR1RmdXZVpRa1lweEY5YWk1R3dUV0NOZlZqR1I4Z2xQV1pwc0l4eFF5UzBMb1FjMnlSbDdBNlhNdw?oc=5",
       "posted_at": 1798585950
+    },
+    "-1004482051328:2760": {
+      "chat_id": -1004482051328,
+      "message_id": 2760,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "MarkTechPost",
+      "content_type": "research",
+      "category": "ai",
+      "leader": "",
+      "title": "گوگل دیپ‌مایند محافظ‌های تحلیل رمزنگاری را برای Gemini Carbon و Neon فعال کرد",
+      "summary": "Google DeepMind در ۲۷ دسامبر محافظ‌های تحلیل رمزنگاری را روی مدل‌های Gemini Carbon و Gemini Neon پیاده‌سازی کرد. این محافظ‌ها برای جلوگیری از شکستن الگوریتم‌های رمزنگاری رایج طراحی شده‌اند. سه هدف اصلی این محافظ‌ها شامل شکستن طرح‌های رمزنگاری، تضعیف فرضیات سختی و کاهش فاصله‌های پیچیدگی محاسباتی است. هر دو مدل دارای پنجرهٔ متنی ۱٬۰۴۸٬۵۷۶ توکن هستند. در آزمون CryptoScan، Neon تمام ۵۲ سؤال را پاسخ داد و Carbon ۴۷ سؤال را پاسخ داد.",
+      "description": "artificial intelligence",
+      "why_it_matters": "محافظ‌های جدید باعث می‌شود توسعه‌دهندگان بتوانند از Gemini برای کارهای دفاعی، مهاجرت به رمزنگاری پساکوانتومی و مطالعهٔ کتاب درسی استفاده کنند. درخواست‌های مخرب برای شکستن رمزنگاری مسدود می‌شوند. این رویکرد نشان می‌دهد که سیاست‌های امنیتی می‌توانند به‌صورت مدل‑سطحی اجرا شوند.",
+      "link": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/",
+      "source_name": "MarkTechPost",
+      "source_domain": "www.marktechpost.com",
+      "source_tier": 2,
+      "source_type": "specialist_media",
+      "mission_area": "convergence",
+      "source_published_at": "2026-12-29 03:48",
+      "canonical_url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/",
+      "posted_at": 1798673619
     }
   }
 }

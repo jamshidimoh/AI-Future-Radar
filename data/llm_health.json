@@ -1,43 +1,49 @@
 {
   "models": {
-    "openrouter:prime-intellect/intellect-4:free": {
+    "cloudflare-ai:@cf/meta/llama-4-scout-17b-16e-instruct": {
       "failures": 1,
-      "disabled_until": 1798649762.325,
+      "disabled_until": 1798677221.722,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1798649762.325,
+      "disabled_until": 1798677221.722,
       "last_error": "rate_limit",
       "last_success": 0
     },
     "openrouter:z-ai/glm-5.3:free": {
       "failures": 1,
-      "disabled_until": 1798649762.325,
+      "disabled_until": 1798673761.732,
       "last_error": "rate_limit",
       "last_success": 0
     },
-    "groq:openai/gpt-oss-20b": {
+    "kiraai:kira-auto": {
       "failures": 1,
-      "disabled_until": 1798649762.325,
-      "last_error": "invalid_response",
+      "disabled_until": 1798677221.722,
+      "last_error": "quota",
+      "last_success": 0
+    },
+    "openrouter:google/gemma-4-31b-it:free": {
+      "failures": 1,
+      "disabled_until": 1798673771.193,
+      "last_error": "rate_limit",
       "last_success": 0
     }
   },
   "providers": {
     "kiraai": {
       "failures": 1,
-      "disabled_until": 1798672351.867,
+      "disabled_until": 1798760021.722,
       "last_error": "wallet"
     }
   },
-  "updated_at": 1798646162.324701,
+  "updated_at": 1798673621.7223952,
   "version": 1,
   "telemetry": {
-    "observed_failures": 39,
-    "observed_events": 124,
-    "updated_at": 1798646162.324701
+    "observed_failures": 33,
+    "observed_events": 96,
+    "updated_at": 1798673621.7223952
   },
   "observed_failures": 0,
   "observed_events": 0

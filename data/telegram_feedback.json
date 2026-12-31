@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798673620,
+  "updated_at": 1798708870,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32529,6 +32529,33 @@
       "source_published_at": "2026-12-29 03:48",
       "canonical_url": "https://www.marktechpost.com/2026/12/28/google-deepmind-gemini-cryptanalysis-safeguards/",
       "posted_at": 1798673619
+    },
+    "-1004482051328:2761": {
+      "chat_id": -1004482051328,
+      "message_id": 2761,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (CEOWORLD magazine)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "تسلا با Anthropic قرارداد همکاری بلندمدت منعقد کرد",
+      "summary": "ایلان ماسک، مدیرعامل تسلا، از توافقنامه همکاری بلندمدت این شرکت با Anthropic، شرکتی فعال در حوزه هوش مصنوعی، خبر داد. جزئیات این قرارداد هنوز اعلام نشده است. این همکاری در حوزه هوش مصنوعی صورت گرفته است.",
+      "why_it_matters": "این همکاری می‌تواند به توسعه و ارتقای قابلیت‌های هوش مصنوعی در محصولات و خدمات تسلا منجر شود. با توجه به تشدید رقابت در حوزه هوش مصنوعی، همکاری تسلا و Anthropic می‌تواند موقعیت این شرکت را در بازار تقویت کند.",
+      "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV21WMWZlN2JGVTY4OVZVSGtWOXlveTQyZXY5ZWZNTFdEcEREOW84WTVaZ0w0OC1tNk52TVJNRXFmMnZwd1dvbTNfRnlNdUNZYWZaYVlDWEdyQ2JxS2hNY3RfQmJxdjl2WEZ5LWd6Q3hjdVd4QU0zX1lPZ180TGpFUXBXZFhzLThWXzVBSXlqUHZkLVM1dDRYTXVVN1J3WTdDMXhCS2hmSDhoMENN?oc=5",
+      "source_name": "CEOWORLD magazine",
+      "source_domain": "ceoworld.biz",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-31 03:48",
+      "discovery_url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOV21WMWZlN2JGVTY4OVZVSGtWOXlveTQyZXY5ZWZNTFdEcEREOW84WTVaZ0w0OC1tNk52TVJNRXFmMnZwd1dvbTNfRnlNdUNZYWZaYVlDWEdyQ2JxS2hNY3RfQmJxdjl2WEZ5LWd6Q3hjdVd4QU0zX1lPZ180TGpFUXBXZFhzLThWXzVBSXlqUHZkLVM1dDRYTXVVN1J3WTdDMXhCS2hmSDhoMENN?oc=5",
+      "posted_at": 1798708441
     }
   }
 }

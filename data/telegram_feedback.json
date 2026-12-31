@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798733039,
+  "updated_at": 1798759383,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32606,6 +32606,56 @@
       "source_published_at": "2026-12-30 16:00",
       "canonical_url": "https://www.youtube.com/watch?v=9ZAMjNfECd0",
       "posted_at": 1798732925
+    },
+    "-1004482051328:2764": {
+      "chat_id": -1004482051328,
+      "message_id": 2764,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (The Economic Times)",
+      "content_type": "leader_signal",
+      "category": "ai",
+      "leader": "Andrew Ng",
+      "watch_person": "Andrew Ng",
+      "person_name": "Andrew Ng",
+      "people_lane": true,
+      "title": "Andrew Ng در مصاحبه‌ای با The Economic Times: اضطراب‌های پیرامون هوش مصنوعی بیش از حد است",
+      "summary": "در مصاحبه‌ای که Andrew Ng با The Economic Times انجام داد، او نگرانی‌های عمومی درباره هوش مصنوعی را بیش از حد می‌داند. نگ بر این باور است که بسیاری از هشدارها بر پایهٔ ترس‌های غیرمنطقی و پیش‌بینی‌های نادرست شکل گرفته‌اند. او تأکید کرد که تمرکز باید بر روی کاربردهای عملی و قابل‌تحقق هوش مصنوعی باشد، نه بر پیش‌بینی‌های افراطی. این دیدگاه در چارچوب تجربهٔ طولانی او در حوزهٔ یادگیری ماشین و آموزش آنلاین ارائه شد.",
+      "why_it_matters": "نظر Andrew Ng به‌عنوان یکی از پیشروان هوش مصنوعی، می‌تواند بر نگرش عمومی و تصمیم‌گیری‌های سیاست‌گذاران تأثیرگذار باشد؛ کاهش اضطراب‌های بی‌پایه می‌تواند سرمایه‌گذاری‌های معقول‌تر و پذیرش فناوری را تسهیل کند. با تمرکز بر کاربردهای عملی، جوامع می‌توانند از مزایای واقعی هوش مصنوعی بهره‌مند شوند و از هراس‌های نادرست که ممکن است مانع نوآوری شوند، دوری کنند. این رویکرد همچنین به جلوگیری از تنظیمات محدودکنندهٔ قانونی ناشی از ترس‌های بی‌اساس کمک می‌کند.",
+      "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUVlmMkl0N3R3QW5TYWNSNmk1N2ZhNWhJQjFQYXVEcGdoVnVuV2VGRENUaXBEZ202TlRmQlJ2cTk2V05rbkhZQkM3MnlWOFlsVVdPVXBRaXotZlp1bVdlOTlRZVNvcTZFX1p0bXd6UHBKOGxIODNrbGQ5M1NwVEYyRFVjdlkwZTRGX29UNW5pTllHY2pnS0RMVC1pSmMtVEVfNDIzVkVJUktCZ9IBrwFBVV95cUxQeXVkbDBOQVlLc1M4LURQdkdIeVJmVnY5U2M5ZVFja0xXWmNhOGNoX2JpdE9GOW9LMEl0T0xwNDEyZ21YU2JrbEhqX3JmQ0ZTS1Vra1V5R2ZOSXExMFcxNWFmMVlUSVpkWTdnTU56MW1fM3ppVnl3d1VnWWg5X1ZIN0VXRzdnVFZBTk1tU3o0dzhaemJkb3YtWWZObGpWb2dHZ1Z1dGpsZ2g3SUVpUTUw?oc=5",
+      "source_name": "The Economic Times",
+      "source_domain": "m.economictimes.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2026-12-28 15:18",
+      "discovery_url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPUVlmMkl0N3R3QW5TYWNSNmk1N2ZhNWhJQjFQYXVEcGdoVnVuV2VGRENUaXBEZ202TlRmQlJ2cTk2V05rbkhZQkM3MnlWOFlsVVdPVXBRaXotZlp1bVdlOTlRZVNvcTZFX1p0bXd6UHBKOGxIODNrbGQ5M1NwVEYyRFVjdlkwZTRGX29UNW5pTllHY2pnS0RMVC1pSmMtVEVfNDIzVkVJUktCZ9IBrwFBVV95cUxQeXVkbDBOQVlLc1M4LURQdkdIeVJmVnY5U2M5ZVFja0xXWmNhOGNoX2JpdE9GOW9LMEl0T0xwNDEyZ21YU2JrbEhqX3JmQ0ZTS1Vra1V5R2ZOSXExMFcxNWFmMVlUSVpkWTdnTU56MW1fM3ppVnl3d1VnWWg5X1ZIN0VXRzdnVFZBTk1tU3o0dzhaemJkb3YtWWZObGpWb2dHZ1Z1dGpsZ2g3SUVpUTUw?oc=5",
+      "posted_at": 1798759301
+    },
+    "-1004482051328:2765": {
+      "chat_id": -1004482051328,
+      "message_id": 2765,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "سرگئی لوین: هوش مصنوعی می‌تواند کارهای شما را انجام دهد؛ چرا شغل‌تان را نمی‌گیرد؟",
+      "summary": "در ویدئوی YouTube «AI Can Do Your Tasks So Why Can't It Do Your Job? – Sergey Levine»، پژوهشگر هوش مصنوعی Sergey Levine در مورد توانایی‌های محدود هوش مصنوعی در انجام وظایف انسانی صحبت می‌کند. او اشاره می‌کند که هوش مصنوعی می‌تواند وظایف خاص و تکراری را انجام دهد، اما هنوز نمی‌تواند تمام جنبه‌های یک شغل را پوشش دهد.",
+      "description": "Full episode: https://www.youtube.com/watch?v=ZEheHVY89Iw\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این نکته اهمیت دارد زیرا نشان می‌دهد که شرکت‌ها باید به جای حذف کامل نیروی انسانی، از هوش مصنوعی برای تکمیل وظایف خاص استفاده کنند. این رویکرد می‌تواند بهره‌وری را افزایش داده و خطر بیکاری ناگهانی را کاهش دهد.",
+      "link": "https://www.youtube.com/watch?v=lFY_aKyiLVY",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "source_published_at": "2026-12-31 16:15",
+      "canonical_url": "https://www.youtube.com/watch?v=lFY_aKyiLVY",
+      "posted_at": 1798759303
     }
   }
 }

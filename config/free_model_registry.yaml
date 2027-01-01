@@ -32,8 +32,8 @@ registry:
     - id: nvidia/nemotron-3.5-super-vl:free
       health: healthy
       health_score: 100
-      catalog_score: 89.927
-      verified_at: '2026-12-31T10:54:25.513991+00:00'
+      catalog_score: 89.887
+      verified_at: '2027-01-01T11:03:30.366541+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -82,8 +82,8 @@ registry:
       priority: 401
       health: healthy
       health_score: 100
-      catalog_score: 84.505
-      verified_at: '2026-12-31T10:54:25.513873+00:00'
+      catalog_score: 84.465
+      verified_at: '2027-01-01T11:03:30.366398+00:00'
       tier: strong
       notes: 'Demoted Dec 28: repeated invalid_response in production; prompt JSON
         only'
@@ -124,8 +124,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 82.451
-      verified_at: '2026-12-31T10:54:25.513976+00:00'
+      catalog_score: 82.41
+      verified_at: '2027-01-01T11:03:30.366521+00:00'
     - id: ~z-ai/glm-latest:free
       free: true
       chat_capable: true
@@ -137,8 +137,8 @@ registry:
       priority: 9
       health: healthy
       health_score: 100
-      catalog_score: 79.647
-      verified_at: '2026-12-31T10:54:25.514018+00:00'
+      catalog_score: 79.606
+      verified_at: '2027-01-01T11:03:30.366577+00:00'
       tier: strong
     - id: z-ai/glm-5.3:free
       free: true
@@ -151,8 +151,8 @@ registry:
       priority: 2
       health: healthy
       health_score: 100
-      catalog_score: 79.617
-      verified_at: '2026-12-31T10:54:25.514037+00:00'
+      catalog_score: 79.577
+      verified_at: '2027-01-01T11:03:30.366602+00:00'
       tier: frontier
       notes: Top-ranked Dec 2026 OpenRouter :free model (1M ctx, tools, JSON)
     - id: qwen/qwen3.8-27b:free
@@ -245,8 +245,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 66.86
-      verified_at: '2026-12-31T10:54:25.513913+00:00'
+      catalog_score: 66.82
+      verified_at: '2027-01-01T11:03:30.366434+00:00'
       notes: 'Demoted Dec 28: alias of flint-v1.1 with repeated invalid_response'
     - id: recursive/flint-v1.1:free
       free: true
@@ -259,8 +259,8 @@ registry:
       priority: 500
       health: healthy
       health_score: 100
-      catalog_score: 66.858
-      verified_at: '2026-12-31T10:54:25.513927+00:00'
+      catalog_score: 66.818
+      verified_at: '2027-01-01T11:03:30.366453+00:00'
       notes: 'Demoted Dec 28: repeated invalid_response in production'
     - priority: 3
       id: nvidia/nemotron-3-super-120b-a12b:free
@@ -299,8 +299,8 @@ registry:
       task_fit: 95.0
       health: healthy
       health_score: 100
-      catalog_score: 61.727
-      verified_at: '2026-12-31T10:54:25.514070+00:00'
+      catalog_score: 61.686
+      verified_at: '2027-01-01T11:03:30.366650+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Fast MoE multilingual model, 262K ctx
@@ -314,16 +314,16 @@ registry:
       task_fit: 98.0
       health: healthy
       health_score: 100
-      catalog_score: 61.69
-      verified_at: '2026-12-31T10:54:25.514083+00:00'
+      catalog_score: 61.65
+      verified_at: '2027-01-01T11:03:30.366666+00:00'
       quality_evidence: openrouter-free-catalog-dec-2026
       tier: strong
       notes: Strong multilingual/Persian instruction following, 262K ctx
     - id: liquid/lfm-3-1.7b:free
       health: healthy
       health_score: 100
-      catalog_score: 61.222
-      verified_at: '2026-12-31T10:54:25.513953+00:00'
+      catalog_score: 61.182
+      verified_at: '2027-01-01T11:03:30.366492+00:00'
       free: true
       chat_capable: true
       json_capable: true
@@ -625,4 +625,4 @@ registry:
     models: []
     reason: Dynamic discovery/emergency lane; never outranks quality-scored trusted
       models without evidence
-  last_refresh: '2026-12-31T10:54:25.514132+00:00'
+  last_refresh: '2027-01-01T11:03:30.366744+00:00'

@@ -2,18 +2,18 @@
   "models": {
     "openrouter:~z-ai/glm-latest:free": {
       "failures": 1,
-      "disabled_until": 1798800927.789,
+      "disabled_until": 1798823938.522,
       "last_error": "rate_limit",
       "last_success": 0
     }
   },
   "providers": {},
-  "updated_at": 1798797327.7885363,
+  "updated_at": 1798820338.5221653,
   "version": 1,
   "telemetry": {
-    "observed_failures": 15,
-    "observed_events": 242,
-    "updated_at": 1798797327.7885363
+    "observed_failures": 4,
+    "observed_events": 73,
+    "updated_at": 1798820338.5221653
   },
   "observed_failures": 0,
   "observed_events": 0

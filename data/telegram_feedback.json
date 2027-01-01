@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798797326,
+  "updated_at": 1798820337,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32705,6 +32705,58 @@
       "source_published_at": "2026-12-31 23:00",
       "canonical_url": "https://www.techmeme.com/261231/p23#a261231p23",
       "posted_at": 1798797325
+    },
+    "-1004482051328:2768": {
+      "chat_id": -1004482051328,
+      "message_id": 2768,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Crypto Briefing)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "person_name": "Elon Musk",
+      "people_lane": true,
+      "title": "ایلان ماسک: Grok 5 به کاربران اجازه می‌دهد هوش مصنوعی بسازند که می‌تواند با فناوری‌های SpaceX رقابت کند",
+      "summary": "در بیانیه‌ای که به‌وسیلهٔ Crypto Briefing منتشر شد، ایلان ماسک اعلام کرد Grok 5 به کاربران امکان می‌دهد هوش مصنوعی‌ای تولید کنند که توانایی رقابت با سامانه‌های SpaceX را داشته باشد. جزئیات فنی یا نمونه‌ای از این رقابت ارائه نشده است.",
+      "why_it_matters": "اگر این ادعا صحت داشته باشد، توسعه‌دهندگان می‌توانند از AI پیشرفته برای طراحی پرتاب‌گاه‌ها یا بهینه‌سازی مأموریت‌های فضایی استفاده کنند؛ این می‌تواند سرعت نوآوری در صنعت فضایی را افزایش دهد. اما بدون شواهد فنی، مقیاس واقعی توانایی Grok 5 در برابر فناوری‌های SpaceX نامشخص است.",
+      "link": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45ZjBVMUNqT2tRTmNRT2xESExlbC1pN1JTREZzd1Y3aVdUcllRa0RXV2IxOHBWbmlmZ3RXR3N1bjMwNFpab0pLemU3cFZGakpCM05sVlhSSmUySlltcmxzWTRPZ1dJSHJSM0prNTJtdXFRVjNEZVRn?oc=5",
+      "source_name": "Crypto Briefing",
+      "source_domain": "cryptobriefing.com",
+      "source_tier": 3,
+      "source_type": "news_aggregator",
+      "source_published_at": "2027-01-01 11:27",
+      "discovery_url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE45ZjBVMUNqT2tRTmNRT2xESExlbC1pN1JTREZzd1Y3aVdUcllRa0RXV2IxOHBWbmlmZ3RXR3N1bjMwNFpab0pLemU3cFZGakpCM05sVlhSSmUySlltcmxzWTRPZ1dJSHJSM0prNTJtdXFRVjNEZVRn?oc=5",
+      "posted_at": 1798820215
+    },
+    "-1004482051328:2769": {
+      "chat_id": -1004482051328,
+      "message_id": 2769,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Google News (Business Insider)",
+      "content_type": "reported_statement",
+      "category": "ai",
+      "leader": "Elon Musk",
+      "watch_person": "Elon Musk",
+      "title": "SpaceX اجازه استفاده از مدل هوش مصنوعی Grok را در تحقیقات رقبا می‌دهد",
+      "summary": "الون ماسک به Business Insider گفت SpaceX هیچ محدودیتی برای استفاده از مدل هوش مصنوعی Grok ایجاد نمی‌کند. او تاکید کرد که SpaceX قصد دارد این مدل را برای جامعه هوش مصنوعی قابل دسترس کند. در این بیانیه، مشخصات فنی، برنامه انتشار یا اقدامات ایمنی فاش نشد.",
+      "why_it_matters": "SpaceX با در دسترس قرار دادن Grok بدون محدودیت، امکان استفاده از آن را برای تحقیقات هوش مصنوعی فراهم می‌کند. این موضوع می‌تواند همکاری در صنعت را تقویت کند. همچنین ممکن است نگرانی‌هایی درباره استفاده مسئولانه از آن ایجاد شود.",
+      "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUUx2amRNcGRRX3BaaDFxcmR3QnlZSXhYZFhWVndHa21fSkVXaExmV2xWOHA2NHlyWWpVZTRJQnNnT1NIUVNram8tamRTSXJnU2dnaUQyWlBHZlZkeHB0YTNQd1RfY0JVS0I4ZEVyN2pxXzluSjk4b0ZlMEppRllTdzJTYXVBa2l1VjY5dUJZVHQ0NHVleWlsMWMyZTVvWGNE?oc=5",
+      "source_name": "Business Insider",
+      "source_domain": "www.businessinsider.com",
+      "source_tier": 2,
+      "source_type": "news_aggregator",
+      "source_published_at": "2027-01-01 11:11",
+      "discovery_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUUx2amRNcGRRX3BaaDFxcmR3QnlZSXhYZFhWVndHa21fSkVXaExmV2xWOHA2NHlyWWpVZTRJQnNnT1NIUVNram8tamRTSXJnU2dnaUQyWlBHZlZkeHB0YTNQd1RfY0JVS0I4ZEVyN2pxXzluSjk4b0ZlMEppRllTdzJTYXVBa2l1VjY5dUJZVHQ0NHVleWlsMWMyZTVvWGNE?oc=5",
+      "posted_at": 1798820218
     }
   }
 }

@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798820337,
+  "updated_at": 1798846284,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32757,6 +32757,67 @@
       "source_published_at": "2027-01-01 11:11",
       "discovery_url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOUUx2amRNcGRRX3BaaDFxcmR3QnlZSXhYZFhWVndHa21fSkVXaExmV2xWOHA2NHlyWWpVZTRJQnNnT1NIUVNram8tamRTSXJnU2dnaUQyWlBHZlZkeHB0YTNQd1RfY0JVS0I4ZEVyN2pxXzluSjk4b0ZlMEppRllTdzJTYXVBa2l1VjY5dUJZVHQ0NHVleWlsMWMyZTVvWGNE?oc=5",
       "posted_at": 1798820218
+    },
+    "-1004482051328:2770": {
+      "chat_id": -1004482051328,
+      "message_id": 2770,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Big Technology Podcast",
+      "content_type": "interviews_podcasts",
+      "category": "tech_leaders",
+      "leader": "Jensen Huang",
+      "watch_person": "Jensen Huang",
+      "person_name": "Jensen Huang",
+      "people_lane": true,
+      "title": "پیش‌بینی‌های ۲۰۲۷ رنجان روی در پادکست Big Technology",
+      "summary": "در این قسمت از پادکست Big Technology، رنجان روی (Ranjan Roy) ده پیش‌بینی جسورانه برای سال ۲۰۲۷ ارائه داد؛ از خودکارسازی کارهای دانش‌محور و جایگزینی تیم‌های کوچک مبتنی بر هوش مصنوعی برای کل بخش‌ها، تا واکنش احتمالی علیه OpenAI و Anthropic به‌دلیل انحصار هوش، احتمال عرضه عمومی یا خرید Microsoft از OpenAI، و خطر یک حمله سایبری بزرگ که می‌تواند شرکت‌های چند میلیارد دلاری را از کار بیندازد. او همچنین به «glitchification» زندگی روزمره، آغاز واقعی «SaaSpocalypse»، احتمال ظهور دستگاهی جایگزین گوشی هوشمند، چشم‌انداز رشد بازار Nvidia تا یک تریلیون دلار و پیش‌بینی‌های بازار سهام اشاره کرد.",
+      "why_it_matters": "این پیش‌بینی‌ها نشان می‌دهند که هوش مصنوعی می‌تواند ساختارهای سازمانی را به‌سرعت دگرگون کند و نقش‌های سنتی را به تیم‌های کوچک و خودکار واگذار نماید. خطر یک حمله سایبری مقیاس‌پذیر می‌تواند خسارات مالی و عملیاتی جدی برای شرکت‌های بزرگ به‌وجود آورد. احتمال واکنش‌های نظارتی علیه OpenAI و Anthropic نشانگر نیاز به چارچوب‌های قانونی برای جلوگیری از انحصار فناوری است. رشد ارزش بازار Nvidia و ظهور دستگاه‌های جدید نیز چشم‌اندازهای اقتصادی مهمی برای سرمایه‌گذاران و صنعت‌گران فراهم می‌کند.",
+      "link": "",
+      "source_name": "Big Technology Podcast",
+      "source_domain": "",
+      "source_tier": 2,
+      "source_type": "expert_interviews",
+      "source_published_at": "2027-01-01 16:00",
+      "posted_at": 1798845909
+    },
+    "-1004482051328:2771": {
+      "chat_id": -1004482051328,
+      "message_id": 2771,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Dwarkesh Patel",
+      "content_type": "interview",
+      "category": "ai",
+      "leader": "",
+      "title": "ویدیوی یوتیوب: چرا ثروتمندترین آزمایشگاه هوش مصنوعی همیشه برنده نیست - سرگی لوین",
+      "summary": "این ویدیو در کانال یوتیوب دوارکش پتل منتشر شده و عنوان آن «Why the Richest AI Lab Doesn't Always Win - Sergey Levine» می‌باشد. لینک قسمت کامل در توضیحات ویدیو موجود است: youtube.com/watch?v=ZEheHVY89Iw. میزبان برنامه دوارکش پتل است که حساب توییتر خود را در x.com/dwarkesh_sp به اشتراک گذاشته است.",
+      "description": "Full episode: https://www.youtube.com/watch?v=ZEheHVY89Iw\nMe on twitter: https://x.com/dwarkesh_sp\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این ویدیو یک مصاحبه یا گفتگو با سرگی لوین، محقق شناخته‌شده در حوزه یادگیری ماشین و رباتیک، را در باره عوامل موفقیت آزمایشگاه‌های هوش مصنوعی ارائه می‌دهد. دسترسی به این محتوا می‌تواند دیدگاه‌هایی درباره دینامیک‌های رقابتی در پژوهش‌های پیشرفته AI به مخاطب بدهد.",
+      "link": "https://www.youtube.com/watch?v=kK_O53LR-gY",
+      "source_tier": 1,
+      "source_type": "podcast",
+      "source_published_at": "2027-01-01 18:43",
+      "canonical_url": "https://www.youtube.com/watch?v=kK_O53LR-gY",
+      "posted_at": 1798845986
+    },
+    "-1004482051328:2772": {
+      "chat_id": -1004482051328,
+      "message_id": 2772,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "content_type": "education",
+      "category": "ai",
+      "posted_at": 1798846284
     }
   }
 }

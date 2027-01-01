@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798759383,
+  "updated_at": 1798797326,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32656,6 +32656,55 @@
       "source_published_at": "2026-12-31 16:15",
       "canonical_url": "https://www.youtube.com/watch?v=lFY_aKyiLVY",
       "posted_at": 1798759303
+    },
+    "-1004482051328:2766": {
+      "chat_id": -1004482051328,
+      "message_id": 2766,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "YouTube - Institute of Art and Ideas",
+      "content_type": "talk",
+      "category": "ai",
+      "leader": "",
+      "title": "بررسی فلسفی ذهن و بدن؛ کاوش در مرزهای شناخت",
+      "summary": "Slavoj Žižek، Monima Chadha، Martine Nida‑Rümelin و Federico Faggin در یک گفت‌وگوی عمیق، مسئله ذهن و بدن را از زوایای مختلف فلسفی مورد بررسی قرار داده‌اند. آن‌ها با نقد دوئیسم سنتی و مادی‌گرایی، به دنبال یافتن دیدگاهی ترکیبی هستند که بتواند هر دو جنبه ذهن و ماده را در یک چارچوب واحد توضیح دهد.",
+      "description": "Žižek, Chadha, Nida-Rümelin, and Faggin discuss the mind-body problem from East to West.\n\nIs love stronger than the forces of physics? \n\nWith a free trial, you can watch the full debate NOW at https://iai.tv/video/the-mystery-of-the-self-and-the-body?utm_source=YouTube&amp;utm_medium=description\n\nModern Western thought is often seen as beginning with Descartes, and the notion that the thinking self and the physical body are fundamentally distinct substances. But this makes a mystery of how one affects the other, and many have sought to get rid of the two substances in favour of a single underlying stuff of the universe. The Western scientific tradition has favoured the physical, often denying the self altogether, while idealists and some Eastern traditions have focused on consciousness, sometimes denying the physical. But in a world with a single sort of 'stuff', be it physical or mental, human experience becomes inexplicable since it requires both a subject that has experience and something other that is experienced.  \n\nDo we have to accept that a single substance, both in its materialist Western form, or in its Eastern idealist form, is mistaken? Should we return to dualism or adopt a Buddhist stance of abandoning all categories in favour of flux and process? Or must the world consist of one substance, and materialism capable of explaining thought, or idealism capable of accounting for the physical?\n\n#debate  #philosophy #self \n\nSlavoj Žižek is a Senior Researcher at the University of Ljubljana and the author of more than fifty books applying Lacanian psychoanalysis and Hegelian philosophy to politics, film, and culture.\n\nMonima Chadha is Professor of Indian Philosophy at the University of Oxford. A leading figure in cross-cultural philosophy, her work brings classical Indian traditions into dialogue with contemporary epistemology and the philosophy of mind.\n\nMartine Nida-Rümelin is a German philosopher and professor of philosophy at the University of Fribourg in Switzerland. Her work develops and defends what she calls subject-body dualism.\n\nFederico Faggin is an Italian-American physicist and engineer who led the design of the world's first commercial microprocessor at Intel in the 1970s, earning him the National Medal of Technology and Innovation.\n\nThe Institute of Art and Ideas features videos and articles from cutting edge thinkers discussing the ideas that are shaping the world, from metaphysics to string theory, technology to democracy, aesthetics to genetics. Subscribe today! https://iai.tv/subscribe?utm_source=YouTube&amp;utm_medium=description&amp;utm_campaign=https://iai.tv/video/the-mystery-of-the-self-and-the-body\n\nFor debates and talks: https://iai.tv \nFor articles: https://iai.tv/articles \nFor courses: https://iai.tv/iai-academy/courses\n\n[Video page evidence]\nEnjoy the videos and music you love, upload original content, and share it all with friends, family, and the world on YouTube.",
+      "why_it_matters": "این بحث نشان می‌دهد که مسئله ذهن و بدن همچنان یکی از چالش‌های اساسی فلسفه امروز است و پیامدهای مهمی در حوزه‌های علوم شناختی و هوش مصنوعی دارد. یافتن چارچوبی یکپارچه برای درک ذهن و ماده می‌تواند به توسعه مدل‌های دقیق‌تر شناختی برای هوش مصنوعی و درک عمیق‌تر از پدیده‌های ذهنی منجر شود.",
+      "link": "https://www.youtube.com/watch?v=5el2FtwGJAM",
+      "source_tier": 1,
+      "source_type": "ideas_forum",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2026-12-31 18:30",
+      "canonical_url": "https://www.youtube.com/watch?v=5el2FtwGJAM",
+      "posted_at": 1798797322
+    },
+    "-1004482051328:2767": {
+      "chat_id": -1004482051328,
+      "message_id": 2767,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "Techmeme",
+      "content_type": "news",
+      "category": "ai",
+      "leader": "",
+      "title": "ویدئوهای جدید ربات Optimus Gen 3 تسلا منتشر شد؛ فوتبال، جابجایی مبل و مرتب‌سازی موادغذایی به‌صورت خودکار",
+      "summary": "تسلا ویدئوهایی از ربات انسان‌نمای Optimus Gen 3 منتشر کرد که در سه سناریو مستقل عمل می‌کند: بازی فوتبال مقابل ربات دیگر، جابجایی یک مبل بزرگ و دسته‌بندی مواد غذایی. در تمام این نمایش‌ها ربات بدون هیچ گونه کنترل از راه دور (teleoperation) عمل کرده است. این اولین بار است که توانایی چندوظیفه‌ای ربات به‌صورت زنده نشان داده شده است.",
+      "why_it_matters": "خودمختاری کامل ربات در کارهای فیزیکی نشان می‌دهد که می‌توان ربات‌های انسان‌نما را برای کارهای صنعتی و خدماتی بدون نیاز به اپراتورهای انسانی به‌کار گرفت. این امر هزینه نیروی کار را در انبارها و مراکز توزیع کاهش می‌دهد و امکان استفاده همزمان از چند ربات برای وظایف متفاوت را فراهم می‌کند. همچنین نشان می‌دهد که الگوریتم‌های کنترل و ادراک به‌طور کافی پیشرفت کرده‌اند تا ربات بتواند محیط‌های پیچیده را به‌صورت لحظه‌ای تحلیل و واکنش نشان دهد.",
+      "link": "https://www.techmeme.com/261231/p23#a261231p23",
+      "source_name": "Techmeme",
+      "source_domain": "www.techmeme.com",
+      "source_tier": 2,
+      "source_type": "curated_tech_media",
+      "mission_area": "convergence",
+      "source_published_at": "2026-12-31 23:00",
+      "canonical_url": "https://www.techmeme.com/261231/p23#a261231p23",
+      "posted_at": 1798797325
     }
   }
 }

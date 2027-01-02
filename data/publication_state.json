@@ -1,9 +1,9 @@
 {
-  "run_number": 1056,
+  "run_number": 1057,
   "last_education_run": 1056,
   "last_education_slot": "recovery:1056",
-  "last_published_news_score": 55.34,
-  "last_published_normal_news_score": 58.53,
+  "last_published_news_score": 61.62,
+  "last_published_normal_news_score": 61.62,
   "people_bootstrap": {
     "status": "complete",
     "bootstrap_at": "2026-09-22T08:30:30.824913+00:00",

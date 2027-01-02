@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updated_at": 1798846284,
+  "updated_at": 1798881444,
   "last_update_id": 388459881,
   "messages": {
     "-1004482051328:991": {
@@ -32818,6 +32818,56 @@
       "content_type": "education",
       "category": "ai",
       "posted_at": 1798846284
+    },
+    "-1004482051328:2773": {
+      "chat_id": -1004482051328,
+      "message_id": 2773,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "MIT News - Artificial Intelligence",
+      "content_type": "research",
+      "category": "ai_science",
+      "leader": "",
+      "title": "چارچوب یادگیری تقویتی MIT برای طراحی مغناطیس‌های ابررسانای قوی‌تر",
+      "summary": "پژوهشگران MIT چارچوبی مبتنی بر یادگیری تقویتی ارائه دادند که ترکیب‌های میکروساختاری نقص‌ها را در لایه‌های نازک ابررسانا شبیه‌سازی می‌کند. پس از آزمون هزاران ترکیب، چگالی جریان حداکثری ۱۵ برابر بیشتر از پیکربندی‌های تصادفی به‌دست آمد. این بهبود می‌تواند اندازه و هزینه رآکتورهای هم‌جوشی، شتاب‌دهنده‌های ذرات، دستگاه‌های تصویربرداری پزشکی و فناوری‌های کوانتومی را کاهش دهد. نتایج در نشریه Newton منتشر شد؛ هنوز نیاز به تأیید تجربی در مقیاس کامل مغناطیس‌ها وجود دارد.",
+      "why_it_matters": "چگالی جریان بالاتر در مغناطیس‌های ابررسانا امکان ساخت رآکتورهای هم‌جوشی کوچکتر و ارزان‌تر را فراهم می‌کند و می‌تواند مسیر تجاری‌سازی انرژی پاک را در دههٔ ۲۰۳۰ تسریع بخشد. علاوه بر هم‌جوشی، این پیشرفت به بهبود شتاب‌دهنده‌های ذرات، دستگاه‌های تصویربرداری پزشکی و اجزای کوانتومی نیز کمک می‌کند، هرچند اعتبارسنجی آزمایشگاهی هنوز ضروری است.",
+      "link": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "source_name": "MIT News - Artificial Intelligence",
+      "source_domain": "news.mit.edu",
+      "source_tier": 2,
+      "source_type": "research_media",
+      "mission_area": "convergence",
+      "source_published_at": "2026-12-31 16:00",
+      "canonical_url": "https://news.mit.edu/2026/ai-powered-approach-could-unlock-more-powerful-magnets-fusion-energy-1231",
+      "posted_at": 1798881366
+    },
+    "-1004482051328:2774": {
+      "chat_id": -1004482051328,
+      "message_id": 2774,
+      "reaction_counts": {},
+      "reaction_events": 0,
+      "comment_count": 0,
+      "comment_events": 0,
+      "last_comment_at": 0,
+      "source": "MarkTechPost",
+      "content_type": "research",
+      "category": "ai",
+      "leader": "",
+      "title": "Nimbus-1: چیپ EEG بدون تماس با ظرفیت ورودی ۰٫۵ پیکوفاراد",
+      "summary": "Sabi چیپ ASIC EEG بدون تماس Nimbus-1 را معرفی کرد که با خازن ورودی ۰٫۵ پیکوفاراد، ۴۰ برابر کمتر از Texas Instruments ADS1299 است. این چیپ می‌تواند سیگنال‌های مغزی را از طریق مو بدون نیاز به ژل یا شیوینگ دریافت کند؛ نویز حدود ۷۵۰ نانوولت RMS (۲‑۷۰ هرتز) و در فاصله ۱ میلیمتر تا ۹۳٪ سیگنال حفظ می‌شود. اولین نمونه ۱۹ حسگر در نمایش CES 2027 به کار رفته و تا ۲۵۶ چیپ می‌توانند در یک زنجیره SPI متصل شوند. محدودیت اصلی افزایش نویز به حدود ۵٫۵ میکروولت RMS در فاصله ۵ میلیمتر و عدم وجود آزمایش‌های انسانی واقعی است؛ نتایج بر پایه مدل‌سازی تقسیم خازنی هوا ارائه شده‌اند.",
+      "why_it_matters": "قابلیت دریافت سیگنال‌های EEG بدون تماس فیزیکی، موانع اصلی استفاده از الکترودهای متراکم و پوشیدنی را کاهش می‌دهد و مسیر را برای رابط‌های مغز‑کامپیوتر راحت‌تر می‌کند. کاهش خازن ورودی به ۰٫۵ پیکوفاراد امکان حفظ درصد بالایی از سیگنال در فاصله‌های کوتاه (تا ۱ میلیمتر) را فراهم می‌کند، که برای حسگرهای پوشیدنی حیاتی است. با این حال، افزایش نویز در فاصله‌های بزرگتر و عدم اعتبارآزمایی بالینی نشان می‌دهد که فناوری هنوز در مرحلهٔ آزمایشی است و برای کاربردهای عملی نیاز به بهبود دارد.",
+      "link": "https://www.marktechpost.com/2027/01/01/sabi-nimbus-1-non-contact-eeg-chip/",
+      "source_name": "MarkTechPost",
+      "source_domain": "www.marktechpost.com",
+      "source_tier": 2,
+      "source_type": "specialist_media",
+      "mission_area": "mind_cognition",
+      "source_published_at": "2027-01-01 13:30",
+      "canonical_url": "https://www.marktechpost.com/2027/01/01/sabi-nimbus-1-non-contact-eeg-chip/",
+      "posted_at": 1798881369
     }
   }
 }
